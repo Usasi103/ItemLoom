@@ -36,6 +36,7 @@ public final class ItemsProbe extends JavaPlugin {
             try {
                 result =
                         switch (mode) {
+                            case "loot-beam" -> BeamProbe.run(this);
                             case "equipment-comparison" ->
                                     CompletableFuture.completedFuture(ComparisonProbe.run(this));
                             case "source-replacement" ->

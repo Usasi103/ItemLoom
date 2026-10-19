@@ -1,0 +1,126 @@
+enabled: true
+
+beam:
+  view-distance: 32
+
+  brightness:
+    block: 15
+    sky: 15
+
+  y-offset: 0.8
+
+  rotation:
+    enabled: true
+    period-seconds: 6.2831853
+    update-ticks: 10
+
+enchanted-bonus: 1
+
+default-tier: common
+
+sound:
+  enabled: true
+  volume: 0.7
+  pitch: 1.0
+
+worlds:
+  mode: blacklist
+  list: []
+
+tiers:
+  common:
+    display: '&f普通'
+    item: 'loot_vfx:beam_common'
+    tooltip-style: 'minecraft:common'
+    sound: ''
+  uncommon:
+    display: '&a优秀'
+    item: 'loot_vfx:beam_uncommon'
+    tooltip-style: ''
+    sound: ''
+  rare:
+    display: '&b稀有'
+    item: 'loot_vfx:beam_rare'
+    tooltip-style: 'minecraft:rare'
+    sound: 'loot_vfx:rare'
+  epic:
+    display: '&d史诗'
+    item: 'loot_vfx:beam_epic'
+    tooltip-style: 'minecraft:epic'
+    sound: 'loot_vfx:epic'
+  legendary:
+    display: '&6传说'
+    item: 'loot_vfx:beam_legendary'
+    tooltip-style: 'minecraft:legendary'
+    sound: 'loot_vfx:legendary'
+
+overrides:
+  uncommon:
+    - IRON_INGOT
+    - GOLD_INGOT
+    - COPPER_INGOT
+    - IRON_BLOCK
+    - GOLD_BLOCK
+    - COPPER_BLOCK
+    - REDSTONE
+    - LAPIS_LAZULI
+    - QUARTZ
+    - COAL_BLOCK
+    - GLOWSTONE_DUST
+    - BLAZE_ROD
+    - ENDER_PEARL
+    - SLIME_BALL
+    - HONEYCOMB
+    - GOLDEN_APPLE
+    - EXPERIENCE_BOTTLE
+    - NAME_TAG
+    - SADDLE
+    - CHAINMAIL_HELMET
+    - CHAINMAIL_CHESTPLATE
+    - CHAINMAIL_LEGGINGS
+    - CHAINMAIL_BOOTS
+
+  rare:
+    - DIAMOND
+    - DIAMOND_BLOCK
+    - EMERALD
+    - EMERALD_BLOCK
+    - AMETHYST_SHARD
+    - NETHERITE_SCRAP
+    - ANCIENT_DEBRIS
+    - ECHO_SHARD
+    - NAUTILUS_SHELL
+    - HEART_OF_THE_SEA
+    - SCULK_CATALYST
+    - ENCHANTED_BOOK
+    - WITHER_SKELETON_SKULL
+
+  epic:
+    - NETHERITE_INGOT
+    - NETHERITE_BLOCK
+    - NETHERITE_SWORD
+    - NETHERITE_AXE
+    - NETHERITE_PICKAXE
+    - NETHERITE_SHOVEL
+    - NETHERITE_HOE
+    - NETHERITE_HELMET
+    - NETHERITE_CHESTPLATE
+    - NETHERITE_LEGGINGS
+    - NETHERITE_BOOTS
+    - NETHERITE_UPGRADE_SMITHING_TEMPLATE
+    - TOTEM_OF_UNDYING
+    - CONDUIT
+    - TRIDENT
+    - ENCHANTED_GOLDEN_APPLE
+    - SHULKER_SHELL
+    - DRAGON_BREATH
+
+  legendary:
+    - ELYTRA
+    - DRAGON_EGG
+    - DRAGON_HEAD
+    - NETHER_STAR
+    - BEACON
+    - MACE
+    - HEAVY_CORE
+    - COMMAND_BLOCK

@@ -81,6 +81,7 @@ and licenses. GPL-3.0, attribution and historical releases remain unchanged.
 - **Keystone 0.3.6**: the source subset used by ItemLoom is included under `vendor/keystone`, derived from
   source revision `3554cf5502ff4b52532511c396d5ef5c9bd29791`. Its source and license are supplied with this repository.
   The build embeds the required code and relocates `dev.keystone` into ItemLoom's private namespace.
+- **HikariCP 7.0.2**, copyright Brett Wooldridge and contributors (Apache-2.0): used by Keystone for loot beam SQLite connection pooling, embedded and relocated. The JDBC driver and SLF4J API are provided by Paper.
 - **Sparrow YAML 1.0.22**, by Xiao-MoMi and its contributors: [sparrow-yaml](https://github.com/Xiao-MoMi/sparrow-yaml).
   This GPL-3.0 configuration library is used by Keystone and relocated with the runtime dependency.
   Its exact source commit is `e325884f1e92dc4a86b35cdbc90bf0183458a7a6`. It includes Apache-2.0
@@ -106,3 +107,5 @@ source limits are described in [dependency origins](licenses/dependency-origins.
 Paper and PlaceholderAPI are compile-time/server-provided dependencies and are not embedded.
 PlaceholderAPI is optional at runtime. Optional integration plugins, including MythicMobs and Vault,
 must be supplied separately by the server administrator and are not distributed with ItemLoom.
+
+The loot beam module is carried forward from Toraka LootBeam and the Java implementation in Ambience, under GPL-3.0. Its compatibility class names and legacy data directory remain supported. Server artwork, sounds and deployment configurations are not included.

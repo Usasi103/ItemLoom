@@ -8,3 +8,7 @@ softdepend: [PlaceholderAPI, MythicMobs, Vault, MagicGem, ItemsAdder, Oraxen, Ne
 permissions:
   itemloom.admin:
     default: op
+  lootbeam.use:
+    default: true
+  lootbeam.admin:
+    default: op

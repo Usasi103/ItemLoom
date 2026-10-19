@@ -42,6 +42,14 @@
       "sha256": "8373d0821e7e49ca76e9dc7d24a4c93eeb8d0bc801cf386ece2a568431770c1c",
       "binary_url": "https://repo.momirealms.net/releases/net/momirealms/sparrow-yaml/1.0.22/sparrow-yaml-1.0.22.jar",
       "sources_url": "https://repo.momirealms.net/releases/net/momirealms/sparrow-yaml/1.0.22/sparrow-yaml-1.0.22-sources.jar"
+    },
+    {
+      "coordinate": "com.zaxxer:HikariCP:7.0.2",
+      "sha256": "f1e612fa27345be3107a85431e8a8aeb205c15364ab2f2d411e40a9d7bb08095",
+      "binary_url": "https://repo.maven.apache.org/maven2/com/zaxxer/HikariCP/7.0.2/HikariCP-7.0.2.jar",
+      "sources_url": "https://repo.maven.apache.org/maven2/com/zaxxer/HikariCP/7.0.2/HikariCP-7.0.2-sources.jar",
+      "sources_sha256": "9dfb6005ee47bde701c05481b76a56b6eb0abcabc1c46a602eec4ca7b100c99c",
+      "license_url": "https://raw.githubusercontent.com/brettwooldridge/HikariCP/HikariCP-7.0.2/LICENSE"
     }
   ],
   "itembridge_input": {
@@ -85,7 +93,7 @@
     },
     "META-INF/licenses/keystone-source.md": {
       "source": "licenses/keystone-source.md",
-      "sha256_lf": "c68920dd46ead7cfd0e9d71211b83cf300ea9d121df527ded3aee0889881b0ae"
+      "sha256_lf": "ef0858c645699281c42eac5772909935129b5637b5975b36eb90617a830f941d"
     },
     "META-INF/licenses/nashorn-additional-license-info.txt": {
       "source": "licenses/nashorn-additional-license-info.txt",
@@ -118,6 +126,10 @@
     "META-INF/licenses/snakeyaml-fork-NOTICE.txt": {
       "source": "licenses/snakeyaml-fork-NOTICE.txt",
       "sha256_lf": "aabda6a38dee64c89405f67f18a370adda6e34eb018f6ed51e47910318b2db39"
+    },
+    "META-INF/licenses/HikariCP-7.0.2-Apache-2.0.txt": {
+      "source": "licenses/HikariCP-7.0.2-Apache-2.0.txt",
+      "sha256_lf": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
     }
   }
 }

@@ -2,20 +2,32 @@ package dev.itemloom.paper;
 
 import dev.itemloom.api.ItemLoom;
 import dev.itemloom.paper.command.ItemCommands;
+import dev.itemloom.paper.integration.ComparisonExpansion;
+import dev.itemloom.paper.integration.CraftEngineSource;
 import dev.itemloom.paper.integration.MythicDrops;
 import dev.itemloom.paper.integration.NiPapiExpansion;
 import dev.itemloom.paper.integration.PapiBridge;
-import dev.itemloom.paper.integration.ComparisonExpansion;
-import dev.itemloom.paper.integration.CraftEngineSource;
 import dev.keystone.Keystone;
+import dev.keystone.config.ConfigProblems;
+import dev.keystone.lang.Lang;
 import dev.keystone.storage.StorageWriter;
+
+import online.toraka.lootbeam.LootBeam;
+import online.toraka.lootbeam.command.LootBeamCommand;
+import online.toraka.lootbeam.config.BeamLanguage;
+import online.toraka.lootbeam.data.PrefsCache;
+import online.toraka.lootbeam.data.PrefsStore;
+import online.toraka.lootbeam.engine.BeamEngine;
+import online.toraka.lootbeam.hook.CraftEngineHook;
+
+import org.bukkit.Bukkit;
+import org.bukkit.plugin.ServicePriority;
+import org.bukkit.plugin.java.JavaPlugin;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.function.BiFunction;
 import java.util.logging.Level;
-import org.bukkit.Bukkit;
-import org.bukkit.plugin.ServicePriority;
-import org.bukkit.plugin.java.JavaPlugin;
 
 /** Platform entry owns startup order and guarantees cleanup after partial initialization. */
 public final class ItemLoomPlugin extends JavaPlugin {
@@ -30,6 +42,8 @@ public final class ItemLoomPlugin extends JavaPlugin {
     @Override
     public void onLoad() {
         Keystone.init(this);
+        ConfigProblems.adminPermission("itemloom.admin", "lootbeam.admin");
+        ConfigProblems.reloadCommand("/lootbeam reload");
     }
 
     @Override
@@ -63,6 +77,22 @@ public final class ItemLoomPlugin extends JavaPlugin {
             mythic = MythicDrops.install(this, items);
             commands = new ItemCommands(this, items);
             commands.register();
+            Lang.overlay("lootbeam-", BeamLanguage.folder(), true);
+            Lang.load();
+            LootBeam.enable();
+            PrefsStore.setup();
+            PrefsCache.listen();
+            BeamEngine.listen();
+            CraftEngineHook.listen();
+            LootBeamCommand.register();
+            Bukkit.getScheduler()
+                    .runTask(
+                            this,
+                            () -> {
+                                CraftEngineHook.detect();
+                                LootBeam.active();
+                                ConfigProblems.notifyAdmins();
+                            });
             Bukkit.getScheduler().runTask(this, items::serverEnabled);
             getLogger().info("Loaded " + items.ids().size() + " items from " + input);
         } catch (Exception failure) {
@@ -78,6 +108,8 @@ public final class ItemLoomPlugin extends JavaPlugin {
         }
         stopped = true;
         try {
+            org.bukkit.event.HandlerList.unregisterAll(this);
+            LootBeam.disable();
             close(commands, "command jobs");
             commands = null;
             Bukkit.getServicesManager().unregisterAll(this);
@@ -106,6 +138,7 @@ public final class ItemLoomPlugin extends JavaPlugin {
                 items = null;
             } finally {
                 StorageWriter.shutdown();
+                PrefsStore.close();
             }
         }
     }

@@ -376,3 +376,11 @@ bags:
 - 保存后执行 `/il reload`。未知物品包/自有表、重复旧 ID、混用来源、非法范围及拼错配置键会拒绝候选并保留旧配置。MM 表和外部 provider 在使用时检查，允许它们稍后完成加载。
 
 新建袋子无需配置 `legacy-id`。自定义外观由管理员在自己的资源包和物品组件中设置，插件发布包只包含运行 JAR 与校验文件。
+
+## Loot beams
+
+`/lootbeam on|off` changes personal visibility; `/lootbeam sounds` toggles the chime. All players have `lootbeam.use` by default. OP-only `lootbeam.admin` permits `status`, `check`, `test <tier>` and `reload`. `beam` and `lb` are aliases.
+
+Configuration lives in `plugins/LootBeam/config.yml`. Tier order defines strength; matching checks CraftEngine ID overrides, tooltip style, material overrides and the default tier, then applies the enchantment bonus. Every dropped item gets its own nonpersistent display, retained until pickup, removal or chunk unload; distance limits visibility. The engine does not change item names. `lootbeam:beam` remains the display marker.
+
+Existing `plugins/LootBeam/lang/*.yml` messages override prefixed defaults. Invalid reloads preserve active configuration, language and entities. SQLite keeps table `lootbeam_player` in `plugins/LootBeam/data.db`; failed reads use read-only defaults and refuse writes until the stored record can be read. DialogMenu may load `online.toraka.lootbeam.data.PrefsCache.INSTANCE.peek(UUID)` and `PlayerPrefs.getBeams()/getSounds()` from ItemLoom. These names are retained for that concrete integration.

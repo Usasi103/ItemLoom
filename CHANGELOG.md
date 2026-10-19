@@ -1,5 +1,13 @@
 # 更新日志
 
+## [2.9.0] - 2026-10-19
+
+- Merge LootBeam into ItemLoom, retaining command aliases, permissions, legacy configuration/language/database paths, player preference reflection contracts and the `lootbeam:beam` marker.
+- Preserve per-item beams, distance visibility, rarity matching, optional drop chimes and read-only defaults after failed database reads. CraftEngine remains optional and its API is isolated behind cached reflection.
+- Move startup and reload helpers into ItemLoom, preserve transactional reloads, reject malformed tier fields, use parsed scalar values consistently, clamp large enchantment bonuses safely and stop preference retries before shutdown.
+- Keep public default configuration generic. Existing server data and CraftEngine beam assets stay in place; server artwork and custom rules are excluded from the public JAR.
+- Include the unchanged Keystone database helper and pinned, relocated HikariCP with source provenance and license text.
+
 ## 2.8.0 — 2026-10-14
 
 - 并入通用装备对比：数值差、已装备标记、Division 式品相条差段；部位、属性映射、输出文本、字体/图片 ID 与扫描间隔独立配置。不包含服务器配置、素材或专用迁移工具。

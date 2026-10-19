@@ -1,0 +1,29 @@
+lootbeam-help:
+- '&8[&b掉落光柱&8] &7指令：'
+- '&f/lootbeam on|off &8- &7开关自己看到的光柱'
+- '&f/lootbeam sounds &8- &7单独开关掉落提示音'
+- '&f/lootbeam status &8- &7查看运行状态与计数'
+- '&f/lootbeam check &8- &7报告手里那件东西会判成哪一档'
+- '&f/lootbeam test <档位> &8- &7在脚下放一根光柱'
+- '&f/lootbeam reload &8- &7重载配置'
+
+lootbeam-beams-on: '&8[&b掉落光柱&8] &7掉落光柱已&a开启&7。'
+lootbeam-beams-off: '&8[&b掉落光柱&8] &7掉落光柱已&c关闭&7，你不会再看到任何光柱。'
+lootbeam-sounds-on: '&8[&b掉落光柱&8] &7掉落提示音已&a开启&7。'
+lootbeam-sounds-off: '&8[&b掉落光柱&8] &7掉落提示音已&c关闭&7。'
+lootbeam-prefs-unavailable: '&8[&b掉落光柱&8] &c暂时读不到你的光柱设置，这次修改没有生效，也不会保存；请稍后再试。'
+
+lootbeam-reload-done: '&8[&b掉落光柱&8] &a配置已重载：&f{0}&a 个档位，&f{1}&a 条覆盖规则；场上光柱已按新配置重建。'
+
+lootbeam-status-beams: '&8[&b掉落光柱&8] &7总开关 &f{0}&7，当前 &f{1}&7 根在场，可见距离 &f{2}&7 格，开服以来新建 &f{3}&7 根。'
+
+lootbeam-check-empty: '&8[&b掉落光柱&8] &e手里没拿东西。'
+lootbeam-check-carrier: '&8[&b掉落光柱&8] &7这是特效载体，掉落时保留它自身的模型，不再附加光柱。'
+lootbeam-check-result: '&8[&b掉落光柱&8] &7判定为 {0}&7，依据：&f{1} &8({2}&8)'
+
+lootbeam-test-spawned: '&8[&b掉落光柱&8] &7已在脚下放一根 {0}&7 光柱，15 秒后消失。'
+lootbeam-test-unknown: '&8[&b掉落光柱&8] &c没有这个档位：{0}'
+lootbeam-test-failed: '&8[&b掉落光柱&8] &c造不出光柱物品 &f{0}&c，检查 CraftEngine 里这个 id 是否存在。'
+
+command-argument-missing: "Missing argument."
+command-argument-wrong: "Invalid argument."

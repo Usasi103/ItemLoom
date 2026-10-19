@@ -2,7 +2,7 @@
   "project": "Keystone",
   "version": "0.3.6",
   "revision": "3554cf5502ff4b52532511c396d5ef5c9bd29791",
-  "selection": "Transitive Java class closure used by the item engine. Runtime code is unchanged; one Javadoc permission example is anonymized.",
+  "selection": "Transitive Java class closure used by the item engine and loot beam preferences. Runtime code is unchanged; one Javadoc permission example is anonymized.",
   "sources": {
     "src/main/java/dev/keystone/Keystone.java": {
       "upstreamSha256": "ba1338c54f968a13b9e2f98be734199ccd11b5597bc9ec73964c638eb980f8e5",
@@ -151,6 +151,10 @@
     "src/main/java/dev/keystone/util/Texts.java": {
       "upstreamSha256": "687abf82a27e3eaa4d83331f98a1f17a47b4188e4882a4454633ddd0ff49aebe",
       "sha256": "687abf82a27e3eaa4d83331f98a1f17a47b4188e4882a4454633ddd0ff49aebe"
+    },
+    "src/main/java/dev/keystone/storage/DataSources.java": {
+      "upstreamSha256": "0ccfaa5b6b315d2651ef8bb098bb68514a532bdfff3c1f91266a1f56c847fdc7",
+      "sha256": "0ccfaa5b6b315d2651ef8bb098bb68514a532bdfff3c1f91266a1f56c847fdc7"
     }
   }
 }

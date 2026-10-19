@@ -1,0 +1,29 @@
+lootbeam-help:
+- '&8[&bLootBeam&8] &7Commands:'
+- '&f/lootbeam on|off &8- &7Show or hide loot beams for yourself'
+- '&f/lootbeam sounds &8- &7Toggle the drop chime separately'
+- '&f/lootbeam status &8- &7Runtime state and counters'
+- '&f/lootbeam check &8- &7Report which tier the held item resolves to'
+- '&f/lootbeam test <tier> &8- &7Spawn one beam at your feet'
+- '&f/lootbeam reload &8- &7Reload the configuration'
+
+lootbeam-beams-on: '&8[&bLootBeam&8] &7Loot beams &aenabled&7.'
+lootbeam-beams-off: '&8[&bLootBeam&8] &7Loot beams &cdisabled&7; you will not see any beams.'
+lootbeam-sounds-on: '&8[&bLootBeam&8] &7Drop chime &aenabled&7.'
+lootbeam-sounds-off: '&8[&bLootBeam&8] &7Drop chime &cdisabled&7.'
+lootbeam-prefs-unavailable: '&8[&bLootBeam&8] &cYour loot beam settings cannot be read right now, so this change was not applied or saved. Please try again later.'
+
+lootbeam-reload-done: '&8[&bLootBeam&8] &aReloaded: &f{0}&a tiers, &f{1}&a override rules; beams on the ground rebuilt with the new settings.'
+
+lootbeam-status-beams: '&8[&bLootBeam&8] &7Enabled &f{0}&7, &f{1}&7 active, visible within &f{2}&7 blocks, &f{3}&7 spawned since startup.'
+
+lootbeam-check-empty: '&8[&bLootBeam&8] &eYour main hand is empty.'
+lootbeam-check-carrier: '&8[&bLootBeam&8] &7This is a VFX carrier; it keeps its own model without an extra loot beam.'
+lootbeam-check-result: '&8[&bLootBeam&8] &7Resolves to {0}&7 via &f{1} &8({2}&8)'
+
+lootbeam-test-spawned: '&8[&bLootBeam&8] &7Spawned a {0}&7 beam at your feet; it disappears in 15s.'
+lootbeam-test-unknown: '&8[&bLootBeam&8] &cNo such tier: {0}'
+lootbeam-test-failed: '&8[&bLootBeam&8] &cCould not build beam item &f{0}&c; check that this id exists in CraftEngine.'
+
+command-argument-missing: "Missing argument."
+command-argument-wrong: "Invalid argument."

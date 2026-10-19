@@ -59,7 +59,7 @@ resources, legal texts, maintained build inputs and release tools. Run
 `python -B tools/verify_source_review.py`; release preparation requires this check.
 It verifies review coverage and hashes, not authorship or legal originality.
 
-`provenance/runtime-dependencies.json` pins the seven resolved included runtime
+`provenance/runtime-dependencies.json` pins the eight resolved included runtime
 artifacts by SHA-256 and records their official source URLs. `shadowJar` verifies
 that exact set before packaging. Version-matched complete legal texts from
 `licenses/` are included in the JAR and checked by content hash. ItemBridge has

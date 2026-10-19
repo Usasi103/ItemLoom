@@ -115,3 +115,9 @@ Developers obtain `dev.itemloom.api.ItemLoom` through Bukkit's ServicesManager t
 When reporting an [issue](https://github.com/Usasi103/ItemLoom/issues), include the ItemLoom and Paper versions, a minimal configuration, and relevant logs. Remove sensitive data before posting.
 
 ItemLoom is licensed under [GPL-3.0](LICENSE) and retains upstream and dependency attribution. See [NOTICE](NOTICE.md) and the [source records](provenance/README.md) for origins and modifications.
+
+## Loot beams
+
+ItemLoom includes tiered loot beams and personal sound preferences. It retains `/lootbeam` (`/beam`, `/lb`), `lootbeam.use` / `lootbeam.admin`, and the existing `plugins/LootBeam/` configuration, language and SQLite data paths. Upgrade Ambience and DialogMenu together, remove the standalone LootBeam JAR and retain its data directory.
+
+The optional CraftEngine integration supplies beam models. Retain an existing `loot_vfx` pack or configure your own CraftEngine beam items. Server artwork, sounds and custom override rules are excluded from the public distribution. Without CraftEngine the item engine runs normally and the beam module stays idle.

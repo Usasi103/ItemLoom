@@ -87,3 +87,7 @@ GPL-3.0、上游署名、Git 历史和历史 Releases 保留。工作者使用�
 - [待评估] 保留逐 tick 契约的维护索引及整服显示调度预算。
 - [待评估] 时间/UUID/纯 Java 条件便利节点、多语言和管理诊断。
 - [不在范围] 旧 NI/SX 命令和权限、任意旧 Java 二进制链接、SX 第三方生成器及原 SX 库存自动迁移；其他产品私有数据迁移在插件外处理。
+
+## Loot beam ownership
+
+The ItemLoom entry point owns beam configuration, language overlay, preference database, listeners, commands, deferred CraftEngine detection and shutdown. The compatibility namespace remains `online.toraka.lootbeam`; internal startup/configuration helpers live under `dev.itemloom.paper.beam`. Ambience no longer opens this database or registers beam listeners. Cached reflective CraftEngine calls are initialized through its plugin classloader only when enabled. Preference retries stop before shutdown drains the shared writer. Keystone DataSources is pinned unchanged from the vendored revision; HikariCP is relocated and Paper supplies the SQLite driver and SLF4J API.

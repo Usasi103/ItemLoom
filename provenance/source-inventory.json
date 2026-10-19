@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "version": "2.8.0",
-  "review_date": "2026-10-14",
+  "version": "2.9.0",
+  "review_date": "2026-10-19",
   "baseline_commit": "03f5da3945c22f6ae9aa504abd7b8365bbbea06c",
   "baseline_project_files_reviewed": 152,
-  "scope": "All own production Java implementations, individually retained minimal public API contracts, attributed vendored sources, production resources, maintained build/release tools and legal inputs.",
+  "scope": "All own production Java implementations, individually retained minimal public API contracts, attributed vendored sources, production resources, maintained build/release tools and legal inputs. LootBeam compatibility and optional CraftEngine ownership were reviewed for the 2.9.0 merge.",
   "limits": [
     "Retention is an engineering review decision, not proof of historical independent authorship.",
     "Contracts and permitted API surfaces were supplied to fresh implementation workers; coordinator had source exposure.",
@@ -13,6 +13,259 @@
     "The 2.8.0 comparison integration was reviewed with exposure to project-owned GearCompare source and actual CraftEngine interface bytecode; no claim of clean-room authorship. Server-specific content is excluded."
   ],
   "files": {
+    "LICENSE": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "19d0d1e0f1b65905627b0eefbab27cb22d677cd49b63ac22b43b1a3d8fdb9cd4"
+    },
+    "NOTICE.md": {
+      "classification": "reviewed-build-resource-or-audit-input",
+      "reason": "Retain accurate GPL/upstream history and exact attributed dependency notices; describe the full 2.6 replacement boundary and its source-exposure limits.",
+      "sha256_lf": "bd10e59ae9952e2f278746f95994426ee49cbe33c6b984189e9a822d31eded15"
+    },
+    "build.gradle.kts": {
+      "classification": "reviewed-build-input",
+      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
+      "sha256_lf": "df7860066acb405c564c4ef0f1186d1147258c85b055689db05bc7fc59467345"
+    },
+    "compat-ni/build.gradle.kts": {
+      "classification": "reviewed-build-input",
+      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
+      "sha256_lf": "bbef728593df76ee5acdcb84c38dc0b2bb2cb3dae5e703f8dc0961d0cc3f3f07"
+    },
+    "compat-sx/build.gradle.kts": {
+      "classification": "reviewed-build-input",
+      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
+      "sha256_lf": "5d11008b922e11ec9eb83f52acb288d5cf489aec207ed37c5e279aca29a43e61"
+    },
+    "core/build.gradle.kts": {
+      "classification": "reviewed-build-input",
+      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
+      "sha256_lf": "333b191e8329f48339539fadde24d3f997a7f8c6a3b6bfe9a20298cd26f98118"
+    },
+    "gradle.properties": {
+      "classification": "reviewed-build-resource-or-audit-input",
+      "reason": "Select the formal 2.7.0 release without changing the reviewed toolchain or runtime dependencies.",
+      "sha256_lf": "4b37a4acddded8230f181d6d2628d3b020c2049ba0d790ca33b9130062b4a9c6"
+    },
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "classification": "retained-build-bootstrap",
+      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
+      "sha256": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17",
+      "sha256_lf": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17"
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "classification": "retained-build-bootstrap",
+      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
+      "sha256_lf": "a180163249c7252412ddaee1c7adcf59f6494b1183136f690fbd9a3b8aaed00e"
+    },
+    "gradlew": {
+      "classification": "retained-build-bootstrap",
+      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
+      "sha256_lf": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3"
+    },
+    "gradlew.bat": {
+      "classification": "retained-build-bootstrap",
+      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
+      "sha256_lf": "2209f919a22528af59a2af2ad97e8d056cca18e39f7d87aa3fd549a73b180150"
+    },
+    "licenses/Apache-2.0.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "licenses/HikariCP-7.0.2-Apache-2.0.txt": {
+      "sha256_lf": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "licenses/asm-7.3.1-BSD-3-Clause.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "3d590b383ac641d856851775ed49145923207961efa6a8230393505f747a53c7"
+    },
+    "licenses/dependency-origins.md": {
+      "classification": "attributed-legal-text",
+      "reason": "Replace previous unlocated-source statement with rebuilt fork source and complete source-header credits; keep other dependency origins.",
+      "sha256_lf": "5519893ab0efd70699bb419fbab9d36f569575a71048861ec19798d1bebcf7d7"
+    },
+    "licenses/keystone-GPL-3.0.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "licenses/keystone-source.md": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "ef0858c645699281c42eac5772909935129b5637b5975b36eb90617a830f941d"
+    },
+    "licenses/nashorn-GPL-2.0-with-classpath.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
+    },
+    "licenses/nashorn-additional-license-info.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "69369283a3e40c098832bf4fd4fe38c7b780679a2a58d8f32fa892f639ed8424"
+    },
+    "licenses/nashorn-assembly-exception.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb"
+    },
+    "licenses/nashorn-double-conversion.md": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "7fcefc04d3f440e76f7cf1867c6bc01a9a3a01491c56b49db30f65156880bd43"
+    },
+    "licenses/nashorn-joni.md": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "42af97be383c0d60d0104b6385fad7525280eeae3b63a6be34f494f9a5e9b21b"
+    },
+    "licenses/snakeyaml-fork-NOTICE.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "New disclosure of SnakeYAML/Google GData source copyright headers and Catnies fork origin; explicitly ItemLoom-authored notice, not a claimed upstream NOTICE.",
+      "sha256_lf": "aabda6a38dee64c89405f67f18a370adda6e34eb018f6ed51e47910318b2db39"
+    },
+    "licenses/sparrow-ExtendedConstructor-NOTICE.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "0cbc8139a8d893099b7a764917dca3788969e12190bc6b493d3426b04f091211"
+    },
+    "licenses/sparrow-GPL-3.0.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad"
+    },
+    "paper26/build.gradle.kts": {
+      "classification": "reviewed-build-input",
+      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
+      "sha256_lf": "d627e83ce164e9cf3e7931a424d46156cff896707f2b90240c6a32292484ed30"
+    },
+    "paper26/src/main/resources/META-INF/licenses/itembridge-MIT.txt": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "cd159aaa2941fb56816ca0fd030e153d49cc7157a17b1936ba3f079852c56401"
+    },
+    "paper26/src/main/resources/comparison.yml": {
+      "classification": "reviewed-generic-configuration",
+      "reason": "Native comparison defaults with configurable equipment positions, provider mapping, output and font advances; no server-specific keys, images or resource pack.",
+      "sha256_lf": "9a95cf84443b2fe171ac99ba21c69c3bec022f3382401b20075d8e002a2f1361"
+    },
+    "paper26/src/main/resources/compat-sx/legacy-materials-26.2.tsv": {
+      "classification": "observed-platform-format-data",
+      "reason": "All 463 legacy identifiers and 256 data values observed through pinned Paper 26.2 build 123 public conversion API; independently compared exhaustively. See provenance/legacy-materials.md.",
+      "sha256_lf": "454ba4ca61840404a88d5d33b76f87bf99020cf75192b90622594b3c9fe40ba4"
+    },
+    "paper26/src/main/resources/lang/en_US.yml": {
+      "sha256_lf": "6c4fd18dc73136d028c4e7d9038dd47bba3145fe450a096845725e1af9fdd03a",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/resources/lang/zh_CN.yml": {
+      "sha256_lf": "5506494f241f8d11050831d3d4af9e82627c22ef68354e96c1eae2cf1ac63b86",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/resources/lootbeam/config.yml": {
+      "sha256_lf": "fec14d54fec3c5f63c85052a9be38bcd1744e4475a014044c2da5dd2d8cacce0",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/resources/plugin.yml": {
+      "classification": "reviewed-build-resource-or-audit-input",
+      "reason": "Keep the Paper entrypoint, command, permission and optional dependency contracts; describe direct supported NI/SX configuration loading.",
+      "sha256_lf": "0ad09708afff25d3008b78a0ca30f3d543c9706fa21eefcd2345f532b4d53cc2"
+    },
+    "provenance/runtime-dependencies.json": {
+      "classification": "reviewed-dependency-record",
+      "reason": "Keep exact runtime binaries; pin matching fork source archive/revision/counts and new complete attribution resource hash.",
+      "sha256_lf": "5a6c3859b78e26800cccedc410edec66945c81854374f9b2030a004c5a6e7041"
+    },
+    "provenance/snakeyaml-fork.md": {
+      "classification": "reviewed-dependency-record",
+      "reason": "Reproducible source/compiler/original/packaged bytecode correspondence with explicit normalization, module and ownership limits.",
+      "sha256_lf": "3472a78f0a7b19df9afeac0f2a56f37af37f542bbb144cce18d5bce7f8015159"
+    },
+    "settings.gradle.kts": {
+      "classification": "reviewed-build-input",
+      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
+      "sha256_lf": "575a330c56d6984e1b71d810b5ec72b04443cba0b477a9c54920906f3385f8db"
+    },
+    "tools/PackagedScriptCheck.java": {
+      "classification": "reviewed-release-tool",
+      "reason": "Project build/release inspection or standalone packaged-engine validation; retained to detect source, artifact, license or behavior drift, not included in runtime JAR.",
+      "sha256_lf": "a572739d5b5dbff2e1ea37000765b64800f3295a36a70dff5233ce74245126ca"
+    },
+    "tools/VerifyForkClasses.java": {
+      "classification": "reviewed-release-tool",
+      "reason": "Exact runtime class sets and normalized structural comparison preserving MethodParameters; reject code/parameter changes, missing/duplicate/multi-release classes and module descriptors.",
+      "sha256_lf": "778239751bd6783837162388da907a6f47d5be100bf4c802c01b84add1f4f609"
+    },
+    "tools/inventory.py": {
+      "classification": "reviewed-build-resource-or-audit-input",
+      "reason": "Configuration-only census for NI/SX roots; reads text without executing scripts or inspecting upstream implementation; refuses output inside input roots.",
+      "sha256_lf": "2f498ec29e36981dfa7f707acf6e9185c8c032d19d079e4be062b30d510ea009"
+    },
+    "tools/prepare_release.py": {
+      "classification": "reviewed-release-tool",
+      "reason": "Project build/release inspection or standalone packaged-engine validation; retained to detect source, artifact, license or behavior drift, not included in runtime JAR.",
+      "sha256_lf": "618a59f85fbdc43b376fbc0d638c424049292b3513e228f22baa5b7ab3915038"
+    },
+    "tools/verify_artifact.py": {
+      "classification": "reviewed-build-resource-or-audit-input",
+      "reason": "Verify actual plugin identity and packaged dependency/license content against exact reviewed inputs, reject duplicate archive entries and unintended private/NI/SX classes.",
+      "sha256_lf": "c7e22c8bef75b9ec1385f0c4e3f588df036bc09f1c79a24877e32ec3357fe7b9"
+    },
+    "tools/verify_fork_source.py": {
+      "classification": "reviewed-release-tool",
+      "reason": "Hash-gated source extraction and JDK25 rebuild; fresh external work directory and failed-run invalidation. No runtime plugin dependency or server writes.",
+      "sha256_lf": "559eded89ac441c100d5c2fb5e56d3d2f92b0991fa1c00144e970d3a889e3b30"
+    },
+    "tools/verify_release_guards.py": {
+      "classification": "reviewed-build-resource-or-audit-input",
+      "reason": "Negative artifact tests corrupt legal text, descriptors and duplicate archive entries to prove the artifact audit rejects damaged releases; outputs remain external.",
+      "sha256_lf": "5c52397c4f101ce0b2df2701f976d050b6034f96144f9439c59450d43d8975c0"
+    },
+    "tools/verify_source_review.py": {
+      "classification": "reviewed-release-tool",
+      "reason": "Extend existing drift coverage to the maintained fork-source correspondence record.",
+      "sha256_lf": "39036886880d1bf4d0f29b875aa10966e75ba2859ca40bda90ae3b6c37364983"
+    },
+    "vendor/itembridge/LICENSE": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "4dc293c99d08e55ae30382096d043d106ceebe9b535ffde04d343043d54f1561"
+    },
+    "vendor/itembridge/README.md": {
+      "classification": "reviewed-dependency-record",
+      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
+      "sha256_lf": "fe17a982fe4cbf91fcce532abba65ccaef8ba3e6738cc93b6acb4b078d09180b"
+    },
+    "vendor/keystone/LICENSE": {
+      "classification": "attributed-legal-text",
+      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
+      "sha256_lf": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "vendor/keystone/README.md": {
+      "classification": "reviewed-dependency-record",
+      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
+      "sha256_lf": "f43573b57a19e74986e6849c7415ac31c623abb520f26bd61687cd56098c3f06"
+    },
+    "vendor/keystone/build.gradle.kts": {
+      "classification": "reviewed-build-input",
+      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
+      "sha256_lf": "1014363b981e37d224d49e5d85dc8adc5dd3941dddec4e9436632173fefb76cf"
+    },
+    "vendor/keystone/upstream.json": {
+      "classification": "reviewed-dependency-record",
+      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
+      "sha256_lf": "e32cf289aae18fc436e6dfc9cc4831ba1b55e37523f394d45693ee93b8d654b2"
+    }
+  },
+  "support_files": {
     "compat-ni/src/main/java/dev/itemloom/compat/ni/NiArithmetic.java": {
       "classification": "contract-replacement-or-reviewed-integration",
       "reason": "Replace arithmetic parsing/evaluation from precedence, associativity, missing-operand and floating-point behavior contracts.",
@@ -321,7 +574,7 @@
     "paper26/src/main/java/dev/itemloom/paper/ItemLoomPlugin.java": {
       "classification": "contract-replacement-or-reviewed-integration",
       "reason": "Replace plugin initialization, input-root fallback, optional bridge/service publication and partial-startup shutdown cleanup. Reviewed 2.8.0 generic comparison provider/candidate APIs and lifecycle composition; existing rebuild contract retained.",
-      "sha256_lf": "5fb3dbda3a531f65bddb783e41cb12756e64d7ca66fec2d060aa6e3b7d977742"
+      "sha256_lf": "634211bdd7a1eb3b6fc938512ba02a85c16053050c8fdec2013800c1a7d1354f"
     },
     "paper26/src/main/java/dev/itemloom/paper/ItemProviders.java": {
       "classification": "contract-replacement-or-reviewed-integration",
@@ -432,6 +685,26 @@
       "classification": "contract-replacement-or-reviewed-integration",
       "reason": "Replace physical inventory/entity/event source capture and commit, including reentry and uncertain setter outcomes.",
       "sha256_lf": "9a813acda19d8927b80b655cfc3a4601dd2e0140cc71502104b8565989b549d8"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/beam/compat/ModuleFiles.java": {
+      "sha256_lf": "66641cb54e2ec830794a95cf89394b630090748bcd04fec13a9fae77419d600c",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/beam/config/ReloadValues.java": {
+      "sha256_lf": "deac32352c63d68b2a76142fde96dfdf7fb7599dd4795f24b658bdb62074b08b",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/beam/config/StartupConfigs.java": {
+      "sha256_lf": "d423842dfad6ebb01e29f147b9ddbe989bca53cc9aacea96ace26ad489500484",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/beam/data/PrefsLoad.java": {
+      "sha256_lf": "698fe011d2e2b538d41fa9bfdea4a58dfc1c748e9780145f3b6579b683f3f485",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
     },
     "paper26/src/main/java/dev/itemloom/paper/command/GiveRequest.java": {
       "classification": "contract-replacement-or-reviewed-integration",
@@ -963,6 +1236,76 @@
       "reason": "Add explicit preservation of SX-protected component values and absence during item updates.",
       "sha256_lf": "1d2cd6710f32ae6a500e9e81c46a3eb36ac8ef8ecd20f1ed7a3ce55528bde70c"
     },
+    "paper26/src/main/java/online/toraka/lootbeam/Log.java": {
+      "sha256_lf": "84fb8f991d7b371ef0d7bf6afdf2471790000761994e8c7d949b116205b326fb",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/LootBeam.java": {
+      "sha256_lf": "76ee05d4b2d5ec2b2e181a2b3a014b3710864125244a50618c02e3b9e3ef0500",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/command/LootBeamCommand.java": {
+      "sha256_lf": "69085a509ec59fccebbcc8e35bd604c82a7e447af18dda3798806297362f472a",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/config/BeamConfig.java": {
+      "sha256_lf": "d029f61ec4ea33774038409f95dda647c39b231c20ff9e468cc5e3d13163dc87",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/config/BeamLanguage.java": {
+      "sha256_lf": "e03e04ca7195fdd98b04b5f437244fe765bd93de8fc06fe6b0f977371a4549c0",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/data/PlayerPrefs.java": {
+      "sha256_lf": "2bb3fae653dff982e4f493c5e6c33fa514c6632a5a2789816d438a2ca2c76b69",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/data/PrefsCache.java": {
+      "sha256_lf": "da573e4926d0f722b756774c46b9211287dd326fa57ac8b3cbeff9339326a83a",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/data/PrefsDatabase.java": {
+      "sha256_lf": "e76b94c9f7e533f95852f90ecd3540eaa15656211124c640efaddf053733af6f",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/data/PrefsStore.java": {
+      "sha256_lf": "aa04b75a025e9699c3a635286636042195efa04f0326082c95800d510de553cc",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/engine/BeamEngine.java": {
+      "sha256_lf": "31ce3ff6c235bb447889c45e89414618415ca2cc717ab9ff7744aec7255c146e",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/engine/Tier.java": {
+      "sha256_lf": "6b59600a9e57ed38800bf5290105f355947335a82add0a98793ace6c83caa11c",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/engine/TierResolver.java": {
+      "sha256_lf": "ea920e4a3b7d33fd81805a561da5f9836d84af42fb3e3dc160434eaf3621c603",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/hook/CraftEngineHook.java": {
+      "sha256_lf": "8abcd67acfb5105d4b923141871ca7aca789ce93629f2feca8af0f66437fb677",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/hook/CraftEngineItemsBridge.java": {
+      "sha256_lf": "15ef5e5719d3d44b3fb3efab8f014c70b3e086f35887369230718ad3bbec2090",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
     "vendor/itembridge/src/main/java/cn/gtemc/itembridge/hook/HookHelper.java": {
       "classification": "attributed-dependency-customization",
       "reason": "ItemLoom discovery customization for pinned MIT ItemBridge 1.0.32; removes NI/SX provider registrations and class links. Remaining provider/core bytecode remains attributed upstream dependency.",
@@ -1113,6 +1456,11 @@
       "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
       "sha256_lf": "0c69df0acba2df13ff883c857ad19afdaf96ec48ca3aa394ec4f2ded81959315"
     },
+    "vendor/keystone/src/main/java/dev/keystone/storage/DataSources.java": {
+      "sha256_lf": "0ccfaa5b6b315d2651ef8bb098bb68514a532bdfff3c1f91266a1f56c847fdc7",
+      "classification": "reviewed-migration-input",
+      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    },
     "vendor/keystone/src/main/java/dev/keystone/storage/FileBackup.java": {
       "classification": "attributed-dependency-source",
       "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
@@ -1152,239 +1500,6 @@
       "classification": "attributed-dependency-source",
       "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
       "sha256_lf": "687abf82a27e3eaa4d83331f98a1f17a47b4188e4882a4454633ddd0ff49aebe"
-    }
-  },
-  "support_files": {
-    "LICENSE": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "19d0d1e0f1b65905627b0eefbab27cb22d677cd49b63ac22b43b1a3d8fdb9cd4"
-    },
-    "NOTICE.md": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Retain accurate GPL/upstream history and exact attributed dependency notices; describe the full 2.6 replacement boundary and its source-exposure limits.",
-      "sha256_lf": "a0aced2883e1edfecbea702471c547e74111b9702b239b9e0a08ce7c4d08d773"
-    },
-    "build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "df7860066acb405c564c4ef0f1186d1147258c85b055689db05bc7fc59467345"
-    },
-    "compat-ni/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "bbef728593df76ee5acdcb84c38dc0b2bb2cb3dae5e703f8dc0961d0cc3f3f07"
-    },
-    "compat-sx/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "5d11008b922e11ec9eb83f52acb288d5cf489aec207ed37c5e279aca29a43e61"
-    },
-    "core/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "333b191e8329f48339539fadde24d3f997a7f8c6a3b6bfe9a20298cd26f98118"
-    },
-    "gradle.properties": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Select the formal 2.7.0 release without changing the reviewed toolchain or runtime dependencies.",
-      "sha256_lf": "7679a82fa3dbffcce9b5d65a384d41c15c9259b1f6a1c5af637a3b19030cfecc"
-    },
-    "gradle/wrapper/gradle-wrapper.jar": {
-      "classification": "retained-build-bootstrap",
-      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
-      "sha256": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17",
-      "sha256_lf": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17"
-    },
-    "gradle/wrapper/gradle-wrapper.properties": {
-      "classification": "retained-build-bootstrap",
-      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
-      "sha256_lf": "a180163249c7252412ddaee1c7adcf59f6494b1183136f690fbd9a3b8aaed00e"
-    },
-    "gradlew": {
-      "classification": "retained-build-bootstrap",
-      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
-      "sha256_lf": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3"
-    },
-    "gradlew.bat": {
-      "classification": "retained-build-bootstrap",
-      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
-      "sha256_lf": "2209f919a22528af59a2af2ad97e8d056cca18e39f7d87aa3fd549a73b180150"
-    },
-    "licenses/Apache-2.0.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-    },
-    "licenses/asm-7.3.1-BSD-3-Clause.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "3d590b383ac641d856851775ed49145923207961efa6a8230393505f747a53c7"
-    },
-    "licenses/dependency-origins.md": {
-      "classification": "attributed-legal-text",
-      "reason": "Replace previous unlocated-source statement with rebuilt fork source and complete source-header credits; keep other dependency origins.",
-      "sha256_lf": "5519893ab0efd70699bb419fbab9d36f569575a71048861ec19798d1bebcf7d7"
-    },
-    "licenses/keystone-GPL-3.0.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
-    },
-    "licenses/keystone-source.md": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "c68920dd46ead7cfd0e9d71211b83cf300ea9d121df527ded3aee0889881b0ae"
-    },
-    "licenses/nashorn-GPL-2.0-with-classpath.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
-    },
-    "licenses/nashorn-additional-license-info.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "69369283a3e40c098832bf4fd4fe38c7b780679a2a58d8f32fa892f639ed8424"
-    },
-    "licenses/nashorn-assembly-exception.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb"
-    },
-    "licenses/nashorn-double-conversion.md": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "7fcefc04d3f440e76f7cf1867c6bc01a9a3a01491c56b49db30f65156880bd43"
-    },
-    "licenses/nashorn-joni.md": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "42af97be383c0d60d0104b6385fad7525280eeae3b63a6be34f494f9a5e9b21b"
-    },
-    "licenses/snakeyaml-fork-NOTICE.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "New disclosure of SnakeYAML/Google GData source copyright headers and Catnies fork origin; explicitly ItemLoom-authored notice, not a claimed upstream NOTICE.",
-      "sha256_lf": "aabda6a38dee64c89405f67f18a370adda6e34eb018f6ed51e47910318b2db39"
-    },
-    "licenses/sparrow-ExtendedConstructor-NOTICE.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "0cbc8139a8d893099b7a764917dca3788969e12190bc6b493d3426b04f091211"
-    },
-    "licenses/sparrow-GPL-3.0.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad"
-    },
-    "paper26/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "b51998a592aee6db93ff4d1bf00489f932322ef9b7f302d1efd5dd0e64bed79a"
-    },
-    "paper26/src/main/resources/META-INF/licenses/itembridge-MIT.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "cd159aaa2941fb56816ca0fd030e153d49cc7157a17b1936ba3f079852c56401"
-    },
-    "paper26/src/main/resources/comparison.yml": {
-      "classification": "reviewed-generic-configuration",
-      "reason": "Native comparison defaults with configurable equipment positions, provider mapping, output and font advances; no server-specific keys, images or resource pack.",
-      "sha256_lf": "9a95cf84443b2fe171ac99ba21c69c3bec022f3382401b20075d8e002a2f1361"
-    },
-    "paper26/src/main/resources/compat-sx/legacy-materials-26.2.tsv": {
-      "classification": "observed-platform-format-data",
-      "reason": "All 463 legacy identifiers and 256 data values observed through pinned Paper 26.2 build 123 public conversion API; independently compared exhaustively. See provenance/legacy-materials.md.",
-      "sha256_lf": "454ba4ca61840404a88d5d33b76f87bf99020cf75192b90622594b3c9fe40ba4"
-    },
-    "paper26/src/main/resources/plugin.yml": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Keep the Paper entrypoint, command, permission and optional dependency contracts; describe direct supported NI/SX configuration loading.",
-      "sha256_lf": "13c9eeee74bb489624e9f6fc80eb80a0729c7d34db3cc1d61f4940d8f0008574"
-    },
-    "provenance/runtime-dependencies.json": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Keep exact runtime binaries; pin matching fork source archive/revision/counts and new complete attribution resource hash.",
-      "sha256_lf": "d5e669ee4130942a80ac7efa1249b6042f838ebebd5ccc63c6f84fd237ed06f1"
-    },
-    "provenance/snakeyaml-fork.md": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Reproducible source/compiler/original/packaged bytecode correspondence with explicit normalization, module and ownership limits.",
-      "sha256_lf": "3472a78f0a7b19df9afeac0f2a56f37af37f542bbb144cce18d5bce7f8015159"
-    },
-    "settings.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "575a330c56d6984e1b71d810b5ec72b04443cba0b477a9c54920906f3385f8db"
-    },
-    "tools/PackagedScriptCheck.java": {
-      "classification": "reviewed-release-tool",
-      "reason": "Project build/release inspection or standalone packaged-engine validation; retained to detect source, artifact, license or behavior drift, not included in runtime JAR.",
-      "sha256_lf": "a572739d5b5dbff2e1ea37000765b64800f3295a36a70dff5233ce74245126ca"
-    },
-    "tools/VerifyForkClasses.java": {
-      "classification": "reviewed-release-tool",
-      "reason": "Exact runtime class sets and normalized structural comparison preserving MethodParameters; reject code/parameter changes, missing/duplicate/multi-release classes and module descriptors.",
-      "sha256_lf": "778239751bd6783837162388da907a6f47d5be100bf4c802c01b84add1f4f609"
-    },
-    "tools/inventory.py": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Configuration-only census for NI/SX roots; reads text without executing scripts or inspecting upstream implementation; refuses output inside input roots.",
-      "sha256_lf": "2f498ec29e36981dfa7f707acf6e9185c8c032d19d079e4be062b30d510ea009"
-    },
-    "tools/prepare_release.py": {
-      "classification": "reviewed-release-tool",
-      "reason": "Project build/release inspection or standalone packaged-engine validation; retained to detect source, artifact, license or behavior drift, not included in runtime JAR.",
-      "sha256_lf": "618a59f85fbdc43b376fbc0d638c424049292b3513e228f22baa5b7ab3915038"
-    },
-    "tools/verify_artifact.py": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Verify actual plugin identity and packaged dependency/license content against exact reviewed inputs, reject duplicate archive entries and unintended private/NI/SX classes.",
-      "sha256_lf": "c7e22c8bef75b9ec1385f0c4e3f588df036bc09f1c79a24877e32ec3357fe7b9"
-    },
-    "tools/verify_fork_source.py": {
-      "classification": "reviewed-release-tool",
-      "reason": "Hash-gated source extraction and JDK25 rebuild; fresh external work directory and failed-run invalidation. No runtime plugin dependency or server writes.",
-      "sha256_lf": "559eded89ac441c100d5c2fb5e56d3d2f92b0991fa1c00144e970d3a889e3b30"
-    },
-    "tools/verify_release_guards.py": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Negative artifact tests corrupt legal text, descriptors and duplicate archive entries to prove the artifact audit rejects damaged releases; outputs remain external.",
-      "sha256_lf": "5c52397c4f101ce0b2df2701f976d050b6034f96144f9439c59450d43d8975c0"
-    },
-    "tools/verify_source_review.py": {
-      "classification": "reviewed-release-tool",
-      "reason": "Extend existing drift coverage to the maintained fork-source correspondence record.",
-      "sha256_lf": "39036886880d1bf4d0f29b875aa10966e75ba2859ca40bda90ae3b6c37364983"
-    },
-    "vendor/itembridge/LICENSE": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "4dc293c99d08e55ae30382096d043d106ceebe9b535ffde04d343043d54f1561"
-    },
-    "vendor/itembridge/README.md": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
-      "sha256_lf": "fe17a982fe4cbf91fcce532abba65ccaef8ba3e6738cc93b6acb4b078d09180b"
-    },
-    "vendor/keystone/LICENSE": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
-    },
-    "vendor/keystone/README.md": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
-      "sha256_lf": "52471b44251f026ea5305cccee5da3fda1ef19f878a813ecbb9af190533d7786"
-    },
-    "vendor/keystone/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "83d4b63a1292cdb93db6ed5b396107ff320afff0f93e9d248170224d4f174d7f"
-    },
-    "vendor/keystone/upstream.json": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
-      "sha256_lf": "5df296839b23ffb20924dad62fe68e4be832fd7b8d7bf5cb3b649b51ea2ebcb6"
     }
   }
 }
