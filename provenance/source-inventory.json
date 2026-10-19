@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "version": "2.9.0",
-  "review_date": "2026-10-19",
-  "baseline_commit": "03f5da3945c22f6ae9aa504abd7b8365bbbea06c",
-  "baseline_project_files_reviewed": 152,
+  "version": "2.10.0",
+  "review_date": "2026-10-20",
+  "baseline_commit": "68b8640a4c39d863b646208fe7471918a1cc2ca5",
+  "baseline_project_files_reviewed": 311,
   "scope": "All own production Java implementations, individually retained minimal public API contracts, attributed vendored sources, production resources, maintained build/release tools and legal inputs. LootBeam compatibility and optional CraftEngine ownership were reviewed for the 2.9.0 merge.",
   "limits": [
     "Retention is an engineering review decision, not proof of historical independent authorship.",
@@ -46,7 +46,7 @@
     "gradle.properties": {
       "classification": "reviewed-build-resource-or-audit-input",
       "reason": "Select the formal 2.7.0 release without changing the reviewed toolchain or runtime dependencies.",
-      "sha256_lf": "4b37a4acddded8230f181d6d2628d3b020c2049ba0d790ca33b9130062b4a9c6"
+      "sha256_lf": "79b028befa2c8d4575fb5046d01ddeea05b71eb25ffcec772cfd340224b31c94"
     },
     "gradle/wrapper/gradle-wrapper.jar": {
       "classification": "retained-build-bootstrap",
@@ -263,6 +263,76 @@
       "classification": "reviewed-dependency-record",
       "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
       "sha256_lf": "e32cf289aae18fc436e6dfc9cc4831ba1b55e37523f394d45693ee93b8d654b2"
+    },
+    "paper26/src/main/java/online/toraka/ambience/compat/ModuleFiles.java": {
+      "sha256_lf": "65d8228700780b7b2b44fefedbf48fc2878882be010adb0fbfededa478c6bea9",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/online/toraka/ambience/config/ReloadValues.java": {
+      "sha256_lf": "551e339a00d3d06083f02e86320cabd22ec0e765a075a1732187d7c88a0c6665",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/online/toraka/ambience/config/StartupConfigs.java": {
+      "sha256_lf": "bdff786c653484fc4ce2cb78167c37ecaf84071de2586828e3715da58e59922a",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/online/toraka/ambience/data/PrefsLoad.java": {
+      "sha256_lf": "ad511078caee9eb517f0370f991c88aebcb429f94cd6d7aca9baa36a3808845a",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/BindingCommands.java": {
+      "sha256_lf": "5990391e07a025372dda55b9c6545123acb77f9a2bc6a6999e3f201706fa8fc2",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/BindingItems.java": {
+      "sha256_lf": "3402e5581fb9b51e727aadd8bc21149d98c98ff306892c23e5fa1b66bdb67c0d",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/BindingModule.java": {
+      "sha256_lf": "eb7940a3749f7008f0f61ff5a76a99816c0afe154f4501d2ea5be1a91f5283fe",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/BindingSettings.java": {
+      "sha256_lf": "38ac6bc45acb07de4fc5c3bab90631af11f384055bc8e9959fab0290d252e457",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/ForeignMailbox.java": {
+      "sha256_lf": "22ee776b691975f485e559122446e8182a82b574ae7b74689fd8c865a5a69fdd",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/ForeignReturns.java": {
+      "sha256_lf": "21f9a07488345e473f3a023f4b3ffc87a8a493749cc97abfb0fef4facfd8502f",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/MalkuthMailbox.java": {
+      "sha256_lf": "6e14ddef4b525aeb401d18e241e23fb2e6f8ba2534e453f0ffeee201dd3da5b8",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/ReturnJournal.java": {
+      "sha256_lf": "a102720a1a4c86197f560ae118d298d44a518c81f008e041cea564866cc57c3f",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/dev/itemloom/paper/binding/StoredInventoryProof.java": {
+      "sha256_lf": "02554370c8ceacb15f80ce313800534c60778e59d3d57ad749069c99d7aaff2c",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/resources/binding.yml": {
+      "sha256_lf": "f9fe008d8a4f1cc62747bd32f716138c1e766c2364fdcf151cde4adebac71c2a",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
     }
   },
   "support_files": {
@@ -574,7 +644,7 @@
     "paper26/src/main/java/dev/itemloom/paper/ItemLoomPlugin.java": {
       "classification": "contract-replacement-or-reviewed-integration",
       "reason": "Replace plugin initialization, input-root fallback, optional bridge/service publication and partial-startup shutdown cleanup. Reviewed 2.8.0 generic comparison provider/candidate APIs and lifecycle composition; existing rebuild contract retained.",
-      "sha256_lf": "634211bdd7a1eb3b6fc938512ba02a85c16053050c8fdec2013800c1a7d1354f"
+      "sha256_lf": "77c76d1b02cc8b924db506b4df0a53f0eb083c96498ee1bef33cc4ef49a8b09d"
     },
     "paper26/src/main/java/dev/itemloom/paper/ItemProviders.java": {
       "classification": "contract-replacement-or-reviewed-integration",

@@ -1,0 +1,30 @@
+# 升级时会保留旧 Soulbind/config.yml 的值。绑定 PDC 名称保持不变。
+markers: ['不可交易']
+detect:
+  lore: true
+  nbt: true
+  name: false
+bind:
+  on-slot-change: true
+  on-pickup: true
+  on-cursor: true
+  notify: true
+  lore:
+    enabled: false
+    line: '&8✦ 灵魂绑定 &7{player}'
+protect:
+  containers: true
+  pickup: true
+  armor-stand: true
+  hopper-transfer: false
+  hopper-pickup: false
+foreign-item:
+  action: return
+  ignore-creative: true
+  mail-sender: 灵魂绑定
+  mail-reason: 绑定物品归还
+deny-message:
+  mode: actionbar
+  gui-mode: chat
+  cooldown: 1
+bypass-permission: torakasoulbind.bypass

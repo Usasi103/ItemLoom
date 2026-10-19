@@ -1,3 +1,9 @@
+## [2.10.0] - 2026-10-20
+
+- Host Soulbind binding, ownership protection, container/pickup protection and wrong-owner returns in ItemLoom.
+- Preserve legacy Soulbind/Malkuth configuration, language files and 	orakasoulbind:owner / owner_name PDC data; return journals use stable Malkuth mailbox delivery IDs.
+- Keep LootBeam/Ambience integration from 2.9.0 unchanged.
+
 # 更新日志
 
 ## [2.9.0] - 2026-10-19
