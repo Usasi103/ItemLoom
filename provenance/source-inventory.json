@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "version": "2.10.0",
-  "review_date": "2026-10-20",
+  "version": "2.10.1",
+  "review_date": "2026-10-22",
   "baseline_commit": "68b8640a4c39d863b646208fe7471918a1cc2ca5",
   "baseline_project_files_reviewed": 311,
   "scope": "All own production Java implementations, individually retained minimal public API contracts, attributed vendored sources, production resources, maintained build/release tools and legal inputs. LootBeam compatibility and optional CraftEngine ownership were reviewed for the 2.9.0 merge.",
@@ -45,8 +45,8 @@
     },
     "gradle.properties": {
       "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Select the formal 2.7.0 release without changing the reviewed toolchain or runtime dependencies.",
-      "sha256_lf": "79b028befa2c8d4575fb5046d01ddeea05b71eb25ffcec772cfd340224b31c94"
+      "reason": "Formal 2.10.1 version and current Java build settings; required to reproduce the distribution.",
+      "sha256_lf": "6aa3dc3b2e6203a27705e544742507f45b255892eee018d36e985260604e3ed5"
     },
     "gradle/wrapper/gradle-wrapper.jar": {
       "classification": "retained-build-bootstrap",
@@ -1078,8 +1078,8 @@
     },
     "paper26/src/main/java/dev/itemloom/paper/display/OrderedDisplayHandler.java": {
       "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace ordered asynchronous rendering, bounded queues, canonical fallback, successful-write proofs and inbound return guards.",
-      "sha256_lf": "c64ea5d50b21d80692ac81a7ab3898ac61a011f395eca0bd7688141f2f540db6"
+      "reason": "Retain ordered bounded display transport and inbound proof protection; timed-out work drains canonical packets, waits for a main-thread acknowledgement and resyncs without replay; explicit stop and channel termination invalidate recovery.",
+      "sha256_lf": "755a7ba68a767e9c004201d7ceffca4dfd34d6bd306566eb69c60ff59f82c7ce"
     },
     "paper26/src/main/java/dev/itemloom/paper/display/ProofItemCopies.java": {
       "classification": "contract-replacement-or-reviewed-integration",
@@ -1093,8 +1093,8 @@
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/CraftEngineSource.java": {
       "classification": "reviewed-generic-comparison-integration",
-      "reason": "Optional adapter for the actual CraftEngine 26.9.1 public ItemSource/registerItemSource interfaces; native ItemLoom identity, no CE binaries or injected classes.",
-      "sha256_lf": "38ad63df5ef82a8abb036498a3ecdc01b4b6a8be2822982da4218ed27277ed8a"
+      "reason": "Retain optional CraftEngine source integration; lowercase registry identity matches the actual external-source configuration processor and preserves generated ItemLoom identity.",
+      "sha256_lf": "6b7e130a49fd8afac2f19fa3780d5ad7b5a6992a5d00c2733d78c2b917909e5c"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/ExternalItemMaterial.java": {
       "classification": "contract-replacement-or-reviewed-integration",

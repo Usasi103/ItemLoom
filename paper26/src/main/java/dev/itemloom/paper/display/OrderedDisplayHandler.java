@@ -75,6 +75,8 @@ public final class OrderedDisplayHandler extends ChannelDuplexHandler {
     private final ArrayDeque<Pending> queue = new ArrayDeque<>();
     private final AtomicBoolean resyncPending = new AtomicBoolean();
     private Flight flight;
+    private ScheduledFuture<?> recovery;
+    private long recoveryGeneration;
     private int items;
     private boolean startQueued;
     private boolean delivering;
@@ -237,8 +239,48 @@ public final class OrderedDisplayHandler extends ChannelDuplexHandler {
     }
 
     private synchronized void timeout(ChannelHandlerContext ctx, Flight current) {
-        if (flight == current && !terminated)
-            fallback(ctx, new IllegalStateException("Display rendering timed out"));
+        if (flight != current || terminated) return;
+        report(new IllegalStateException("Display rendering timed out"));
+        passthrough = true;
+        cancelFlight();
+        for (Pending entry : queue) entry.result = null;
+        advance(ctx);
+        if (terminated || wanted == null) return;
+        long generation = ++recoveryGeneration;
+        try {
+            recovery =
+                    ctx.executor()
+                            .schedule(() -> recover(ctx, generation), 1, TimeUnit.SECONDS);
+        } catch (RuntimeException failure) {
+            stopRendering(ctx);
+        }
+    }
+
+    private synchronized void recover(ChannelHandlerContext ctx, long generation) {
+        if (terminated || wanted == null || generation != recoveryGeneration) return;
+        try {
+            // A main-thread acknowledgement prevents repeated retries while it is still stalled.
+            scheduler.accept(
+                    () -> {
+                        try {
+                            ctx.executor().execute(() -> resume(ctx, generation));
+                        } catch (RuntimeException rejected) {
+                            synchronized (this) {
+                                terminate();
+                            }
+                        }
+                    });
+        } catch (RuntimeException failure) {
+            stopRendering(ctx);
+        }
+    }
+
+    private synchronized void resume(ChannelHandlerContext ctx, long generation) {
+        if (terminated || wanted == null || generation != recoveryGeneration) return;
+        recovery = null;
+        passthrough = false;
+        requestResync();
+        advance(ctx);
     }
 
     private void fallback(ChannelHandlerContext ctx, Throwable failure) {
@@ -249,6 +291,7 @@ public final class OrderedDisplayHandler extends ChannelDuplexHandler {
 
     public synchronized void stopRendering(ChannelHandlerContext ctx) {
         passthrough = true;
+        cancelRecovery();
         cancelFlight();
         for (Pending entry : queue) entry.result = null;
         wanted = null;
@@ -381,9 +424,16 @@ public final class OrderedDisplayHandler extends ChannelDuplexHandler {
         flight = null;
     }
 
+    private void cancelRecovery() {
+        recoveryGeneration++;
+        if (recovery != null) recovery.cancel(false);
+        recovery = null;
+    }
+
     private void terminate() {
         if (terminated) return;
         terminated = true;
+        cancelRecovery();
         cancelFlight();
         while (!queue.isEmpty()) {
             Pending pending = queue.removeFirst();

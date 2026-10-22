@@ -698,6 +698,41 @@ final class ItemDisplayProbe {
                     "stalled main-thread task has bounded queue residence");
             h.tasks.forEach(Runnable::run);
             c.that(h.renders.get() == 0, "timed-out task cannot later render");
+            h.tasks.clear();
+            h.channel.advanceTimeBy(1, java.util.concurrent.TimeUnit.SECONDS);
+            h.channel.runScheduledPendingTasks();
+            h.channel.write(slot(named("during recovery")));
+            h.channel.flush();
+            c.that(
+                    h.output.contains("during recovery") && h.renders.get() == 0,
+                    "recovery waits for a main-thread acknowledgement while canonical packets flow");
+            h.tasks.removeFirst().run();
+            h.channel.runPendingTasks();
+            h.tasks.removeFirst().run();
+            h.channel.write(slot(named("recovered")));
+            h.channel.flush();
+            h.channel.runPendingTasks();
+            h.tasks.removeFirst().run();
+            h.channel.runPendingTasks();
+            c.that(
+                    h.renders.get() == 1 && h.output.contains("display") && h.errors.size() == 1,
+                    "the same connection renders again after one timeout without replaying old work");
+        }
+        try (Harness h = new Harness()) {
+            h.channel.write(slot(named("server")));
+            h.channel.runPendingTasks();
+            h.channel.advanceTimeBy(251, java.util.concurrent.TimeUnit.MILLISECONDS);
+            h.channel.runScheduledPendingTasks();
+            h.channel.advanceTimeBy(1, java.util.concurrent.TimeUnit.SECONDS);
+            h.channel.runScheduledPendingTasks();
+            h.handler.stopRendering(h.channel.pipeline().context(h.handler));
+            h.tasks.forEach(Runnable::run);
+            h.channel.runPendingTasks();
+            h.channel.write(slot(named("stopped")));
+            h.channel.flush();
+            c.that(
+                    h.renders.get() == 0 && h.output.contains("stopped"),
+                    "explicit stop invalidates queued recovery and cannot revive rendering");
         }
         try (Harness h = new Harness()) {
             var packet =

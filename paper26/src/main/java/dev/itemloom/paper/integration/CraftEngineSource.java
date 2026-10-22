@@ -15,6 +15,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 /** Optional public ItemSource adapter, verified against CraftEngine 26.9.1's shipped interfaces. */
 public final class CraftEngineSource {
     private static final String ROOT = "net.momirealms.craftengine.";
+    private static final String SOURCE = "itemloom";
 
     private CraftEngineSource() {}
 
@@ -45,7 +46,7 @@ public final class CraftEngineSource {
             Object previous =
                     compatibility
                             .getMethod("getItemSource", String.class)
-                            .invoke(registry, "ItemLoom");
+                            .invoke(registry, SOURCE);
             if (previous != null && !"ItemLoom ItemSource".equals(previous.toString())) {
                 throw new IllegalStateException(
                         "CraftEngine ItemLoom source is already registered");
@@ -63,7 +64,7 @@ public final class CraftEngineSource {
                                         default -> null;
                                     };
                                 }
-                                if (method.getName().equals("plugin")) return "ItemLoom";
+                                if (method.getName().equals("plugin")) return SOURCE;
                                 ItemsService service = active.get();
                                 if (service == null) return null;
                                 if (method.getName().equals("build")) {

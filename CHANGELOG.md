@@ -1,10 +1,16 @@
+# 更新日志
+
+## [2.10.1] - 2026-10-22
+
+- Register the CraftEngine item source under lowercase `itemloom`, matching CraftEngine's configuration lookup. Mixed-case `source: ItemLoom` configurations now resolve through the actual external-source processor.
+- Recover display rendering on the same connection after a 250 ms timeout: drain original packets in order, wait one second and a main-thread acknowledgement, then resync inventory. Cancelled render work is never replayed; explicit shutdown cancels recovery and inbound proof checks remain active.
+- Extend the Paper packet probe with timeout recovery and explicit-stop checks, and exercise CraftEngine's configured external-source processor rather than only the direct registry API.
+
 ## [2.10.0] - 2026-10-20
 
 - Host Soulbind binding, ownership protection, container/pickup protection and wrong-owner returns in ItemLoom.
 - Preserve legacy Soulbind/Malkuth configuration, language files and 	orakasoulbind:owner / owner_name PDC data; return journals use stable Malkuth mailbox delivery IDs.
 - Keep LootBeam/Ambience integration from 2.9.0 unchanged.
-
-# 更新日志
 
 ## [2.9.0] - 2026-10-19
 

@@ -334,7 +334,7 @@ final class ComparisonProbe {
         Object engine = engineType.getMethod("instance").invoke(null);
         Object registry = engineType.getMethod("compatibilityManager").invoke(engine);
         Object source =
-                registryType.getMethod("getItemSource", String.class).invoke(registry, "ItemLoom");
+                registryType.getMethod("getItemSource", String.class).invoke(registry, "itemloom");
         check(source != null, "CraftEngine native source registered", checks);
         String id =
                 service.ids().stream()
@@ -351,6 +351,28 @@ final class ComparisonProbe {
         check(
                 id.equals(sourceType.getMethod("id", itemType).invoke(source, wrapped)),
                 "CraftEngine native source identifies the generated item",
+                checks);
+        Class<?> processorType =
+                Class.forName(root + "core.item.processor.ExternalSourceProcessor", true, loader);
+        Class<?> factoryType =
+                Class.forName(root + "core.item.processor.ItemProcessorFactory", true, loader);
+        Class<?> configType = Class.forName(root + "core.plugin.config.ConfigValue", true, loader);
+        Object config =
+                configType
+                        .getMethod("of", String.class, Object.class)
+                        .invoke(
+                                null,
+                                "probe.external",
+                                Map.of("source", "ItemLoom", "id", id, "replace", true));
+        Object factory = processorType.getField("FACTORY").get(null);
+        Object processor = factoryType.getMethod("create", configType).invoke(factory, config);
+        Object processed = contextType.getMethod("empty").invoke(null);
+        processorType.getMethod("apply", contextType).invoke(processor, processed);
+        Object external = contextType.getMethod("item").invoke(processed);
+        check(
+                external != null
+                        && id.equals(sourceType.getMethod("id", itemType).invoke(source, external)),
+                "CraftEngine configured mixed-case source resolves through ExternalSourceProcessor",
                 checks);
         check(
                 sourceType
