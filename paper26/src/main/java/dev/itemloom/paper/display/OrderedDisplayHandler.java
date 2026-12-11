@@ -248,9 +248,7 @@ public final class OrderedDisplayHandler extends ChannelDuplexHandler {
         if (terminated || wanted == null) return;
         long generation = ++recoveryGeneration;
         try {
-            recovery =
-                    ctx.executor()
-                            .schedule(() -> recover(ctx, generation), 1, TimeUnit.SECONDS);
+            recovery = ctx.executor().schedule(() -> recover(ctx, generation), 1, TimeUnit.SECONDS);
         } catch (RuntimeException failure) {
             stopRendering(ctx);
         }

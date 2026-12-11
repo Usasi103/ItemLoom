@@ -1,16 +1,13 @@
 package dev.itemloom.paper.beam.data;
 
 /**
- * What one preference read found, for both stores ({@code Ambience/data.db} and {@code
- * LootBeam/data.db}). Only {@link Outcome#NOT_FOUND} - the database answered and the player has no
- * row - may start a new, savable entry from the defaults; a {@link Outcome#FAILED} read yields
- * read-only defaults that are shown but never saved (user rule 2026-09-29: a failed read must not
- * overwrite the player's real row).
+ * Three-state preference read result. Only {@link Outcome#NOT_FOUND} may initialize a savable
+ * default record; {@link Outcome#FAILED} returns read-only defaults that are never written back.
  *
  * @param outcome found, not found, or failed
- * @param prefs the stored row, the savable defaults, or the read-only defaults
- * @param error why the read failed; null unless {@link Outcome#FAILED}
- * @param <P> the store's preference type
+ * @param prefs stored row, savable defaults, or read-only defaults
+ * @param error failure cause, or {@code null} unless {@link Outcome#FAILED}
+ * @param <P> preference type
  */
 public record PrefsLoad<P>(Outcome outcome, P prefs, Throwable error) {
 

@@ -10,15 +10,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 掉落光柱：每件掉在地上的物品头顶一根光柱，颜色和造型按稀有度分五档。
- *
- * <p>外观完全在 CraftEngine 那边（{@code loot_vfx} 包的五个模型 + 五个物品），这里只管给哪件物品挂、挂哪一档、谁看得见。
+ * Dropped-item loot beams rendered by rarity tier using CraftEngine models ({@code loot_vfx}).
  */
 public final class LootBeam {
 
     private static long configLoadMs = 0L;
 
-    /** 上次打印的自检结论；CraftEngine 首启那次 reload 事件会让自检再跑一遍，同样的话不重复说。 */
+    /** Last self-check summary printed, to suppress duplicate logs across CraftEngine reloads. */
     private static String lastTierSummary;
 
     private LootBeam() {}
@@ -29,7 +27,7 @@ public final class LootBeam {
         configLoadMs = System.currentTimeMillis() - started;
     }
 
-    /** ACTIVE 而不是 ENABLE：CraftEngine 是软依赖，到这一步才保证起来了。引擎必须等它——光柱物品造不出来的话，开着的引擎只会每次掉落都刷一条警告。 */
+    /** Starts after server tick 1 so optional CraftEngine items are registered first. */
     public static void active() {
         BeamEngine.start();
         Log.loaded(
@@ -40,10 +38,8 @@ public final class LootBeam {
     }
 
     /**
-     * 配置里的 CraftEngine 物品 id 写错是静默的：光柱就是不出现，日志一个字没有。启动时就把它验一遍，比开服后靠玩家反馈"某一档没光柱"强得多。
-     *
-     * <p>五档全缺不是写错，是 loot_vfx 包还没加载（裸服首启、包刚被 Shipped 装进去但 CraftEngine 还没读）——这种情况说一句就好，包加载后
-     * CraftEngine 的 reload 事件会再叫这里一次。只缺几档才像是 id 打错，那才值得警告。
+     * Verifies configured CraftEngine beam item IDs at startup and after reloads. If all tiers are
+     * missing, emits a single info notice; partial mismatches log a warning.
      */
     public static void checkTierItems() {
         if (!CraftEngineHook.isAvailable()) {

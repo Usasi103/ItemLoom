@@ -76,7 +76,7 @@ public final class ActionTasks implements AutoCloseable {
                     try {
                         if (!active() || !enabled.getAsBoolean()) future.cancel(false);
                         else future.complete(body.call());
-                    } catch (Throwable failure) {
+                    } catch (Exception failure) {
                         future.completeExceptionally(failure);
                     }
                 });
@@ -108,7 +108,7 @@ public final class ActionTasks implements AutoCloseable {
                     try {
                         if (!active() || !enabled.getAsBoolean()) future.cancel(false);
                         else body.run();
-                    } catch (Throwable failure) {
+                    } catch (Exception failure) {
                         future.completeExceptionally(failure);
                     }
                 });
@@ -158,7 +158,7 @@ public final class ActionTasks implements AutoCloseable {
                                 else if (failure != null) future.completeExceptionally(failure);
                                 else future.complete(value);
                             });
-        } catch (Throwable failure) {
+        } catch (Exception failure) {
             future.completeExceptionally(failure);
         }
     }
@@ -188,7 +188,7 @@ public final class ActionTasks implements AutoCloseable {
                                     if (!active()) registration.stop();
                                     else body.run();
                                 }));
-        } catch (Throwable failure) {
+        } catch (Exception failure) {
             registration.future.completeExceptionally(failure);
         }
     }

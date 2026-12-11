@@ -10,9 +10,8 @@ import java.util.UUID;
 import javax.sql.DataSource;
 
 /**
- * The {@code lootbeam_player} table (in {@code plugins/LootBeam/data.db}) in plain JDBC. Every
- * statement is the one the TabooLib table DSL generated, so the standalone plugin's database is
- * read and written unchanged and a new install creates byte-identical DDL.
+ * Plain JDBC access for the {@code lootbeam_player} table in {@code plugins/LootBeam/data.db},
+ * preserving existing DDL and row layout.
  */
 public final class PrefsDatabase {
 

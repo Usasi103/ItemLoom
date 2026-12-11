@@ -108,17 +108,17 @@ public final class FormatRuntimeLoader implements RuntimeLoader {
                         niRepository.verifyUnchanged(inputRoot, niInput);
                         sxRepository.verifyUnchanged(sxRoot, sxInput);
                     });
-        } catch (Throwable failure) {
+        } catch (Exception failure) {
             if (sx != null) {
                 try {
                     sx.close();
-                } catch (Throwable cleanup) {
+                } catch (Exception cleanup) {
                     failure.addSuppressed(cleanup);
                 }
             }
             try {
                 ni.close();
-            } catch (Throwable cleanup) {
+            } catch (Exception cleanup) {
                 failure.addSuppressed(cleanup);
             }
             throw failure;

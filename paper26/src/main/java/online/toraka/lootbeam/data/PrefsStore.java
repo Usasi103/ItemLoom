@@ -15,10 +15,8 @@ import java.util.concurrent.Executor;
 import javax.sql.DataSource;
 
 /**
- * SQLite 持久化（plugins/LootBeam/data.db），一行一个玩家。
- *
- * <p>所有写入走 Keystone 的单线程存储队列（与环境效果的偏好共用），保证同一玩家的两次保存不会乱序；读是阻塞
- * JDBC，只应在异步线程调用（进服预载），主线程只在缓存未命中时兜底读一次。
+ * SQLite persistence for player loot beam preferences ({@code plugins/LootBeam/data.db}), queuing
+ * all writes through Keystone's single-threaded {@link StorageWriter}.
  */
 public final class PrefsStore {
 
@@ -45,11 +43,11 @@ public final class PrefsStore {
             database.createTable();
             ready = true;
             Log.storage("SQLite " + file.getName());
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
             close();
             severe("打开 " + file().getPath() + " 失败：" + PrefsLoad.describe(ex));
             severe("掉落光柱设置已停用：所有玩家暂按默认运行，修改会被拒绝，插件不会写入这个数据库；修好 data.db 后重启服务器。");
-            ex.printStackTrace();
+            dev.keystone.log.Log.error("Failed to open lootbeam database " + file().getPath(), ex);
         }
     }
 
@@ -63,8 +61,8 @@ public final class PrefsStore {
     }
 
     /**
-     * 阻塞读，只在异步线程调用（或缓存未命中时主线程兜底一次）。只有数据库确实答复“没有这一行”时才给出可保存的默认值；存储不可用或读取出错时 给出只读的默认值（{@link
-     * PrefsLoad#failed()}），调用方不得保存它。
+     * Blocking database lookup (async thread or cache-miss fallback). Only absent rows yield
+     * savable defaults; failures return read-only defaults that callers must not persist.
      */
     public static PrefsLoad<PlayerPrefs> load(UUID uuid) {
         PrefsDatabase current = database;
@@ -83,7 +81,7 @@ public final class PrefsStore {
             return row == null
                     ? PrefsLoad.notFound(defaults(uuid))
                     : PrefsLoad.found(new PlayerPrefs(uuid, row.beams(), row.sounds()));
-        } catch (Throwable t) {
+        } catch (Exception t) {
             return PrefsLoad.failed(PlayerPrefs.unavailable(uuid), t);
         }
     }
@@ -92,7 +90,7 @@ public final class PrefsStore {
         saveAsync(prefs, () -> {});
     }
 
-    /** 立刻快照，再在存储线程写入；写完后调用 onDone（在存储线程上）。读取失败时缓存的只读默认值一律拒绝写入，以免覆盖玩家库里真实的设置。 */
+    /** Snapshots and queues an async write; refuses read-only defaults from failed reads. */
     public static void saveAsync(PlayerPrefs prefs, Runnable onDone) {
         if (prefs.isReadOnly()) {
             severe("已拒绝保存玩家 " + prefs.getUuid() + " 的掉落光柱设置：这是读取失败时的只读默认值，不能写入 data.db。");
@@ -121,7 +119,7 @@ public final class PrefsStore {
                 () -> {
                     try {
                         database.upsert(uuid, beams, sounds, System.currentTimeMillis());
-                    } catch (Throwable t) {
+                    } catch (Exception t) {
                         severe(
                                 "Saving loot beam preferences for "
                                         + uuid
@@ -131,7 +129,7 @@ public final class PrefsStore {
                         prefs.getPendingSaves().decrementAndGet();
                         try {
                             onDone.run();
-                        } catch (Throwable ignored) {
+                        } catch (Exception ignored) {
                             // The eviction callback must not break the writer.
                         }
                     }
@@ -139,7 +137,7 @@ public final class PrefsStore {
         return true;
     }
 
-    /** 关服时排空队列（队列本身由主类最后关闭）。 */
+    /** Drains queued writes on disable before the plugin shuts down {@link StorageWriter}. */
     public static void shutdown() {
         StorageWriter.drain();
     }

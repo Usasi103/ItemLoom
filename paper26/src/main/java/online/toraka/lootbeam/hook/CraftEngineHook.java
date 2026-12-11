@@ -30,9 +30,7 @@ public final class CraftEngineHook {
         }
     }
 
-    /**
-     * CraftEngine 重载了（包括我们的包刚装进去的那次首启加载）：之前造不出来的光柱物品现在可能有了，清掉"缺失"缓存并重新自检。按类名监听，没装 CE 时这个监听器直接被跳过。
-     */
+    /** Listens for CraftEngine reloads by class name to refresh missing-item cache and self-check. */
     public static void listen() {
         Events.listenOptional(
                 "net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent",
@@ -57,43 +55,38 @@ public final class CraftEngineHook {
         }
     }
 
-    /** item 的 CraftEngine id（{@code namespace:value}），原版物品返回 null。 */
+    /** Returns the CraftEngine item ID ({@code namespace:value}), or {@code null} for vanilla items. */
     public static String itemId(ItemStack item) {
         if (!available) {
             return null;
         }
         try {
             return CraftEngineItemsBridge.itemId(item);
-        } catch (Throwable t) {
+        } catch (Exception | LinkageError t) {
             return null;
         }
     }
 
-    /**
-     * 按 id 造一件 CraftEngine 物品。
-     *
-     * <p>用无参的 {@code buildBukkitItem()}：光柱是给 ItemDisplay 看的，没有"给谁构建"这回事，传 player 只会让 PAPI
-     * 之类的动态处理器白跑一遍。
-     */
+    /** Builds a player-independent CraftEngine item stack for {@code ItemDisplay} rendering. */
     public static ItemStack buildItem(String id) {
         if (!available) {
             return null;
         }
         try {
             return CraftEngineItemsBridge.build(id);
-        } catch (Throwable t) {
+        } catch (Exception | LinkageError t) {
             return null;
         }
     }
 
-    /** 启动自检用：这个 id 在 CraftEngine 里存不存在。 */
+    /** Checks whether {@code id} is registered in CraftEngine during startup self-checks. */
     public static boolean exists(String id) {
         if (!available) {
             return false;
         }
         try {
             return CraftEngineItemsBridge.exists(id);
-        } catch (Throwable t) {
+        } catch (Exception | LinkageError t) {
             return false;
         }
     }

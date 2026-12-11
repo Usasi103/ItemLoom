@@ -60,7 +60,8 @@ public record BindingSettings(
 
     /** Does not create, upgrade, rename or rewrite the legacy file. */
     public static BindingSettings prepare(Path file) throws IOException {
-        Object loaded = new Yaml(new SafeConstructor(new LoaderOptions())).load(Files.readString(file));
+        Object loaded =
+                new Yaml(new SafeConstructor(new LoaderOptions())).load(Files.readString(file));
         if (!(loaded instanceof Map<?, ?> map)) throw new IllegalArgumentException("配置文件必须是键值节点");
         return parse(map, file.toString());
     }

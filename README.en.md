@@ -109,8 +109,10 @@ Developers obtain `dev.itemloom.api.ItemLoom` through Bukkit's ServicesManager t
 |---|---|
 | [USAGE.md](USAGE.md) | Configuration, scripts, commands, integrations, loot bags, and the Java API; written in Chinese |
 | [BUILDING.md](BUILDING.md) | Standalone builds, dependencies, tests, and release preparation; written in English |
-| [IMPLEMENTATION.md](IMPLEMENTATION.md) | Current architecture, validation scope, and remaining work; written in Chinese |
+| [DESIGN.md](DESIGN.md) | Module design, contracts, and runtime boundaries; written in Chinese |
+| [TODO.md](TODO.md) | Remaining work and non-goals; written in Chinese |
 | [CHANGELOG.md](CHANGELOG.md) | Cumulative version history; written in Chinese |
+| [RELEASE-VALIDATION.md](RELEASE-VALIDATION.md) | Build, test, and artifact verification record; written in Chinese |
 
 When reporting an [issue](https://github.com/Usasi103/ItemLoom/issues), include the ItemLoom and Paper versions, a minimal configuration, and relevant logs. Remove sensitive data before posting.
 

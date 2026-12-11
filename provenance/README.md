@@ -31,15 +31,14 @@ The configuration census reads only configuration/script text and does not execu
 
 | Input | Retention reason and evidence |
 |---|---|
-| Keystone source subset | Thirty-seven attributed files provide the configuration, command, task, input and storage operations actually called by ItemLoom; origin and modifications are in `vendor/keystone` |
+| Keystone 0.4.0 | Pinned release binary `libs/keystone-0.4.0.jar` (`https://github.com/Usasi103/Keystone/releases/tag/v0.4.0`, GPL-3.0) provides configuration, command, task, input and storage operations; relocated into `dev.itemloom.internal.keystone` and uses Paper's built-in SnakeYAML 2.x directly without Sparrow YAML |
 | ItemBridge | Pinned MIT-licensed artifact provides external item sources. NI/SX providers and original eager discovery are removed; one attributed discovery customization is compiled from `vendor/itembridge` |
 | Nashorn and ASM | Supported JavaScript execution; exact binaries and version-matched notices are pinned |
-| Sparrow YAML and embedded SnakeYAML fork | Supported YAML behavior and shared configuration input. The exact Catnies fork source/revision is identified and reproducibly compared, rather than substituted with stock Engine 3.1 |
 | Legacy material observations | Retained data observed through pinned Paper APIs; the runtime reader is replaced. See [material provenance](legacy-materials.md) |
 
 These dependencies are engineering choices supported by concrete callers and reviewed sources/licenses. No particular third-party implementation is inherently required. Replacing a dependency would also require preserving its observable behavior and accounting for its own source obligations.
 
-[The runtime dependency manifest](runtime-dependencies.json) fixes the seven resolved runtime artifacts; ItemBridge has a separate input hash and filter check. [The SnakeYAML record](snakeyaml-fork.md) documents correspondence of all 223 runtime classes to the located source rebuild and packaged relocation, including debug normalization and the excluded module descriptor. That evidence is reused only while those exact inputs and class bytes remain unchanged; it is not a claim of whole-JAR reproducibility or legal ownership.
+[The runtime dependency manifest](runtime-dependencies.json) fixes the six resolved Maven runtime artifacts, `libs/keystone-0.4.0.jar`, and `cn.gtemc:itembridge:1.0.32`; `verifyRuntimeInputs` validates all digests before `shadowJar`.
 
 The artifact check rejects NI/SX plugin classes, direct JVM type links, excluded ItemBridge providers, obsolete helper resources, duplicate archive entries and unintended private content. It checks actual packaged root/license/modification text against reviewed input, not just resource names. Negative guard checks deliberately corrupt notices and descriptors to verify rejection.
 

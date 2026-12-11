@@ -24,10 +24,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * {@code /lootbeam}。
- *
- * <p>★ 根命令的权限默认值必须是 TRUE：玩家开关（on/off/sounds）挂在这棵树下——留 OP 的话普通玩家连 {@code /lootbeam off} 都执行不了，
- * 而这恰恰是给不想看特效的人准备的。管理员子命令各自单独声明权限（默认 OP）。
+ * {@code /lootbeam} command tree. Root permission defaults to TRUE so regular players can toggle
+ * {@code on/off/sounds}; admin sub-commands declare OP permissions individually.
  */
 public final class LootBeamCommand {
 
@@ -40,10 +38,10 @@ public final class LootBeamCommand {
                 .aliases("beam", "lb")
                 .permission("lootbeam.use", PermissionDefault.TRUE)
                 .executes((sender, ctx, arg) -> Log.lang(sender, "lootbeam-help"))
-                // ---------------------------------------------------------------- 玩家
+                // ---- player sub-commands ----
                 .then(literal("on").executes(Player.class, (p, ctx, arg) -> toggleBeams(p, true)))
                 .then(literal("off").executes(Player.class, (p, ctx, arg) -> toggleBeams(p, false)))
-                // /lootbeam sounds —— 光柱留着但不听提示音，和总开关分开。
+                // Toggle chime sound independently from the beam visual switch.
                 .then(
                         literal("sounds")
                                 .executes(
@@ -62,7 +60,7 @@ public final class LootBeamCommand {
                                                             ? "lootbeam-sounds-on"
                                                             : "lootbeam-sounds-off");
                                         }))
-                // ---------------------------------------------------------------- 管理员
+                // ---- admin sub-commands ----
                 .then(
                         literal("reload")
                                 .permission(ADMIN, PermissionDefault.OP)
@@ -77,7 +75,8 @@ public final class LootBeamCommand {
                                                 }
                                                 BeamConfig.install(next);
                                             }
-                                            // 已经在场的光柱按旧配置生成：全部回收，再按新配置给地上的物品重建
+                                            // Recycle existing beams and rebuild from updated
+                                            // config.
                                             BeamEngine.start();
                                             Log.lang(
                                                     sender,
@@ -99,7 +98,7 @@ public final class LootBeamCommand {
                                                     formatDistance(BeamConfig.viewDistance()),
                                                     BeamEngine.totalSpawned());
                                         }))
-                // /lootbeam test <档位> —— 在脚下放一根，15 秒后自己消失。
+                // Spawn a temporary test beam at the player's feet for 15 seconds.
                 .then(
                         literal("test")
                                 .permission(ADMIN, PermissionDefault.OP)
@@ -133,7 +132,7 @@ public final class LootBeamCommand {
                                                                         tier.itemId());
                                                             }
                                                         })))
-                // /lootbeam check —— 报告手里那件东西会判成哪一档，调覆盖表时用。
+                // Report which tier the held item resolves to and why.
                 .then(
                         literal("check")
                                 .permission(ADMIN, PermissionDefault.OP)
@@ -142,7 +141,7 @@ public final class LootBeamCommand {
                 .register();
     }
 
-    /** 32.0 显示为 32，24.5 保留一位小数。 */
+    /** Formats whole doubles without decimals (e.g. 32) and fractions to one decimal place. */
     private static String formatDistance(double blocks) {
         if (blocks == Math.rint(blocks)) {
             return Long.toString((long) blocks);

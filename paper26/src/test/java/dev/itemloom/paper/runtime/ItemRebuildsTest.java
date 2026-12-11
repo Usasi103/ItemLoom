@@ -118,8 +118,7 @@ class ItemRebuildsTest {
         CompoundTag candidate = pdc("plugin:fresh", "new");
 
         CompoundTag result =
-                ItemRebuilds.keepPdc(
-                        root(before), root(candidate), Set.of(ItemLoom.KEEP_ALL_PDC));
+                ItemRebuilds.keepPdc(root(before), root(candidate), Set.of(ItemLoom.KEEP_ALL_PDC));
 
         assertEquals(before, result.getCompoundOrEmpty(PDC));
     }

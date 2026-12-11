@@ -44,9 +44,7 @@ public final class CraftEngineSource {
             Method wrap = managerType.getMethod("wrap", Object.class);
             Method unwrap = stackUtils.getMethod("getBukkitStack", itemType);
             Object previous =
-                    compatibility
-                            .getMethod("getItemSource", String.class)
-                            .invoke(registry, SOURCE);
+                    compatibility.getMethod("getItemSource", String.class).invoke(registry, SOURCE);
             if (previous != null && !"ItemLoom ItemSource".equals(previous.toString())) {
                 throw new IllegalStateException(
                         "CraftEngine ItemLoom source is already registered");

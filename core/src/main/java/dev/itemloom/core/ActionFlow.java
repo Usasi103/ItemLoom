@@ -99,7 +99,7 @@ public final class ActionFlow {
     private static <C> CompletionStage<Result> invoke(Step<C> step, C context) {
         try {
             return Objects.requireNonNull(step.run(context), "action stage");
-        } catch (Throwable failure) {
+        } catch (Exception failure) {
             return CompletableFuture.failedFuture(failure);
         }
     }
@@ -145,7 +145,7 @@ public final class ActionFlow {
                                                 advance();
                                             }
                                         }));
-            } catch (Throwable failure) {
+            } catch (Exception failure) {
                 completion.completeExceptionally(failure);
             }
         }

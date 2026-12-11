@@ -1,5 +1,6 @@
 package dev.itemloom.paper;
 
+import dev.itemloom.api.BoundItemMailbox;
 import dev.itemloom.api.ItemLoom;
 import dev.itemloom.paper.command.ItemCommands;
 import dev.itemloom.paper.integration.ComparisonExpansion;
@@ -10,7 +11,6 @@ import dev.itemloom.paper.integration.PapiBridge;
 import dev.itemloom.paper.binding.BindingModule;
 import dev.itemloom.paper.binding.BindingSettings;
 import dev.itemloom.paper.binding.ForeignMailbox;
-import dev.itemloom.paper.binding.MalkuthMailbox;
 import dev.keystone.Keystone;
 import dev.keystone.config.ConfigProblems;
 import dev.keystone.lang.Lang;
@@ -168,25 +168,40 @@ public final class ItemLoomPlugin extends JavaPlugin {
                 Keystone.releaseResource("binding.yml");
             }
         }
-        BindingSettings settings = Files.isRegularFile(target) ? BindingSettings.prepare(target) : BindingSettings.defaults();
-        // Malkuth declares ItemLoom as a soft dependency and may enable on the next tick. Resolve
-        // the bridge for each delivery so startup order does not strand return journal entries.
+        BindingSettings settings =
+                Files.isRegularFile(target)
+                        ? BindingSettings.prepare(target)
+                        : BindingSettings.defaults();
+        // Look up the registered mailbox service per delivery so startup order never strands
+        // journaled bound-item returns.
         ForeignMailbox mailbox =
                 (id, recipient, item, sender, reason) -> {
-                    MalkuthMailbox bridge = MalkuthMailbox.resolve();
-                    return bridge == null
-                            ? ForeignMailbox.Outcome.REJECTED
-                            : bridge.enqueue(id, recipient, item, sender, reason);
+                    BoundItemMailbox service =
+                            Bukkit.getServicesManager().load(BoundItemMailbox.class);
+                    if (service == null) {
+                        return ForeignMailbox.Outcome.REJECTED;
+                    }
+                    return switch (service.enqueue(id, recipient, item, sender, reason)) {
+                        case ACCEPTED -> ForeignMailbox.Outcome.ACCEPTED;
+                        case REJECTED -> ForeignMailbox.Outcome.REJECTED;
+                        case UNCERTAIN -> ForeignMailbox.Outcome.UNCERTAIN;
+                    };
                 };
-        binding = new BindingModule(this, settings, own.resolve("binding-returns"), mailbox, sender -> {
-            try {
-                binding.install(BindingSettings.prepare(target));
-                Lang.load();
-                sender.sendMessage("?a????????");
-            } catch (Exception failure) {
-                sender.sendMessage("?c????????" + failure.getMessage());
-            }
-        });
+        binding =
+                new BindingModule(
+                        this,
+                        settings,
+                        own.resolve("binding-returns"),
+                        mailbox,
+                        sender -> {
+                            try {
+                                binding.install(BindingSettings.prepare(target));
+                                Lang.load();
+                                sender.sendMessage("§a绑定配置已重载。");
+                            } catch (Exception failure) {
+                                sender.sendMessage("§c绑定配置重载失败：" + failure.getMessage());
+                            }
+                        });
     }
 
     private void close(AutoCloseable resource, String description) {

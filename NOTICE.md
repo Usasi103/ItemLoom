@@ -78,21 +78,13 @@ and licenses. GPL-3.0, attribution and historical releases remain unchanged.
   that directory and packaged at `META-INF/licenses/itembridge-modifications.md`. No NI/SX
   provider classes or direct NI/SX JVM type references are allowed in the resulting JAR.
 
-- **Keystone 0.3.6**: the source subset used by ItemLoom is included under `vendor/keystone`, derived from
-  source revision `3554cf5502ff4b52532511c396d5ef5c9bd29791`. Its source and license are supplied with this repository.
-  The build embeds the required code and relocates `dev.keystone` into ItemLoom's private namespace.
-- **HikariCP 7.0.2**, copyright Brett Wooldridge and contributors (Apache-2.0): used by Keystone for loot beam SQLite connection pooling, embedded and relocated. The JDBC driver and SLF4J API are provided by Paper.
-- **Sparrow YAML 1.0.22**, by Xiao-MoMi and its contributors: [sparrow-yaml](https://github.com/Xiao-MoMi/sparrow-yaml).
-  This GPL-3.0 configuration library is used by Keystone and relocated with the runtime dependency.
-  Its exact source commit is `e325884f1e92dc4a86b35cdbc90bf0183458a7a6`. It includes Apache-2.0
-  `ExtendedConstructor` code (copyright 2024 dejvokep) and an Apache-2.0 SnakeYAML Engine
-  `3.1-SNAPSHOT-forked` binary. The exact fork binary is identified in
-  [the dependency manifest](provenance/runtime-dependencies.json). Its matching source is
-  [Catnies/snakeyaml-engine, 30e9499](https://github.com/Catnies/snakeyaml-engine/tree/30e9499fcd6e1569b81518db13e12d900c5da2eb).
-  All 223 runtime classes match a source rebuild and the relocated plugin after debug/namespace
-  normalization; see [verification and limits](provenance/snakeyaml-fork.md). SnakeYAML (2018),
-  Google GData (2008 Google Inc.) and Catnies fork modifications are credited in the packaged
-  notice. The source archive has no separate upstream NOTICE. Stock 3.1 is not substituted.
+- **Keystone 0.4.0** (GPL-3.0): consumed via the pinned release JAR `libs/keystone-0.4.0.jar`
+  (`https://github.com/Usasi103/Keystone/releases/tag/v0.4.0`). The build embeds the library and
+  relocates `dev.keystone` into `dev.itemloom.internal.keystone`. Keystone 0.4.0 uses Paper's
+  built-in SnakeYAML 2.x directly and no longer embeds Sparrow YAML or any SnakeYAML Engine fork.
+- **HikariCP 7.0.2**, copyright Brett Wooldridge and contributors (Apache-2.0): bundled inside
+  Keystone for loot beam SQLite connection pooling, relocated under ItemLoom's private namespace.
+  The SQLite JDBC driver and SLF4J API are provided by Paper.
 - **OpenJDK Nashorn 15.4** (GPL-2.0 with Classpath exception) and its **ASM 7.3.1** dependencies
   (BSD-3-Clause): embedded for JavaScript support. Nashorn includes Joni and double-conversion
   components with their own notices. Complete version-matched license/notice texts are under

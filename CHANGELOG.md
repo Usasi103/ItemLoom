@@ -1,5 +1,13 @@
 # 更新日志
 
+## [2.11.0] - 2026-12-11
+
+- 升级至 Keystone 0.4.0（libs/keystone-0.4.0.jar），移除本地 vendor/keystone 副本与全部 sparrow-yaml / SnakeYAML fork 依赖及仓库引用。
+- 新增 dev.itemloom.api.BoundItemMailbox SPI 并通过 Bukkit ServicesManager 解耦灵魂绑定归还邮箱，移除对 Malkuth 的反向反射（MalkuthMailbox），新增本地下游构建产物 dist/ItemLoom-2.11.0-api.jar。
+- 将 2,301 行 LegacyNbt 拆分为 5 个协同类（均 <= 710 行），保持公开嵌套类型签名不变；消除 ItemPackets 发包热路径中的 3 处 Stream 临时分配。
+- 清理全部不合规的 catch (Throwable) 与 printStackTrace()，修复 ItemLoomPlugin 重载反馈与 README.md 中的中文乱码，统一源码英文注释与格式化检查（gradle/source-quality.gradle）。
+- 补齐标准文档（DESIGN.md、TODO.md、RELEASE-VALIDATION.md），迁移并移除 IMPLEMENTATION.md。
+
 ## [2.10.1] - 2026-10-22
 
 - Register the CraftEngine item source under lowercase `itemloom`, matching CraftEngine's configuration lookup. Mixed-case `source: ItemLoom` configurations now resolve through the actual external-source processor.
@@ -9,7 +17,7 @@
 ## [2.10.0] - 2026-10-20
 
 - Host Soulbind binding, ownership protection, container/pickup protection and wrong-owner returns in ItemLoom.
-- Preserve legacy Soulbind/Malkuth configuration, language files and 	orakasoulbind:owner / owner_name PDC data; return journals use stable Malkuth mailbox delivery IDs.
+- Preserve legacy Soulbind/Malkuth configuration, language files and torakasoulbind:owner / owner_name PDC data; return journals use stable Malkuth mailbox delivery IDs.
 - Keep LootBeam/Ambience integration from 2.9.0 unchanged.
 
 ## [2.9.0] - 2026-10-19

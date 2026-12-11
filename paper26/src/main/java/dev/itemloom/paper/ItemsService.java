@@ -701,7 +701,7 @@ public final class ItemsService implements ItemLoom, AutoCloseable, Listener {
     private void cleanup(Runnable action, String label) {
         try {
             action.run();
-        } catch (Throwable failure) {
+        } catch (Exception failure) {
             plugin.getLogger().log(Level.WARNING, "Could not close " + label, failure);
         }
     }

@@ -38,7 +38,8 @@ def main():
                     violations.append(f"{name}: forbidden text {forbidden!r}")
         for prefix in ("pers/neige/", "github/saukiya/", "kotlin/", "kotlinx/", "taboolib/", "dev/keystone/", "dev/itemloom/probe/",
                        "net/milkbowl/vault/", "io/lumine/mythic/", "me/clip/placeholderapi/",
-                       "dev/lone/itemsadder/", "io/th0rgal/oraxen/", "pku/yim/magicgem/"):
+                       "dev/lone/itemsadder/", "io/th0rgal/oraxen/", "pku/yim/magicgem/",
+                       "net/momirealms/sparrow/", "dev/itemloom/internal/keystone/libs/sparrow/"):
             violations.extend(name for name in names if name.startswith(prefix))
         for name in classes:
             data = jar.read(name)

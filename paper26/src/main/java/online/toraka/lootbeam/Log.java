@@ -5,13 +5,8 @@ import org.bukkit.command.CommandSender;
 import java.util.function.Supplier;
 
 /**
- * The loot beam module's console voice: Keystone's {@link dev.keystone.log.Log} with the name
- * colour the standalone LootBeam had ({@code §e}; the ambient module is {@code §1}). Both print the
- * {@code [ItemLoom]} tag, as the TabooLib build did with its two {@code Log} objects.
- *
- * <p>The old {@code plugins/LootBeam/lang/*.yml} texts, which win over ItemLoom's own {@code
- * lootbeam-*} keys, are part of Keystone's lang nodes (see {@link
- * online.toraka.lootbeam.config.BeamLanguage}), so {@link #lang} needs nothing extra for them.
+ * Console logging helper for the loot beam subsystem using Keystone's {@link dev.keystone.log.Log}
+ * with the {@code §e} name tint and overlaid {@code plugins/LootBeam/lang/*.yml} entries.
  */
 public final class Log {
 

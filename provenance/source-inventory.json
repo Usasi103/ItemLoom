@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "version": "2.10.1",
+  "version": "2.11.0",
   "review_date": "2026-10-22",
   "baseline_commit": "68b8640a4c39d863b646208fe7471918a1cc2ca5",
   "baseline_project_files_reviewed": 311,
@@ -13,276 +13,435 @@
     "The 2.8.0 comparison integration was reviewed with exposure to project-owned GearCompare source and actual CraftEngine interface bytecode; no claim of clean-room authorship. Server-specific content is excluded."
   ],
   "files": {
-    "LICENSE": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "19d0d1e0f1b65905627b0eefbab27cb22d677cd49b63ac22b43b1a3d8fdb9cd4"
+    "core/src/main/java/dev/itemloom/core/ActionFlow.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "4bef3a12b0544ef88c6574a51976f31a0d3886c768a60e7ab84922a1d8990dba"
     },
-    "NOTICE.md": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Retain accurate GPL/upstream history and exact attributed dependency notices; describe the full 2.6 replacement boundary and its source-exposure limits.",
-      "sha256_lf": "bd10e59ae9952e2f278746f95994426ee49cbe33c6b984189e9a822d31eded15"
+    "core/src/main/java/dev/itemloom/core/compare/Comparison.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8a94ffbd8c1b8dacfc4f5f4f9a2ef4551489dceea148d470e32eda72eaa3755e"
     },
-    "build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "df7860066acb405c564c4ef0f1186d1147258c85b055689db05bc7fc59467345"
+    "core/src/main/java/dev/itemloom/core/compare/ComparisonModel.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "a3cbcd9e2fa2c2d0c389ad72e9161245c4dcf1e58c857abc0204e0b0d8ab6618"
     },
-    "compat-ni/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "bbef728593df76ee5acdcb84c38dc0b2bb2cb3dae5e703f8dc0961d0cc3f3f07"
+    "core/src/main/java/dev/itemloom/core/GenerationBudget.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "410f1c990cda343e8739e464666690990909cee05ef9007ec731652cf429ac96"
     },
-    "compat-sx/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "5d11008b922e11ec9eb83f52acb288d5cf489aec207ed37c5e279aca29a43e61"
+    "core/src/main/java/dev/itemloom/core/GenerationContext.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "d4ec543a6ef9b73ae3cc90eedb069f6d816c3d3119c624cddd98d300ca7e7805"
     },
-    "core/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "333b191e8329f48339539fadde24d3f997a7f8c6a3b6bfe9a20298cd26f98118"
+    "core/src/main/java/dev/itemloom/core/ItemEngine.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "0b86ac8fb40eefa6961546415109626cf7b503bf9fc0317b31b6c896d5854bec"
     },
-    "gradle.properties": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Formal 2.10.1 version and current Java build settings; required to reproduce the distribution.",
-      "sha256_lf": "6aa3dc3b2e6203a27705e544742507f45b255892eee018d36e985260604e3ed5"
+    "core/src/main/java/dev/itemloom/core/ItemIdentity.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "352687676d3e98f9c3fe8376028f8a38bd4351c8414b60900e43c5b972d1f312"
     },
-    "gradle/wrapper/gradle-wrapper.jar": {
-      "classification": "retained-build-bootstrap",
-      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
-      "sha256": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17",
-      "sha256_lf": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17"
+    "core/src/main/java/dev/itemloom/core/ItemRecipe.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "aae3155955ff2ce6634129a8fbc6ce4db97257985f2d085fe78720e573dd9653"
     },
-    "gradle/wrapper/gradle-wrapper.properties": {
-      "classification": "retained-build-bootstrap",
-      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
-      "sha256_lf": "a180163249c7252412ddaee1c7adcf59f6494b1183136f690fbd9a3b8aaed00e"
+    "core/src/main/java/dev/itemloom/core/RebuildRules.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "f6921a053fe62780ebf02db51151c911f83f381a3cc694b8ae5e02b38d170adf"
     },
-    "gradlew": {
-      "classification": "retained-build-bootstrap",
-      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
-      "sha256_lf": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiActionContext.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "a8491789a63acfab2bf869f77e2725c1ce484ddcb12d99fcfb5d1b7801ffaea9"
     },
-    "gradlew.bat": {
-      "classification": "retained-build-bootstrap",
-      "reason": "Existing Gradle wrapper/bootstrap required for reproducible public builds; supplied Gradle copyright/license notices retained. Binary is a build tool, never a plugin runtime input.",
-      "sha256_lf": "2209f919a22528af59a2af2ad97e8d056cca18e39f7d87aa3fd549a73b180150"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiActions.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "d9f9ffab321de52b2e51ebb25c3a7e3b1131d0077af0d921b2007aebefd1a3fe"
     },
-    "licenses/Apache-2.0.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiActionSyntax.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "7492d3c52d4e41c69b63b89c71c8601b3fa2032ea506c6a8231c53026f83b700"
     },
-    "licenses/HikariCP-7.0.2-Apache-2.0.txt": {
-      "sha256_lf": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiActionText.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "55ee35105790b9a81d0662c9d70083152c54748ec9a6010c864bd10861af4f92"
     },
-    "licenses/asm-7.3.1-BSD-3-Clause.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "3d590b383ac641d856851775ed49145923207961efa6a8230393505f747a53c7"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiContextKey.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "492e2bba25f6a3ad1380d49420ee5ccd774dcee7be4c367cb2fad2c34ed70c0f"
     },
-    "licenses/dependency-origins.md": {
-      "classification": "attributed-legal-text",
-      "reason": "Replace previous unlocated-source statement with rebuilt fork source and complete source-header credits; keep other dependency origins.",
-      "sha256_lf": "5519893ab0efd70699bb419fbab9d36f569575a71048861ec19798d1bebcf7d7"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiContextKeys.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "1c99fc5810678824ac834a91f023995cc2ba5d25b2bc261ce09babd15f3eca89"
     },
-    "licenses/keystone-GPL-3.0.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiValues.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "0485787003e093693979662b9786b1e69a94e214491b066747796900db87f102"
     },
-    "licenses/keystone-source.md": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "ef0858c645699281c42eac5772909935129b5637b5975b36eb90617a830f941d"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiValueSyntax.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "b4e102ae4e65a71c5ad0732256d6630d1fb1cab808391640a09f0502a8ce6002"
     },
-    "licenses/nashorn-GPL-2.0-with-classpath.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiArithmetic.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "fb07e4c9f75a52d43c3a037926f19b776caad5fb320998ae28107b1d64e3f383"
     },
-    "licenses/nashorn-additional-license-info.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "69369283a3e40c098832bf4fd4fe38c7b780679a2a58d8f32fa892f639ed8424"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiCollectionNodes.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "69195eebf1ec4b9b2b1ff83b5f21f2185bf1d78e54180004c8e4a4a319247e89"
     },
-    "licenses/nashorn-assembly-exception.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiCompiledItem.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "e3d75cebf42e11896bfb41b1bc29a25badf6ae724d5d3ab67a893c1cf12b0524"
     },
-    "licenses/nashorn-double-conversion.md": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "7fcefc04d3f440e76f7cf1867c6bc01a9a3a01491c56b49db30f65156880bd43"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiConfig.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "1971ea439237afca8aab6f0f30cd7628eae4ce602414c7b238c68416366625f8"
     },
-    "licenses/nashorn-joni.md": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "42af97be383c0d60d0104b6385fad7525280eeae3b63a6be34f494f9a5e9b21b"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiEvaluation.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "d0a49bf422e162341664fff7efa0a1211095954724ddd7a4844ec3c1e97e02fe"
     },
-    "licenses/snakeyaml-fork-NOTICE.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "New disclosure of SnakeYAML/Google GData source copyright headers and Catnies fork origin; explicitly ItemLoom-authored notice, not a claimed upstream NOTICE.",
-      "sha256_lf": "aabda6a38dee64c89405f67f18a370adda6e34eb018f6ed51e47910318b2db39"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiFormulaTokens.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8c56a3ff60eee6c22a767d2ba22961f5a894feb550577a92df595db724493ecf"
     },
-    "licenses/sparrow-ExtendedConstructor-NOTICE.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "0cbc8139a8d893099b7a764917dca3788969e12190bc6b493d3426b04f091211"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiGradientText.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "1fc4565c361aa0124c1423e93fdb5f9bbd41acb9189168496fed5d4fc32fb0e5"
     },
-    "licenses/sparrow-GPL-3.0.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiInheritance.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "d529edc6387d521ce2e048c0bb15dccc8bcf955702abe1d6eda72a2edc3ac752"
     },
-    "paper26/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "d627e83ce164e9cf3e7931a424d46156cff896707f2b90240c6a32292484ed30"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiNodes.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "82afda707e6074b77ec7fbd90cb7b8cca0eb1536f2a3770a7f64f83dd923d386"
     },
-    "paper26/src/main/resources/META-INF/licenses/itembridge-MIT.txt": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "cd159aaa2941fb56816ca0fd030e153d49cc7157a17b1936ba3f079852c56401"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiRepository.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "63c67fb4f905ab996adcbe16509af08fa1b8cea55b46906f89cbd9dad1f96555"
     },
-    "paper26/src/main/resources/comparison.yml": {
-      "classification": "reviewed-generic-configuration",
-      "reason": "Native comparison defaults with configurable equipment positions, provider mapping, output and font advances; no server-specific keys, images or resource pack.",
-      "sha256_lf": "9a95cf84443b2fe171ac99ba21c69c3bec022f3382401b20075d8e002a2f1361"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiScripts.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "e539dc038ba4aa6685e399e4c85f8e3656bdc6f1880f22f0364f77e4512fc441"
     },
-    "paper26/src/main/resources/compat-sx/legacy-materials-26.2.tsv": {
-      "classification": "observed-platform-format-data",
-      "reason": "All 463 legacy identifiers and 256 data values observed through pinned Paper 26.2 build 123 public conversion API; independently compared exhaustively. See provenance/legacy-materials.md.",
-      "sha256_lf": "454ba4ca61840404a88d5d33b76f87bf99020cf75192b90622594b3c9fe40ba4"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiSourceDirectory.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "5b0b9da155ba2ca9e7471f9d9ef0ba2102edefbff62f39d9240813b8f21a3d2a"
     },
-    "paper26/src/main/resources/lang/en_US.yml": {
-      "sha256_lf": "6c4fd18dc73136d028c4e7d9038dd47bba3145fe450a096845725e1af9fdd03a",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiTagValues.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "a9b0c47e8e047d03452a90c60277eb375679ca722e61eb5dface25e1004244e5"
     },
-    "paper26/src/main/resources/lang/zh_CN.yml": {
-      "sha256_lf": "5506494f241f8d11050831d3d4af9e82627c22ef68354e96c1eae2cf1ac63b86",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiTemplate.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "6e37746d435f0b57ad7ae8e2535d359dfefd3e214639646fa5c8e91215153593"
     },
-    "paper26/src/main/resources/lootbeam/config.yml": {
-      "sha256_lf": "fec14d54fec3c5f63c85052a9be38bcd1744e4475a014044c2da5dd2d8cacce0",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiTextNodes.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "5fc8b633c4c0cfa1c0a4bd42bcf7e5e85431ad13294b18c1e37867e1244263ed"
     },
-    "paper26/src/main/resources/plugin.yml": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Keep the Paper entrypoint, command, permission and optional dependency contracts; describe direct supported NI/SX configuration loading.",
-      "sha256_lf": "0ad09708afff25d3008b78a0ca30f3d543c9706fa21eefcd2345f532b4d53cc2"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiYaml.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "581114fd1b516846eeeb25153070d34509a60cd7ef79d07367dba632b0493bf0"
     },
-    "provenance/runtime-dependencies.json": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Keep exact runtime binaries; pin matching fork source archive/revision/counts and new complete attribution resource hash.",
-      "sha256_lf": "5a6c3859b78e26800cccedc410edec66945c81854374f9b2030a004c5a6e7041"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyActionManager.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "b450e4acedeeab9e94d678be1995cc845ba1025f5bfb652fea6e5e3517c7c953"
     },
-    "provenance/snakeyaml-fork.md": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Reproducible source/compiler/original/packaged bytecode correspondence with explicit normalization, module and ownership limits.",
-      "sha256_lf": "3472a78f0a7b19df9afeac0f2a56f37af37f542bbb144cce18d5bce7f8015159"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyActionResult.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8a21ed8bc518c403925e08552da98e17b624f42049852cde85a894ee8326b72b"
     },
-    "settings.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "575a330c56d6984e1b71d810b5ec72b04443cba0b477a9c54920906f3385f8db"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyConfigReader.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "b09a34a2918b1aea2c4b3af718d73651d33d45bfa371d09eb5457538f200ada3"
     },
-    "tools/PackagedScriptCheck.java": {
-      "classification": "reviewed-release-tool",
-      "reason": "Project build/release inspection or standalone packaged-engine validation; retained to detect source, artifact, license or behavior drift, not included in runtime JAR.",
-      "sha256_lf": "a572739d5b5dbff2e1ea37000765b64800f3295a36a70dff5233ce74245126ca"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyCustomSection.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "420a84d463a4c6ae4bb616c9cbdbed77685e8beea0ce2d47c1923fa848cb0741"
     },
-    "tools/VerifyForkClasses.java": {
-      "classification": "reviewed-release-tool",
-      "reason": "Exact runtime class sets and normalized structural comparison preserving MethodParameters; reject code/parameter changes, missing/duplicate/multi-release classes and module descriptors.",
-      "sha256_lf": "778239751bd6783837162388da907a6f47d5be100bf4c802c01b84add1f4f609"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyScriptBindings.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "ad621b48652c842400e3261eb61ec6053e9b254911a5bcddefa3a6d828d02925"
     },
-    "tools/inventory.py": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Configuration-only census for NI/SX roots; reads text without executing scripts or inspecting upstream implementation; refuses output inside input roots.",
-      "sha256_lf": "2f498ec29e36981dfa7f707acf6e9185c8c032d19d079e4be062b30d510ea009"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacySection.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "ac2311afd736c17ca5f921018ea442de6d5b128cd8c53a721fcc27fee9c7cb29"
     },
-    "tools/prepare_release.py": {
-      "classification": "reviewed-release-tool",
-      "reason": "Project build/release inspection or standalone packaged-engine validation; retained to detect source, artifact, license or behavior drift, not included in runtime JAR.",
-      "sha256_lf": "618a59f85fbdc43b376fbc0d638c424049292b3513e228f22baa5b7ab3915038"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacySectionRegistry.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "6dfc8bada10bc80fe9b697d39dcb6a30ffdd9e744eb3fa202f76b865b3294610"
     },
-    "tools/verify_artifact.py": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Verify actual plugin identity and packaged dependency/license content against exact reviewed inputs, reject duplicate archive entries and unintended private/NI/SX classes.",
-      "sha256_lf": "c7e22c8bef75b9ec1385f0c4e3f588df036bc09f1c79a24877e32ec3357fe7b9"
+    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacySectionUtils.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8fb1cc1a26e1aef3637736222c73f4ca9ee117e672f66d0fcd4b655c7e3129d6"
     },
-    "tools/verify_fork_source.py": {
-      "classification": "reviewed-release-tool",
-      "reason": "Hash-gated source extraction and JDK25 rebuild; fresh external work directory and failed-run invalidation. No runtime plugin dependency or server writes.",
-      "sha256_lf": "559eded89ac441c100d5c2fb5e56d3d2f92b0991fa1c00144e970d3a889e3b30"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxBranchTime.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "f140bc552b58d0a68e5e01ba80822b8c188686d4311c34ba867ab760dfaa1103"
     },
-    "tools/verify_release_guards.py": {
-      "classification": "reviewed-build-resource-or-audit-input",
-      "reason": "Negative artifact tests corrupt legal text, descriptors and duplicate archive entries to prove the artifact audit rejects damaged releases; outputs remain external.",
-      "sha256_lf": "5c52397c4f101ce0b2df2701f976d050b6034f96144f9439c59450d43d8975c0"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxConfig.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "e4455cb4e032f3ff5edc5c94d2367f6a81e8d485e619ba477bd0ef8f0f28b43e"
     },
-    "tools/verify_source_review.py": {
-      "classification": "reviewed-release-tool",
-      "reason": "Extend existing drift coverage to the maintained fork-source correspondence record.",
-      "sha256_lf": "39036886880d1bf4d0f29b875aa10966e75ba2859ca40bda90ae3b6c37364983"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxExpressions.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "9eccdae3514fac5171cdf96164cca3e3903dfed503764613bcac4c440562631a"
     },
-    "vendor/itembridge/LICENSE": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "4dc293c99d08e55ae30382096d043d106ceebe9b535ffde04d343043d54f1561"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxFingerprint.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "98175f0d4d942b790f7b8d8f0d110f9d377b8a5784482ff5bc1b1618383772ae"
     },
-    "vendor/itembridge/README.md": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
-      "sha256_lf": "fe17a982fe4cbf91fcce532abba65ccaef8ba3e6738cc93b6acb4b078d09180b"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxMath.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "553ed4bd278c1164dadd19184446389977be752037d55b00052d63cb16b5c54b"
     },
-    "vendor/keystone/LICENSE": {
-      "classification": "attributed-legal-text",
-      "reason": "Necessary complete license/copyright/source notice for explicitly included project or dependency; kept with exact-version origin evidence and packaged notice checks.",
-      "sha256_lf": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxRandom.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "c278b8153b9b40168b79e21a244ec8a9080f9e967e08df792d7bf0a9f4c0ca85"
     },
-    "vendor/keystone/README.md": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
-      "sha256_lf": "f43573b57a19e74986e6849c7415ac31c623abb520f26bd61687cd56098c3f06"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxRepository.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8e31e6df36c1d22d932e0460faac68c2ec531cad6bfa59f570d0681a01405d53"
     },
-    "vendor/keystone/build.gradle.kts": {
-      "classification": "reviewed-build-input",
-      "reason": "Current Java/Paper build, dependencies, source boundaries, version and package rules; required to reproduce the reviewed distribution.",
-      "sha256_lf": "1014363b981e37d224d49e5d85dc8adc5dd3941dddec4e9436632173fefb76cf"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxScripts.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "9a4f91e352770c4ae5627b7d41bc43c4cb1f0976aadf2a6b625447d2796b9fe9"
     },
-    "vendor/keystone/upstream.json": {
-      "classification": "reviewed-dependency-record",
-      "reason": "Explicit dependency source origin, pinned inputs, modifications or legal mapping retained for disclosure and drift checks.",
-      "sha256_lf": "e32cf289aae18fc436e6dfc9cc4831ba1b55e37523f394d45693ee93b8d654b2"
+    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxValueRules.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "6c029bd3efc876a4e88d20d1d5b450038660086462aa9613f07b5225db0de2b0"
     },
-    "paper26/src/main/java/online/toraka/ambience/compat/ModuleFiles.java": {
-      "sha256_lf": "65d8228700780b7b2b44fefedbf48fc2878882be010adb0fbfededa478c6bea9",
-      "classification": "reviewed-migration-production-input",
-      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    "paper26/src/main/java/dev/itemloom/api/BoundItemMailbox.java": {
+      "classification": "owned-spi",
+      "reason": "Public SPI replacing reverse reflection into Malkuth for bound item returns.",
+      "sha256_lf": "0fcad3c60b8c48be91e5853e8d41eb19cbe81839b96b3a713f9c8398d878f95c"
     },
-    "paper26/src/main/java/online/toraka/ambience/config/ReloadValues.java": {
-      "sha256_lf": "551e339a00d3d06083f02e86320cabd22ec0e765a075a1732187d7c88a0c6665",
-      "classification": "reviewed-migration-production-input",
-      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    "paper26/src/main/java/dev/itemloom/api/ComparisonStatProvider.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "9d4d1e54e5941f70604792739283060e162e98a2be61907cc8868027df827a31"
     },
-    "paper26/src/main/java/online/toraka/ambience/config/StartupConfigs.java": {
-      "sha256_lf": "bdff786c653484fc4ce2cb78167c37ecaf84071de2586828e3715da58e59922a",
-      "classification": "reviewed-migration-production-input",
-      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    "paper26/src/main/java/dev/itemloom/api/EquipmentProvider.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "894daa6bd623c2b6bb4406f3e6c1313d78cb0d5290434d2a20995a04390c0f73"
     },
-    "paper26/src/main/java/online/toraka/ambience/data/PrefsLoad.java": {
-      "sha256_lf": "ad511078caee9eb517f0370f991c88aebcb429f94cd6d7aca9baa36a3808845a",
-      "classification": "reviewed-migration-production-input",
-      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    "paper26/src/main/java/dev/itemloom/api/ItemActionEvent.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "20efe11a030ec5373e88b6281c8780a5381957f4eeaf0d63ef49f50f1a4e577c"
+    },
+    "paper26/src/main/java/dev/itemloom/api/ItemContext.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "d6c48d90d3483b72ed48870d36fd6b6bd3499fa9bad4d69c2eacd3e38c61c314"
+    },
+    "paper26/src/main/java/dev/itemloom/api/ItemDisplayEvent.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "f70d913453b77371aba94d6c776bb109ec3ff58d8b149fe8996547bfc0ae8f41"
+    },
+    "paper26/src/main/java/dev/itemloom/api/ItemGenerateEvent.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "646bcf298653e6ac07556eae9e9a1e2208d4df4a59727a0615fd12ccfbb47eb8"
+    },
+    "paper26/src/main/java/dev/itemloom/api/ItemLoom.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "6803df717d813a904e0bb812843708cd8ddb6748789cbcd51a0656bff2df11c5"
+    },
+    "paper26/src/main/java/dev/itemloom/api/ItemProvider.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "3a415eabfee2cbaa27a3323ba4f099c37b44534335d9507ca5ef4232c5b52b26"
+    },
+    "paper26/src/main/java/dev/itemloom/api/ItemRebuildResult.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "0ce999d218c0194dafde5e202dad3fc034fa2c7b1f833d9c081c1327120c5c4f"
+    },
+    "paper26/src/main/java/dev/itemloom/api/ItemsReloadEvent.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "d4de44e13309107e1d716a292048372dbf8b6b3b36d140e8c3ff93d2ab5d0746"
+    },
+    "paper26/src/main/java/dev/itemloom/api/ProviderRegistration.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8562931d1d320773f5d8a83cc4b5a863c284a2129cd6ce28a89fc69a706f5b9f"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ActionInputCapture.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "74fc4f97edaa00735c1ee7101f0f747d73573f7b83118a857e2d8e20d3f95101"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ActionTasks.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "646c57fb2ce79df7dece310fd0c2d80a13442ded5771f2d13f00e803c2705a5e"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/DropMotion.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "1ee110b37955fbe4959a001f622dd24822cbcf2b2115d4d65cc7321cccfd724e"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/DropOwnership.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "040dcfe3c837ee5ed2795d7cd1117710f54852850b47289f31f605fab08b5d60"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/DropVisibility.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "49c3b54c9538e7415316af867d0613381803e84c809475804d7b5b1f26b6de18"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/DurabilityOutcome.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "512b6e21e47b025367ed80e551df9f80d00ce970504322d73437aee0686d8cde"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ItemDrops.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8f437c2dc014dd09e7f8ffc1135b226cfd856ac849d989a865eb138ce94e8f8a"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ItemDurabilityService.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "b99db5e4f5abde08aa9f63be245e25211d98d16e73062707d8bc6ee00b4ff66c"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ItemInventoryActions.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "b9d5db9fe61e8e9f3761b963275ed368c74c72e7d5889aeda3f327ac8c258b5d"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ItemListeners.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "588f9900c0e9cc777f3ddd3fff702b81250584e2b1e1dbac10d9c0cb1e46db07"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ItemMaintenance.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "fe5c5425c8c979d0be73a063173ef9b3c4c49f966cc59a3a11b78dd4f782da18"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ItemTriggers.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "1a26b638116cc0e6a8eabbf3367958663c7c2d8d24a599a4096a34bf7b2890d2"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ItemUseRestrictions.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8cae0d638fe8dff89ce637ff1a678e1d1f3c0578bd5bf85423c18f4a0a84f019"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/LootBagConfig.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "ae2bb84bd35bab77a99572771b22a13149f1aab2bd01f360ed189e7d256a4a23"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/LootBags.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "6bf61263030d3c28c12bc6b735596f843dbab6d61165a4d454e681d170a125e5"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/PaperActions.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "875017f6240078e80ea28919d772fd016603601634cf4a3a41b48da71f8d6d18"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/PlayerActionState.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "2f437d855b4b3fd0c6d82bcb2a7c9f81d01f78f4338b2942a242b36829b80a53"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/ReturnLedger.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "1bc3578349b39a4f447eca61f9388d789c4a33d0d8bcbbfca8548a6ebb6f2c76"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/TriggerRules.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "37ea11913cb813596d8f222342d4fdbe383855bef674d3a5a0842654226f953c"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/action/TriggerSource.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "9a813acda19d8927b80b655cfc3a4601dd2e0140cc71502104b8565989b549d8"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/beam/compat/ModuleFiles.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "66641cb54e2ec830794a95cf89394b630090748bcd04fec13a9fae77419d600c"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/beam/config/ReloadValues.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "deac32352c63d68b2a76142fde96dfdf7fb7599dd4795f24b658bdb62074b08b"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/beam/config/StartupConfigs.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "d423842dfad6ebb01e29f147b9ddbe989bca53cc9aacea96ace26ad489500484"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/beam/data/PrefsLoad.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "817c228a676aeecd41111871cb3630f83775f9fad80d1e9d989417f01ff7f9f0"
     },
     "paper26/src/main/java/dev/itemloom/paper/binding/BindingCommands.java": {
       "sha256_lf": "5990391e07a025372dda55b9c6545123acb77f9a2bc6a6999e3f201706fa8fc2",
@@ -300,7 +459,7 @@
       "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
     },
     "paper26/src/main/java/dev/itemloom/paper/binding/BindingSettings.java": {
-      "sha256_lf": "38ac6bc45acb07de4fc5c3bab90631af11f384055bc8e9959fab0290d252e457",
+      "sha256_lf": "bc1508ec4922fe5c13a4e4b1629734f4e55455c9c109869bd711c76156164843",
       "classification": "reviewed-migration-production-input",
       "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
     },
@@ -314,11 +473,6 @@
       "classification": "reviewed-migration-production-input",
       "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
     },
-    "paper26/src/main/java/dev/itemloom/paper/binding/MalkuthMailbox.java": {
-      "sha256_lf": "6e14ddef4b525aeb401d18e241e23fb2e6f8ba2534e453f0ffeee201dd3da5b8",
-      "classification": "reviewed-migration-production-input",
-      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
-    },
     "paper26/src/main/java/dev/itemloom/paper/binding/ReturnJournal.java": {
       "sha256_lf": "a102720a1a4c86197f560ae118d298d44a518c81f008e041cea564866cc57c3f",
       "classification": "reviewed-migration-production-input",
@@ -329,1247 +483,882 @@
       "classification": "reviewed-migration-production-input",
       "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
     },
-    "paper26/src/main/resources/binding.yml": {
-      "sha256_lf": "f9fe008d8a4f1cc62747bd32f716138c1e766c2364fdcf151cde4adebac71c2a",
-      "classification": "reviewed-migration-production-input",
-      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
-    }
-  },
-  "support_files": {
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiArithmetic.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace arithmetic parsing/evaluation from precedence, associativity, missing-operand and floating-point behavior contracts.",
-      "sha256_lf": "fb07e4c9f75a52d43c3a037926f19b776caad5fb320998ae28107b1d64e3f383"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiCollectionNodes.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace weighted choices, sequence selection, joins, repetition and conditions, retaining cache and evaluation order; random trace identity is not promised.",
-      "sha256_lf": "69195eebf1ec4b9b2b1ff83b5f21f2185bf1d78e54180004c8e4a4a319247e89"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiCompiledItem.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace prepared item definitions and rendered-YAML caching; keep excluded schema fields, live section integration and detached outputs.",
-      "sha256_lf": "e3d75cebf42e11896bfb41b1bc29a25badf6ae724d5d3ab67a893c1cf12b0524"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiConfig.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace the immutable configuration tree, copying, overlays, paths and type coercions used by direct NI configuration loading.",
-      "sha256_lf": "1971ea439237afca8aab6f0f30cd7628eae4ce602414c7b238c68416366625f8"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiEvaluation.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace request-scoped node execution, modes, callbacks and cache ownership on the shared generation context.",
-      "sha256_lf": "d0a49bf422e162341664fff7efa0a1211095954724ddd7a4844ec3c1e97e02fe"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiFormulaTokens.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace formula token boundaries and source expansion while retaining operator and malformed-input behavior.",
-      "sha256_lf": "8c56a3ff60eee6c22a767d2ba22961f5a894feb550577a92df595db724493ecf"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiGradientText.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace color interpolation and text projection while retaining observable character, color and rounding rules.",
-      "sha256_lf": "1fc4565c361aa0124c1423e93fdb5f9bbd41acb9189168496fed5d4fc32fb0e5"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiInheritance.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace inheritance graph resolution, cycle checks, imports and local overlays; preserve supported NI source text.",
-      "sha256_lf": "d529edc6387d521ce2e048c0bb15dccc8bcf955702abe1d6eda72a2edc3ac752"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiNodes.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace node dispatch and scalar/script/extension execution using the current evaluation and collection/text services.",
-      "sha256_lf": "82afda707e6074b77ec7fbd90cb7b8cca0eb1536f2a3770a7f64f83dd923d386"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiRepository.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace direct NI directory loading, duplicate checks and detached input preparation; ordinary reads never rewrite configuration.",
-      "sha256_lf": "63c67fb4f905ab996adcbe16509af08fa1b8cea55b46906f89cbd9dad1f96555"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiScripts.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace revision-owned Nashorn lifecycle, bounded compilation caches, same-engine scoped bindings and callback ownership.",
-      "sha256_lf": "e539dc038ba4aa6685e399e4c85f8e3656bdc6f1880f22f0364f77e4512fc441"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiSourceDirectory.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace file enumeration, raw-byte snapshots and publication-time source fences used by reload and save operations.",
-      "sha256_lf": "5b0b9da155ba2ca9e7471f9d9ef0ba2102edefbff62f39d9240813b8f21a3d2a"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiTagValues.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace typed tag language parsing and homogeneous arrays; preserve scalar type widths, escapes and invalid-input rules.",
-      "sha256_lf": "a9b0c47e8e047d03452a90c60277eb375679ca722e61eb5dface25e1004244e5"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiTemplate.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace template compilation, nested substitution and escaped argument splitting while retaining configured delimiters and evaluation order.",
-      "sha256_lf": "6e37746d435f0b57ad7ae8e2535d359dfefd3e214639646fa5c8e91215153593"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiTextNodes.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace string/regex request evaluation and pattern caching; preserve arity, expansion order and Java UTF-16/regex behavior.",
-      "sha256_lf": "5fc8b633c4c0cfa1c0a4bd42bcf7e5e85431ad13294b18c1e37867e1244263ed"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/NiYaml.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace YAML parsing/writing and detached tree conversion using the explicitly attributed YAML dependency.",
-      "sha256_lf": "581114fd1b516846eeeb25153070d34509a60cd7ef79d07367dba632b0493bf0"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiActionContext.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace shared action variables, clone state, lazy script scope and typed parameter access with the existing constructors and aliases.",
-      "sha256_lf": "a8491789a63acfab2bf869f77e2725c1ce484ddcb12d99fcfb5d1b7801ffaea9"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiActionSyntax.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace action grammar recognition and typed compilation while retaining explicit/inferred precedence and nested host dispatch.",
-      "sha256_lf": "7492d3c52d4e41c69b63b89c71c8601b3fa2032ea506c6a8231c53026f83b700"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiActionText.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace action text scanning and placeholder boundary rules used by configured action strings.",
-      "sha256_lf": "55ee35105790b9a81d0662c9d70083152c54748ec9a6010c864bd10861af4f92"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiActions.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace action compilation, scheduling and execution over ActionFlow; preserve branch selection and thread continuation behavior.",
-      "sha256_lf": "d9f9ffab321de52b2e51ebb25c3a7e3b1131d0077af0d921b2007aebefd1a3fe"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiContextKey.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate the typed action metadata descriptor with required names, flags and accessors.",
-      "sha256_lf": "492e2bba25f6a3ad1380d49420ee5ccd774dcee7be4c367cb2fad2c34ed70c0f"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiContextKeys.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate script-visible metadata constants without changing their names or key identity contracts.",
-      "sha256_lf": "1c99fc5810678824ac834a91f023995cc2ba5d25b2bc261ce09babd15f3eca89"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiValueSyntax.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace value grammar decoding, conversion timing and list validation while preserving singleton and empty-script behavior.",
-      "sha256_lf": "b4e102ae4e65a71c5ad0732256d6630d1fb1cab808391640a09f0502a8ce6002"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/action/NiValues.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace typed value compilation, list sampling and conversions used by action parameters.",
-      "sha256_lf": "0485787003e093693979662b9786b1e69a94e214491b066747796900db87f102"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyActionManager.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace the supported script action facade while retaining overload defaults and result semantics over NiActions.",
-      "sha256_lf": "b450e4acedeeab9e94d678be1995cc845ba1025f5bfb652fea6e5e3517c7c953"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyActionResult.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate the script result adapter with required factories, ordering and stop behavior.",
-      "sha256_lf": "8a21ed8bc518c403925e08552da98e17b624f42049852cde85a894ee8326b72b"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyConfigReader.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace live configuration/map views, path operations and coercion overloads required by scripts.",
-      "sha256_lf": "b09a34a2918b1aea2c4b3af718d73651d33d45bfa371d09eb5457538f200ada3"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyCustomSection.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace script callback construction and custom-node registration with the existing constructor surface.",
-      "sha256_lf": "420a84d463a4c6ae4bb616c9cbdbed77685e8beea0ce2d47c1923fa848cb0741"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacyScriptBindings.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace old-name lookup and synthetic JavaScript namespaces, preserving explicit aliases and unresolved-package fallback.",
-      "sha256_lf": "ad621b48652c842400e3261eb61ec6053e9b254911a5bcddefa3a6d828d02925"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacySection.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace supported parser facade calls by routing into the current evaluation scope and configuration model.",
-      "sha256_lf": "ac2311afd736c17ca5f921018ea442de6d5b128cd8c53a721fcc27fee9c7cb29"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacySectionRegistry.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace live custom-section registration used by supported NI scripts.",
-      "sha256_lf": "6dfc8bada10bc80fe9b697d39dcb6a30ffdd9e744eb3fa202f76b865b3294610"
-    },
-    "compat-ni/src/main/java/dev/itemloom/compat/ni/script/LegacySectionUtils.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace script parsing/normalization overloads while retaining active scope and parser result contracts.",
-      "sha256_lf": "8fb1cc1a26e1aef3637736222c73f4ca9ee117e672f66d0fcd4b655c7e3129d6"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxBranchTime.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace branch selection and calendar-offset interpretation while preserving configured priority and time units.",
-      "sha256_lf": "f140bc552b58d0a68e5e01ba80822b8c188686d4311c34ba867ab760dfaa1103"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxConfig.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace detached SX map/list configuration and item copying; retain supported getter and overlay behavior.",
-      "sha256_lf": "e4455cb4e032f3ff5edc5c94d2367f6a81e8d485e619ba477bd0ef8f0f28b43e"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxExpressions.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace nested expression evaluation and integration of scalar, lock, script, formula, branch and time operations.",
-      "sha256_lf": "9eccdae3514fac5171cdf96164cca3e3903dfed503764613bcac4c440562631a"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxFingerprint.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Add type-aware configuration fingerprints so SX update decisions track the definition and protected-state policy.",
-      "sha256_lf": "98175f0d4d942b790f7b8d8f0d110f9d377b8a5784482ff5bc1b1618383772ae"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxMath.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace arithmetic evaluation against supported SX syntax and floating-point contracts.",
-      "sha256_lf": "553ed4bd278c1164dadd19184446389977be752037d55b00052d63cb16b5c54b"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxRandom.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace weighted preparation and lookup, retaining validation and configured probability behavior.",
-      "sha256_lf": "c278b8153b9b40168b79e21a244ec8a9080f9e967e08df792d7bf0a9f4c0ca85"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxRepository.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace direct SX directory loading, aliases/import validation and source rechecks without converting or rewriting inputs.",
-      "sha256_lf": "8e31e6df36c1d22d932e0460faac68c2ec531cad6bfa59f570d0681a01405d53"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxScripts.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace Nashorn initialization and global/file scope routing with the plugin defining classloader and isolated script bindings.",
-      "sha256_lf": "9a4f91e352770c4ae5627b7d41bc43c4cb1f0976aadf2a6b625447d2796b9fe9"
-    },
-    "compat-sx/src/main/java/dev/itemloom/compat/sx/SxValueRules.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace scalar and locked-value decoding; preserve wrapper types, cache presence and commit timing.",
-      "sha256_lf": "6c029bd3efc876a4e88d20d1d5b450038660086462aa9613f07b5225db0de2b0"
-    },
-    "core/src/main/java/dev/itemloom/core/ActionFlow.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace asynchronous action composition while preserving stop/priority results, completion order and nonrecursive continuation execution.",
-      "sha256_lf": "083690e076bae9e6bffd65fa09c59e5147294c9d5bd91a383502c08db764c286"
-    },
-    "core/src/main/java/dev/itemloom/core/GenerationBudget.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace sticky work, item and stack accounting used by packs and bags, including retained-reward admission and failure propagation.",
-      "sha256_lf": "410f1c990cda343e8739e464666690990909cee05ef9007ec731652cf429ac96"
-    },
-    "core/src/main/java/dev/itemloom/core/GenerationContext.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace per-generation rolls, typed identity keys, shared context views and cycle detection; retain the public value and scope contracts.",
-      "sha256_lf": "d4ec543a6ef9b73ae3cc90eedb069f6d816c3d3119c624cddd98d300ca7e7805"
-    },
-    "core/src/main/java/dev/itemloom/core/ItemEngine.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace catalog publication and generation against one immutable revision; preserve revision advancement and unknown-ID behavior.",
-      "sha256_lf": "0b86ac8fb40eefa6961546415109626cf7b503bf9fc0317b31b6c896d5854bec"
-    },
-    "core/src/main/java/dev/itemloom/core/ItemIdentity.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate the immutable identity value and defensive roll/property copies without changing public descriptors or saved-value semantics.",
-      "sha256_lf": "352687676d3e98f9c3fe8376028f8a38bd4351c8414b60900e43c5b972d1f312"
-    },
-    "core/src/main/java/dev/itemloom/core/ItemRecipe.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate the platform-independent generation function declaration used by catalogs and the public provider API.",
-      "sha256_lf": "aae3155955ff2ce6634129a8fbc6ce4db97257985f2d085fe78720e573dd9653"
-    },
-    "core/src/main/java/dev/itemloom/core/RebuildRules.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Pure rebuild rules shared by the Bukkit layer and tests: custom durability clamp and the requested-roll carry check.",
-      "sha256_lf": "f6921a053fe62780ebf02db51151c911f83f381a3cc694b8ae5e02b38d170adf"
-    },
-    "core/src/main/java/dev/itemloom/core/compare/Comparison.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Retain generic GearCompare decimal, placeholder and Division bar contracts; add configurable stat groups and base-aware complete-candidate comparison without platform access.",
-      "sha256_lf": "8a94ffbd8c1b8dacfc4f5f4f9a2ef4551489dceea148d470e32eda72eaa3755e"
-    },
-    "core/src/main/java/dev/itemloom/core/compare/ComparisonModel.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Retain immutable comparison settings, slot state, viewer base totals and complete candidate values for cross-thread snapshot publication.",
-      "sha256_lf": "a3cbcd9e2fa2c2d0c389ad72e9161245c4dcf1e58c857abc0204e0b0d8ab6618"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ComparisonStatProvider.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Minimal public live-stat and raw-base contract with explicit PDC fallback semantics and configurable provider keys.",
-      "sha256_lf": "9d4d1e54e5941f70604792739283060e162e98a2be61907cc8868027df827a31"
-    },
-    "paper26/src/main/java/dev/itemloom/api/EquipmentProvider.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Minimal public equipment and eligibility contract for independently owned slot providers; no private plugin dependency.",
-      "sha256_lf": "894daa6bd623c2b6bb4406f3e6c1313d78cb0d5290434d2a20995a04390c0f73"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ItemActionEvent.java": {
-      "classification": "A",
-      "reason": "Bukkit Event/Cancellable/HandlerList template with ItemLoom trigger key, nullable async constructor boundary for adapters. Getter and cancellation boilerplate is standard API mechanics.",
-      "sha256_lf": "20efe11a030ec5373e88b6281c8780a5381957f4eeaf0d63ef49f50f1a4e577c"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ItemContext.java": {
-      "classification": "A",
-      "reason": "One typed context key for viewer. ItemLoom GenerationContext API binding, no substantive algorithm.",
-      "sha256_lf": "d6c48d90d3483b72ed48870d36fd6b6bd3499fa9bad4d69c2eacd3e38c61c314"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ItemDisplayEvent.java": {
-      "classification": "A",
-      "reason": "Detached-item event contract and standard Bukkit handlers; explicit count/type restriction belongs to ItemLoom display boundary.",
-      "sha256_lf": "f70d913453b77371aba94d6c776bb109ec3ff58d8b149fe8996547bfc0ae8f41"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ItemGenerateEvent.java": {
-      "classification": "A",
-      "reason": "Generation event data carrier, independent identity and saved-roll exposure. Standard event dispatch/getter mechanics.",
-      "sha256_lf": "646bcf298653e6ac07556eae9e9a1e2208d4df4a59727a0615fd12ccfbb47eb8"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ItemLoom.java": {
-      "classification": "A",
-      "reason": "Own ServicesManager-facing API, providers/groups/save/identity contracts. No promise of arbitrary NI/SX Java API; interfaces contain no substantial implementation. 2.7.0 adds rebuild(item, viewer, overrides, keepPdcKeys) and the KEEP_ALL_PDC constant. Reviewed 2.8.0 generic comparison provider/candidate APIs and lifecycle composition; existing rebuild contract retained.",
-      "sha256_lf": "6803df717d813a904e0bb812843708cd8ddb6748789cbcd51a0656bff2df11c5"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ItemProvider.java": {
-      "classification": "A",
-      "reason": "Record validates ownership with defensive snapshots of items and group member lists. Generic API collection mechanics, not a source-specific algorithm.",
-      "sha256_lf": "3a415eabfee2cbaa27a3323ba4f099c37b44534335d9507ca5ef4232c5b52b26"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ItemRebuildResult.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "New public result carrier for ItemLoom.rebuild: status, a defensive item clone and a message. Written for 2.7.0; not a retained contract.",
-      "sha256_lf": "0ce999d218c0194dafde5e202dad3fc034fa2c7b1f833d9c081c1327120c5c4f"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ItemsReloadEvent.java": {
-      "classification": "A",
-      "reason": "New successful-publication event and Bukkit HandlerList boilerplate.",
-      "sha256_lf": "d4de44e13309107e1d716a292048372dbf8b6b3b36d140e8c3ff93d2ab5d0746"
-    },
-    "paper26/src/main/java/dev/itemloom/api/ProviderRegistration.java": {
-      "classification": "A",
-      "reason": "AutoCloseable lifecycle interface. No algorithm.",
-      "sha256_lf": "8562931d1d320773f5d8a83cc4b5a863c284a2129cd6ce28a89fc69a706f5b9f"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/ItemLoomPlugin.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace plugin initialization, input-root fallback, optional bridge/service publication and partial-startup shutdown cleanup. Reviewed 2.8.0 generic comparison provider/candidate APIs and lifecycle composition; existing rebuild contract retained.",
-      "sha256_lf": "77c76d1b02cc8b924db506b4df0a53f0eb083c96498ee1bef33cc4ef49a8b09d"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/ItemProviders.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace immutable namespaced provider registrations, owner checks, recursion guards, generated-event copies and group ordering.",
-      "sha256_lf": "8f24d9e44a8df578b9a9ed135413ecc4b9499934cf2b8c8b761dd2295f87d57b"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/ItemsService.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace combined catalog preparation/publication, provider collision fences and service-lifetime player/return state using typed runtime capabilities. 2.7.0 adds the rebuild entry point with identity, provider, owner and post-generation checks. Reviewed 2.8.0 generic comparison provider/candidate APIs and lifecycle composition; existing rebuild contract retained.",
-      "sha256_lf": "8501eb3a6440a026a1e64009047e25c1ba920131316a8c99c5fe0984359eefd6"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ActionInputCapture.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace FIFO chat/sign requests, queued and in-flight ownership, quit fences and token-specific cancellation.",
-      "sha256_lf": "74fc4f97edaa00735c1ee7101f0f747d73573f7b83118a857e2d8e20d3f95101"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ActionTasks.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace revision-owned scheduling, cancellation and observed futures while preserving thread and continuation admission rules.",
-      "sha256_lf": "034cbd26e9eed0456fc89ca7900019906346b23d6aef6720995d4cec20d529af"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/DropMotion.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace configured per-list drop trajectories and offsets from the retained geometry contracts.",
-      "sha256_lf": "1ee110b37955fbe4959a001f622dd24822cbcf2b2115d4d65cc7321cccfd724e"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/DropOwnership.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace ownership/hide metadata, pickup policy and merge checks used by accepted spawned items.",
-      "sha256_lf": "040dcfe3c837ee5ed2795d7cd1117710f54852850b47289f31f605fab08b5d60"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/DropVisibility.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace tracked-player visibility overrides, lifecycle retirement and reentrant Paper tracking removal.",
-      "sha256_lf": "49c3b54c9538e7415316af867d0613381803e84c809475804d7b5b1f26b6de18"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/DurabilityOutcome.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace durability/unbreaking outcome computation, keeping charge/count and deferred vanilla-removal semantics.",
-      "sha256_lf": "512b6e21e47b025367ed80e551df9f80d00ce970504322d73437aee0686d8cde"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ItemDrops.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace item-list preparation, native entity insertion, ownership, motion and partial-success outcomes used by scripts and rewards.",
-      "sha256_lf": "8f437c2dc014dd09e7f8ffc1135b226cfd856ac849d989a865eb138ce94e8f8a"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ItemDurabilityService.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace custom/native damage integration, TNT handling, broken callbacks and detached remainder delivery. 2.7.0 exposes editorDamage for the rebuild damage carry-over.",
-      "sha256_lf": "b99db5e4f5abde08aa9f63be245e25211d98d16e73062707d8bc6ee00b4ff66c"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ItemInventoryActions.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace supported inventory removals with ordered mutation and negative-amount rejection.",
-      "sha256_lf": "b9d5db9fe61e8e9f3761b963275ed368c74c72e7d5889aeda3f327ac8c258b5d"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ItemListeners.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace game-event and tick routing, equipment/slot mapping, source captures and isolated per-slot failures.",
-      "sha256_lf": "588f9900c0e9cc777f3ddd3fff702b81250584e2b1e1dbac10d9c0cb1e46db07"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ItemMaintenance.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace expiry/update/durability orchestration using format-independent maintenance callbacks and guarded item commits.",
-      "sha256_lf": "fe5c5425c8c979d0be73a063173ef9b3c4c49f966cc59a3a11b78dd4f782da18"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ItemTriggers.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace trigger indexing, gates, consumption, paired bodies, tick processing and return obligations with session/revision fences.",
-      "sha256_lf": "1a26b638116cc0e6a8eabbf3367958663c7c2d8d24a599a4096a34bf7b2890d2"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ItemUseRestrictions.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace configured ID policies and vanilla crafting/enchanting/placement event checks.",
-      "sha256_lf": "8cae0d638fe8dff89ce637ff1a678e1d1f3c0578bd5bf85423c18f4a0a84f019"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/LootBagConfig.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace strict loot-bag configuration preparation, source exclusivity, ranges and bounded immutable weighted rules.",
-      "sha256_lf": "ae2bb84bd35bab77a99572771b22a13149f1aab2bd01f360ed189e7d256a4a23"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/LootBags.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace reward planning and charge/return transactions; preserve budgets, physical ownership and reload/provider fences.",
-      "sha256_lf": "6bf61263030d3c28c12bc6b735596f843dbab6d61165a4d454e681d170a125e5"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/PaperActions.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace supported effect dispatch, aliases, combos, cooldowns and input delegation using revision-owned scheduling.",
-      "sha256_lf": "875017f6240078e80ea28919d772fd016603601634cf4a3a41b48da71f8d6d18"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/PlayerActionState.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace service-owned player sessions, metadata and cooldown state; preserve reconnect and configuration-reload behavior.",
-      "sha256_lf": "2f437d855b4b3fd0c6d82bcb2a7c9f81d01f78f4338b2942a242b36829b80a53"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/ReturnLedger.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace staged/ready/unknown delivery obligations, leases and atomic diagnostics; retain storage keys and manual recovery policy.",
-      "sha256_lf": "28ffb4beb690ec77eeb8c511e01f54f92cf74d51565f0ea82f4e7ffe1417e701"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/TriggerRules.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace consume amount, charge/count conservation and legacy state normalization decisions.",
-      "sha256_lf": "37ea11913cb813596d8f222342d4fdbe383855bef674d3a5a0842654226f953c"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/action/TriggerSource.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace physical inventory/entity/event source capture and commit, including reentry and uncertain setter outcomes.",
-      "sha256_lf": "9a813acda19d8927b80b655cfc3a4601dd2e0140cc71502104b8565989b549d8"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/beam/compat/ModuleFiles.java": {
-      "sha256_lf": "66641cb54e2ec830794a95cf89394b630090748bcd04fec13a9fae77419d600c",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
-    },
-    "paper26/src/main/java/dev/itemloom/paper/beam/config/ReloadValues.java": {
-      "sha256_lf": "deac32352c63d68b2a76142fde96dfdf7fb7599dd4795f24b658bdb62074b08b",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
-    },
-    "paper26/src/main/java/dev/itemloom/paper/beam/config/StartupConfigs.java": {
-      "sha256_lf": "d423842dfad6ebb01e29f147b9ddbe989bca53cc9aacea96ace26ad489500484",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
-    },
-    "paper26/src/main/java/dev/itemloom/paper/beam/data/PrefsLoad.java": {
-      "sha256_lf": "698fe011d2e2b538d41fa9bfdea4a58dfc1c748e9780145f3b6579b683f3f485",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
-    },
     "paper26/src/main/java/dev/itemloom/paper/command/GiveRequest.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace bounded give syntax, counts, rolls and strict JSON parameter decoding used by administration commands.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "a1234ca476ceec30ae3bfe8681f50f0a90eb69817b035bb5a1f52a8c8562e9d4"
     },
     "paper26/src/main/java/dev/itemloom/paper/command/ItemCommands.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace command registration, browsing/inspection/save flows and bounded give jobs with generation/publication fences.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "d4d93f5334ebd215214b34963b59f9f55c168ca4173be99147d7f5fde058f02a"
     },
     "paper26/src/main/java/dev/itemloom/paper/compare/ComparisonConfig.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Read and validate the generic comparison configuration in the existing full reload transaction; server names and artwork remain outside the repository.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "1061a19c1c88dc7953032ec9b322130d7a9e2d11b403c7d73e718914c8de341b"
     },
     "paper26/src/main/java/dev/itemloom/paper/compare/ComparisonListener.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Retain equipment-related Paper event coverage from project-owned GearCompare; coalesce main-thread refreshes and rely on value changes to avoid unrelated inventory resends.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "608d0ca067955683cfa4a16fd0f10633f5be64ed0aabb46368bc84a337521d72"
     },
     "paper26/src/main/java/dev/itemloom/paper/compare/EquipmentComparison.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Main-thread provider ownership and bounded candidate/inventory snapshots; immediate final-generation publication and creative cursor preservation; asynchronous requests access immutable values only.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "0a57e2a08b44fdfc3bd0ba9cf033b8759405db28c029437470db5484942dade6"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/InventoryRequirements.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace inventory demand calculation while retaining aggregation and duplicate-request semantics.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "58c6232fc7819320bf3a54f720bf83643d71dd0d8645caf0ee61376305d49246"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/LegacyStateRules.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace numeric state carry, signed narrowing, damage display and ordered comparison rules shared by adapters.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "6ebcf550c44ded60b40d74fbaecd8da14e41cf491338c7a3410a15075ed69353"
     },
+    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbt.java": {
+      "classification": "rewritten-split",
+      "reason": "Split from LegacyNbt to satisfy the 800-line class size cap while preserving nested public API contracts.",
+      "sha256_lf": "a23903207a79499f7d8f72036394671d58cf028dbbdb03734eb492d713e9750c"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbtCollectionBase.java": {
+      "classification": "rewritten-split",
+      "reason": "Split from LegacyNbt to satisfy the 800-line class size cap while preserving nested public API contracts.",
+      "sha256_lf": "ad8efb9fa8b43fa943c3e430c8b153998b192d147c9803b9c2e56ebb3d3adc5c"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbtCompoundBase.java": {
+      "classification": "rewritten-split",
+      "reason": "Split from LegacyNbt to satisfy the 800-line class size cap while preserving nested public API contracts.",
+      "sha256_lf": "37a310733fd19ba01083d4349a8649fac31361d6e8a3ac93b1efb6879ba6d1fa"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbtCompoundTyped.java": {
+      "classification": "rewritten-split",
+      "reason": "Split from LegacyNbt to satisfy the 800-line class size cap while preserving nested public API contracts.",
+      "sha256_lf": "34d24a384fb524d7626716ab9155b25f685172c831e02c759a22acd2be1ba030"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbtItemStack.java": {
+      "classification": "rewritten-split",
+      "reason": "Split from LegacyNbt to satisfy the 800-line class size cap while preserving nested public API contracts.",
+      "sha256_lf": "bdd0ae6f919492e9e1bac0bba70fafbc84a1f8a7c6f96f9d8885bbb718d83b99"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbtListBase.java": {
+      "classification": "rewritten-split",
+      "reason": "Split from LegacyNbt to satisfy the 800-line class size cap while preserving nested public API contracts.",
+      "sha256_lf": "07e71637cb4f5456136c53ba2a372c76e8a74e833c6aeddc8b512e5214416bc6"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbtUtils.java": {
+      "classification": "rewritten-split",
+      "reason": "Split from LegacyNbt to satisfy the 800-line class size cap while preserving nested public API contracts.",
+      "sha256_lf": "a128f1b42730710586797d0a62fdf4e5ae807af45b3a9e9eddc8c3bcd0baccb0"
+    },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiCatalog.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace the NI revision lifecycle, transactional reload, recipe publication, generation events and script/maintenance composition.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "763c0c0b0857b2aa4139dacb354d53d61ac2f2c5882ecea5717c11cb9f471314"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiConfigViews.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace detached Bukkit/configuration projections used by supported script mirrors.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "12e19173a0b6a516438f7d7515483275c8e1d90f1ede80b9aeb2f6b1e56ec42a"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiDisplayTemplate.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace compiled display component recipes and staged rendering, preserving supported components and raw/styled lore channels.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "e2184f6e0237cf6d9de9fc2e4659e04b067cf258308b80e874346c306f5eb5ac"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemAppearance.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace ordered NI appearance fields and modern component emission on owned item copies.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "10a3d63d620c0f657a3d8c39f9f7a559ac3169aa562c08b369435fd56632a5de"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemData.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace persistence-option application and identity stamping; preserve stored keys, field presence and static/dynamic precedence.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "886e0e73b9b320bd9e28e4db95f505285f2f35252d6f0ab1958239ce00e07835"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemFiles.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace explicit lossless save preparation, conflict/source fences, StorageWriter commits and rollback recovery.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "fcce9ca2ea213bab28039a3723da81f8726e7a52632d9f1c43059dc04b4dc63e"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemMigration.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace the supported legacy identity projection and native-envelope conversion, preserving unknown properties and absent values.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "b9e739aeed1d9a1de08f32b4bf4dd3093c3226f4220e00e1b54533f0f55e66a5"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemNodes.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace item node queries, native-first identity selection and legacy property projection, including scalar read paths.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "58a190a9ca8682da653b58283d64521d3295fa56b97565b3e41ed4443d1aee40"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemOperations.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace rebuild/refresh/update orchestration and preserved-state commits with revision/source checks and original event timing. 2.7.0 adds protectRebuild, which applies generator protections and clamped NI durability/charge carry-over.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "222faa5ca7f0b699f70489f07d4e5a70220b7be1f02682248172221f0d9495b7"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemRegistry.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace live script maps and atomic recipe/hash/display publication, preserving view identities and owner gates.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "3b6dcea27e1558a9d8d05aee27df5ca13974eeea53b5d0c2cad15c85b9a7c291"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemScriptAliases.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate required old import/global names and bind them to current revision-owned constructors and services.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "a3f7a54bc0c47e7a8cb0562c9c7350486331c83d2aef58a1c84ed200c22c0187"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiItemSnapshot.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace lossless per-component snapshot capture, explicit-removal preservation and verified YAML/StringTag round trips.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "1437c177ea76a83001095f55fe74af7c3918b8fe95e2ad5160efb835ba60aedf"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiPackRegistry.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace live pack registration and candidate publication while retaining source fences and script-visible maps.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "851ad484935907619817ba7d4e13f00aa61630af6a42514fc23a6e7564b7b2a3"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiPaperRecipe.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace static/dynamic item generation, external prototypes, data stamping and display preparation with the established order.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "e95b76fe142466ff1517c7ba1165f4abb9c32d2d50c5e2d574b8e9aee08ca94a"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiPlaceholderRequests.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace supported NI placeholder requests and latest-main-thread caching, keeping async-first-empty semantics.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "05cacfb259fee780d7c45ce3f7759d908eb196131bf054bc83ec642839fe3ffe"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiTranslations.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace current-component item naming and existing language-cache reads without runtime downloads.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "a5ed8908a0916185fcf137df8050b84ea761d4f677c1fa0289e2200d11d64a59"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/RevisionMap.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace thread/revision-gated mutable views and snapshot iterators with owner-mediated validated changes.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "83476b308391500bdde111c6cb8cc6a29e3963c07865d044bb7262b7becde5b9"
     },
-    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbt.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace typed wrapper trees and transactional mutation; preserve detached handles, linked child behavior, comparison and map/list views.",
-      "sha256_lf": "68f05f571159c4b5c6272efa5ba87ed085f33916eacfc78a3dec483914bf748a"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbtItemStack.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace item/legacy-tag projection and three-way mutation commits, preserving unknown fields and conflict failures.",
-      "sha256_lf": "bdd0ae6f919492e9e1bac0bba70fafbc84a1f8a7c6f96f9d8885bbb718d83b99"
-    },
-    "paper26/src/main/java/dev/itemloom/paper/compat/nbt/LegacyNbtUtils.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace supported NBT file/string/item codec operations using declared NMS APIs and migration contracts.",
-      "sha256_lf": "a128f1b42730710586797d0a62fdf4e5ae807af45b3a9e9eddc8c3bcd0baccb0"
-    },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/ActionHelperScope.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace scope-bound Java action helper dispatch and player/session operations; retain configured helper vocabulary and identities.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "927e5ab69cc0e6e12a62604476443950c4ab2eab5805548f067187c26f1b6015"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/ActionHelperValues.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace JavaScript argument/truth/number/sequence/function conversions and callback exception propagation.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "4729c38e496bf734907f41ca16c9b114359c741f6a6cc38909a16e8358e4ffef"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/ActionScriptLibrary.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace per-engine helper compilation and per-scope function installation while preserving scope binding restoration.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "2960b44f960f9903f2c5034dab4a3372984228f4fa2ad3d9a8ff86d4b2eb4442"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/EscapedPath.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace escaped NBT path parsing with the established empty/escaped-segment rules.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "196feccc0c97e044e42e0f8b6a96d01d1f9a72fed246bffc5766e99f203bcc35"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyActionTrigger.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace configured trigger construction, evaluators and scheduling with owner-revision and thread guards.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "53a4a267288eb516c25435dba59cb4cfb2ae4bd9fe828570b0964bc2a226fa5b"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyHooks.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace PAPI, external-item, Mythic and Vault script facades with isolated optional integrations.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "45d3607e7a4ac534854865cfadb72c6a5a3489c0e77bdfd2a169b0577cfada83"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemActionEvent.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate the required legacy getter/event adapter over the same independent cancellable action event instance.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "66e7188192d73ca761fdd2e6450489b6aa7d2d18a983b4dc74793e57d8151e8a"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemActionType.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate exact trigger enum vocabulary and case-sensitive lookup used by scripts and configuration.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "f87f905d35cc54e86d9cc2ea2459358356a1462a09fc914c1c822da12d9ef4aa"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemConfig.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace original-file/configuration holder behavior, including live containing-config child views.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "58a1f93bc4c84527da800a202c6785334baab4f790fa3d7b73b2f3e4687f7114"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemConfigManager.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace independently loaded script configuration directories with stable mutable views and verified candidate publication.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "abbe8980339b496636987f0a5d9b0d9cf3d6e6cfb50348c9a451fe022495d7ca"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemConstructors.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace revision-bound Nashorn constructor adapters and overload/type validation for supported old names.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "93566e95061688f87fe08a259eb300c76d5238c373030344de76e464c4f9da95"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemEditorManager.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace editor registration and item mutations; preserve state, modern components, text/regex contracts and observable return values.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "e84808180a05b56d05ea6eb363833b7e606db00c50300526cb9999903b559e5c"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemEditorManagerNbt.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace recursive list/array/compound editor paths and typed terminal replacement rules.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "468edb1977fa97f854470097946a5e632a49a60e2d3e9454c692c628b3d39ec9"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemExpirationEvent.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate cancellable expiration dispatch with the required live item/info references and handlers.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "a65c8efd065340d182e6514c54b8cf6b2572afd506ae46a12ccd164d68948b3c"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemGenerateEvent.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace the legacy generation adapter over the same public event with lazy section projection and mutable result.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "78c10591992e45e0a80937ba5b445398d4d53d669aa7a2d15eee0a2af28089b7"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemGenerator.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace the script recipe facade, retaining fixed compiled fields, live sections, metadata and generation delegation. 2.7.0 adds rebuild protect getters that are not gated by the update switch.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "3ac1bd804dfa72b462a587bd5ecb8a5b2e5fa55e550d18a7bf1a31b5b2b0cae7"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemInfo.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace recognized-item inspection, lazy data access and linked legacy compound projection.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "55b5b2d00cbbe832d3ede2fcb3fd71ae7ee9e6d1ff50a9ee4cd96ad3ea8a6c72"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemManager.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace supported generate/save/rebuild/update and live-registry script overloads with the existing defaults.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "9d8775b814ec5e627eda0db85913c0111faa7c9e8e1855f5116f2820f8a3cfa3"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemPack.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace pack construction, source mutation, selection/rendering and reward splitting under shared budgets.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "130a9fc7c2951c6ca0fb887c0f1c6c711de9e8f89889a13ff39725a137623dca"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemPacketEvent.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate supported packet-facing names over the public display event instance.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "322726749135b1e7ce918ce46d9ce05caf79fb831fed997fbafc0df21008c3c1"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemPlaceholder.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace mutable expansion registration and native component text parsing with supported state/NBT placeholders.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "c191a27c2ed96c905f2a6f58e0d0fd0e169c36359f1555512af4a5acb320b7d3"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemUpdateEvent.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate separate cancellable pre/post update phases with the original live references and HandlerLists.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "bbb3c2bad9245cb2bf858d9f3f3bd384c1d3cb34886a76d399cf9bac4ef363d5"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyItemUtils.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace utility/load/drop overloads and section value projection, retaining differing parse defaults and partial-drop behavior.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "584d414e78b3c5da158d1c69c9d1820f06e8e1b3c001b36ad3411e7b5b0690f5"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyLiteralText.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace original-input literal selection and lore newline handling without changing rule priority.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "d3b8a880f1bfe99ae8cdc6972efffd297f77d84bed564f076973638997f7ba8f"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyPercentText.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace percent token recognition, callbacks and color boundaries, including default-locale and changed-flag behavior.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "b862e257910cf4631c388adf836f8c5541a609e9954ed55f13e39e0fc13bcec8"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyPlayerUtils.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace Player-session and Metadatable utilities, keeping metadata, combo, cooldown and ownership contracts.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "f7bb297a63b5ff2753e1d2c19e7508ebba399b0d512bfae704403b11d243b695"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyRegexText.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace ordered regex edits and custom capture expansion, retaining historical lore/newline semantics.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "56775ed92b968095087e2ae464e2761f373347cc7ed88b503d732f72897565d5"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/LegacyScheduler.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace script scheduling and guarded continuations with revision/thread ownership, cancellation and closed-engine admission checks.",
-      "sha256_lf": "915edb7c092a8c6f485da8243ee44853884ad28cbcf0e60ccb4964166caef3d0"
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "f873d7e411f53c893f0fb58a8a8c6647fd02c573a6b1a6ec59ca76a136f3c6e9"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/NbtScriptAliases.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Recreate the supported script NBT names against the new wrapper types without embedding upstream classes.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "6343c6ff93d8a62c47ded24dac2cf5aaba641ccd7d85f44232e03561445160c7"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/script/PackSelection.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace bounded weighted/guaranteed selection and accepted reward ordering; preserve budget accounting without promising random trace identity.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "f135143ec73d4492ed1462245a91334ee31b0e7c17f517cc4e1f389470f6c8ca"
     },
     "paper26/src/main/java/dev/itemloom/paper/display/DisplayLedger.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace bounded connection-local display preparation and successful-send authorization, with detached originals and nested-marker rejection.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "9dfdab19091d1bedba4e6ff5128efbbe72e14c61d94af4e0a95c4394e068b7f9"
     },
     "paper26/src/main/java/dev/itemloom/paper/display/ItemDisplayService.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace display lifecycle and publication routing through typed display access, main-thread rendering and connection cleanup.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "2fc49ca41e1d6a9aa6d810115cccfb11de2d8b0dc224d55a28cf676ce563573c"
     },
     "paper26/src/main/java/dev/itemloom/paper/display/ItemPackets.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace exact Paper 26.2 packet traversal/copy operations, preserving metadata, order and ordinary/nonordinary stack categories.",
-      "sha256_lf": "de97addf538699efaac3b388e358ae88e7935475c1add666162cd91326c05ac5"
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "690ad7dc7f6003cd5f314beeff147a2d820c4a9780d714f6fc9bb0d7da3071ca"
     },
     "paper26/src/main/java/dev/itemloom/paper/display/OrderedDisplayHandler.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Retain ordered bounded display transport and inbound proof protection; timed-out work drains canonical packets, waits for a main-thread acknowledgement and resyncs without replay; explicit stop and channel termination invalidate recovery.",
-      "sha256_lf": "755a7ba68a767e9c004201d7ceffca4dfd34d6bd306566eb69c60ff59f82c7ce"
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "5122a28a347907699ec4a2353d0ec08f99b9549247edec0583484ad102ad08c3"
     },
     "paper26/src/main/java/dev/itemloom/paper/display/ProofItemCopies.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace exact detached snapshots of mutable and nested components without whole-stack normalization or loss of explicit removals.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "89bc7e15102665b35c6ac970f38fba721e0d17a1a811e592bb469df05f9ae54f"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/ComparisonExpansion.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Isolate optional PAPI types; register native itemloom and retained gearcompare comparison contracts without live inventory reads.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "84ce0371e39a1257699083afc18c268695c8801d547146b834db19fead53b218"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/CraftEngineSource.java": {
-      "classification": "reviewed-generic-comparison-integration",
-      "reason": "Retain optional CraftEngine source integration; lowercase registry identity matches the actual external-source configuration processor and preserves generated ItemLoom identity.",
-      "sha256_lf": "6b7e130a49fd8afac2f19fa3780d5ad7b5a6992a5d00c2733d78c2b917909e5c"
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "442c993630183a28bfa4ca979420fb9d366f8db8e565b4aa8c641ffaf6af4aee"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/ExternalItemMaterial.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace external prototype grammar, normalization and excluded NI/SX/ItemLoom provider validation.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "282323a1a2b1d09aedb268a94bd1ffe5d88ab50ddfe950202131a2a24969483b"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/ItemBridgeSource.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace the adapter to attributed ItemBridge APIs, retaining live owner checks and per-call result cloning.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "483202e301e3232751e11c29bdd7f8a20a46527702fc0163e0c2c1bf1a2a8e37"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/MythicDrops.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace MM5 native drop registration and ItemLoom parameter adaptation without implementing Mythic selection/delivery.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "09dc51fa840a3f25af85485dd4597d0898eb12e56e3315d5ebec0c36648f7702"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/MythicLootTables.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace bounded item-only table validation and memoized generation preparation used before loot-bag commits.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "8b9a34ae5f27f6ded32d8c260e890587575e157a2911997e05b84f561fa5585c"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/NiPapiExpansion.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace namespace ownership, revision-aware async result caching and one-tick refresh batches.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "ad3262e3bc7eabdda26e1fa4a56351c40a3f7e62a8a01e51afb1f3f32afef3d0"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/OptionalItemIntegrations.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace isolated Vault/Mythic bindings with live plugin/classloader and service checks.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "6c1daec7b4063dfe666f73ac627e7f318da79d5c2b52e92b49372b8e104def20"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/OptionalItemSources.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace legacy source names and lookup order through ItemBridge, preserving disabled/missing-source and cloning behavior.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "16de274213dfd0340623859ccda0b7f7c9c6f4970b1ce0d1e7d9ad6efb859c2a"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/PapiBridge.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace registered placeholder conversion and the optional PlaceholderAPI evaluation boundary.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "b74908389a59b9bbdb577d5675f14447401a0dc5e5835b1d65f404d6646efaef"
     },
+    "paper26/src/main/java/dev/itemloom/paper/ItemLoomPlugin.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8d4c225b60d696cb2da7966842d74c28ec7ae511fa71395fe9bb32c95c382b98"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/ItemProviders.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "8f24d9e44a8df578b9a9ed135413ecc4b9499934cf2b8c8b761dd2295f87d57b"
+    },
+    "paper26/src/main/java/dev/itemloom/paper/ItemsService.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "a7b7e139f3577326c55369140a444b1cc368323edab9834128609b02412daab7"
+    },
     "paper26/src/main/java/dev/itemloom/paper/nms/ItemStateCodec.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace native itemloom:items schema 1 encoding/reading and strict malformed-envelope behavior, retaining scalar legacy-ID fallback only.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "770d3eef2dc689634d2cc7125adb162c13782a8f9924aa1bb6f4e3e62c33cdc1"
     },
     "paper26/src/main/java/dev/itemloom/paper/nms/NmsItems.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace candidate item commits, custom data and component codec conversion against Paper 26.2, preserving empty live mirrors and unknown components.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "fdb6a38a77682a15ec3265b3d1e2ee9539b72b14cd07f2e0591ae1ef811153ea"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/DisplayAccess.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the typed publication/renderer boundary actually consumed by ItemDisplayService; isolates display from NI directory implementation.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "1aa47b33e2e5062fb1957d3aa4c711d4c63d6dbf1acb51d7c431c3f31a79ccc8"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/DisplayPublication.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep immutable display settings and renderer publication consumed by the display service.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "048bd5f37f907164c57b552c5dddf4f6e13563043cb8f4493d20ea8c8fcda303"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/DisplayRenderer.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the viewer-specific rendering contract implemented by the format composition layer and called by display processing.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "c689e07b7b50abf9e93375f105d4be4f385bd8ab742f795d998aa2c18a75b586"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/DropOwnershipPolicy.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the configured ownership-message policy passed from runtime publication to the drop service.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "65efa7faedb645488db90942fe33529ad01e92c6e16f93cbeebded3549738aef"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/DurabilityCallbacks.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep lifecycle, break and remainder callbacks used by generic durability and maintenance services.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "0fc31c9d4956c259adbab69015c7c7747d8f69d1c4105ac43b4eb6df82a6e65c"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/FormatRuntimeLoader.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the single composition point that reads original NI/SX configurations and adapts them to service capabilities. 2.7.0 wires the per-format rebuild protection.",
-      "sha256_lf": "4220547783e4b19528990508fde033891f96eb10cf7b6db55da8625dc007c3a0"
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "94d6212d379ffaa12cdf42a1dd45665f50f0d35e39f2c97e42973c658a1b20b3"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/FunctionAccess.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the function invocation capability published in RuntimeSnapshot and called by the public service.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "b7c2f3df2be1dab8afa23b99c1d513bd1db55fd9291f222415060e9191972262"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/ItemCopies.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep shared exact item snapshot/commit operations used by maintenance and durability.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "0aa5281605f97bb39f9e61666affcfc577474f00ec36887307c6fa1f91d00307"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/ItemDefinitions.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep item publication/generation capability used by ItemsService, persistence and format composition. 2.7.0 adds a default protectRebuild hook.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "d7b5708a9f5924f7d0b79b1db989fcb24cf418fe407c87e2eb69bd7e7309e180"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/ItemPersistence.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the explicit-save capability published to the public service, with active definition conflict checks.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "eff410d48cfe0267ba29537f11189503692a9c794ebfe26c1bbe2da6246a6c19"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/ItemPublication.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep an immutable ID/token snapshot for generation and administration fences.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "7de9c341bbc58b65d67397231aee5076b703f6ef2095a57c083aecfd726d3b82"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/ItemRebuilds.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Rebuild rules over the format hooks: identity rejection, roll merge, PDC keep rules and enchantment/vanilla-damage carry-over for the 2.7.0 rebuild API.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "0627c3376ceae1fab854729c21c8f33eab0e72a0e3d274d0494d70596ad205cb"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/MaintenanceAccess.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the active configuration/update/expiry capability used by generic inventory maintenance.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "3f257812f8259191732795635f4145ad7e3013cba111a787a49be151f7fae917"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/MaintenanceOptions.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep immutable configured inventory/durability/expiry policies consumed by maintenance.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "3f10798e6fd57114e386190db3004b22d0f0f5bb884b333dfa39192d5802a769"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/PackAccess.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep pack listing/generation capability exposed from the active runtime to ItemsService.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "3589f5a046c638b414e656280b84c3e123e4f8f69df692f79a936a71b846434d"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/PlaceholderAccess.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep supported placeholder evaluation capability exposed from the active runtime.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "c5d14c895686e531a85c89be15fb29a9a707104c5c9036b760204f51a437fab1"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/PreparedRuntime.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep prepare/verify/activate/close ownership required by ItemsService transactional publication.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "3b39545bef06e24bdde9420a4655f5b4880d8fcba41a3c5c113683802372f3f9"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/RevisionLifecycle.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep activation/close behavior for the paired configuration revision and its tasks/resources.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "948c5475c9533fc8ce1876fe0600959313334b40115fc8837a08ec801cd72122"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/RuntimeEventRouter.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the service-lifetime event routing that follows the currently published runtime.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "c33fc4d594d77b23d7c25187c66a5d0d13bfb5e615f74c3744e9436740c22fc3"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/RuntimeEvents.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep typed event and tick callbacks supplied by the format composition layer.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "0202ba15b88cb242aaf93d613d770930a0b4946b65712ce94906885d7b734cab"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/RuntimeLoader.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep candidate preparation abstraction used by the service and lifecycle probes.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "78d1521b2baf832d5593bedb6b6a3d8a0ac80376d1abda56a3695cfb7aee13c9"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/RuntimePolicies.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep immutable restrictions, loot bags, cooldown-reset and drop policies published with the runtime.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "3633b51fc9959244a3660220ae2307cbbb502b5a46723ce76a060ce89ab8c343"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/RuntimeSnapshot.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep the immutable collection of generation, persistence, display, maintenance and lifecycle capabilities published atomically.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "36296fe27a35ac330c2a808422eb24d2509577bf368bd5c6dab27a114d73a7d2"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/ScalarItemState.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep lightweight identity/state observations needed by generic maintenance and durability without exposing mutable storage.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "bfb2910171eafa12c0e50c87e10e453af32e427ed759ec6a83ffcf7552ac012e"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/UpdateQueueAccess.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Keep optional secondary update queue integration used by SX maintenance and the runtime service.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "584de90371a2b50c8df81388d8e198709e13b50ac28922d0952010d82b65a67c"
     },
     "paper26/src/main/java/dev/itemloom/paper/sx/LegacyMaterialTable.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace the validated immutable lookup reader over the retained attributed Paper API observation data.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "273b0b62718999629ccbe8564406418c172984f5d94359f642a1d462efccfcda"
     },
     "paper26/src/main/java/dev/itemloom/paper/sx/SxCatalog.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace alias resolution, revision scripts, item/update publication and protected component commits over direct SX definitions. 2.7.0 adds protectRebuild with the same ProtectNBT restore as update.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "646a2830b27f5d1cd34711992de5619c9370b200c3f422bc4472043e18cd96d0"
     },
     "paper26/src/main/java/dev/itemloom/paper/sx/SxFieldPlan.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace ordered SX field preparation/application, preserving external omissions, NBT/component precedence and UUID/potion conversions.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "b0b5a2cca01fcaae85e16040080a56bce08e3956f3b31e9dec7baa5fef58ca7d"
     },
     "paper26/src/main/java/dev/itemloom/paper/sx/SxMaintenance.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace activity-driven once-per-second queue processing with publication fences and isolated failures.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "e03c119d1b7394350fa71fc8ec066bd804200d6121a549ed903cb27c2efb3995"
     },
     "paper26/src/main/java/dev/itemloom/paper/sx/SxMaterials.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace modern/legacy material and data/durability suffix parsing using the fixed Paper observation table.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "c1ae426b5a89fcd88196a6426c1a1cd6e742504e7dae5a19e4d912db8088617b"
     },
     "paper26/src/main/java/dev/itemloom/paper/sx/SxPaperRecipe.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Replace SX prototype/external-source generation, locks, native identity and legacy update marker integration.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "d829221733ba307ba195d237bcf9b80bfd614dcdb12c1a1a20d959b2ab060561"
     },
     "paper26/src/main/java/dev/itemloom/paper/sx/SxProtectedState.java": {
-      "classification": "contract-replacement-or-reviewed-integration",
-      "reason": "Add explicit preservation of SX-protected component values and absence during item updates.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "1d2cd6710f32ae6a500e9e81c46a3eb36ac8ef8ecd20f1ed7a3ce55528bde70c"
     },
-    "paper26/src/main/java/online/toraka/lootbeam/Log.java": {
-      "sha256_lf": "84fb8f991d7b371ef0d7bf6afdf2471790000761994e8c7d949b116205b326fb",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    "paper26/src/main/java/online/toraka/ambience/compat/ModuleFiles.java": {
+      "sha256_lf": "65d8228700780b7b2b44fefedbf48fc2878882be010adb0fbfededa478c6bea9",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
     },
-    "paper26/src/main/java/online/toraka/lootbeam/LootBeam.java": {
-      "sha256_lf": "76ee05d4b2d5ec2b2e181a2b3a014b3710864125244a50618c02e3b9e3ef0500",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    "paper26/src/main/java/online/toraka/ambience/config/ReloadValues.java": {
+      "sha256_lf": "551e339a00d3d06083f02e86320cabd22ec0e765a075a1732187d7c88a0c6665",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/online/toraka/ambience/config/StartupConfigs.java": {
+      "sha256_lf": "bdff786c653484fc4ce2cb78167c37ecaf84071de2586828e3715da58e59922a",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
+    },
+    "paper26/src/main/java/online/toraka/ambience/data/PrefsLoad.java": {
+      "sha256_lf": "7eb2bad4c68555d0e43a4e591519267095c1367900df278acae98713cd584ef9",
+      "classification": "reviewed-migration-production-input",
+      "reason": "Required reviewed production source, resource or build input for the ItemLoom binding migration and retained compatibility behavior."
     },
     "paper26/src/main/java/online/toraka/lootbeam/command/LootBeamCommand.java": {
-      "sha256_lf": "69085a509ec59fccebbcc8e35bd604c82a7e447af18dda3798806297362f472a",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "af6b754ce0fe69740dd3965446a1e1ecbb1d19c56c5b0aeaf2a6954b950f26b9"
     },
     "paper26/src/main/java/online/toraka/lootbeam/config/BeamConfig.java": {
-      "sha256_lf": "d029f61ec4ea33774038409f95dda647c39b231c20ff9e468cc5e3d13163dc87",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "fe3211b2029445c89e3fcc99e3a45734c29106af626cbd341f71eeba1e050dda"
     },
     "paper26/src/main/java/online/toraka/lootbeam/config/BeamLanguage.java": {
-      "sha256_lf": "e03e04ca7195fdd98b04b5f437244fe765bd93de8fc06fe6b0f977371a4549c0",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "17714fa324c791d205caa0f8dbf372e8d85148d22436558f5e399b9285b989e4"
     },
     "paper26/src/main/java/online/toraka/lootbeam/data/PlayerPrefs.java": {
-      "sha256_lf": "2bb3fae653dff982e4f493c5e6c33fa514c6632a5a2789816d438a2ca2c76b69",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "d16e10dbf83c6aba6823a1a23f86d3ddf3cda45488c5358d60a786a729fa00ce"
     },
     "paper26/src/main/java/online/toraka/lootbeam/data/PrefsCache.java": {
-      "sha256_lf": "da573e4926d0f722b756774c46b9211287dd326fa57ac8b3cbeff9339326a83a",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "7b962b5d6e693d7817cf6c311f7561e977d24a800264644e384a972aaa441c2b"
     },
     "paper26/src/main/java/online/toraka/lootbeam/data/PrefsDatabase.java": {
-      "sha256_lf": "e76b94c9f7e533f95852f90ecd3540eaa15656211124c640efaddf053733af6f",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "107dd6186f9cbe67e52443cad9908c6ccc4d38a73ec43e46d5e21e43e63f3fa9"
     },
     "paper26/src/main/java/online/toraka/lootbeam/data/PrefsStore.java": {
-      "sha256_lf": "aa04b75a025e9699c3a635286636042195efa04f0326082c95800d510de553cc",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "bbfd7497bb12cabee3f0cb2129c0b813adcd9bd315b09422ffa3c40b9d33d1ed"
     },
     "paper26/src/main/java/online/toraka/lootbeam/engine/BeamEngine.java": {
-      "sha256_lf": "31ce3ff6c235bb447889c45e89414618415ca2cc717ab9ff7744aec7255c146e",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "64d28ab9f301b7e020ba4e89b6c15c02c661091b0446427c9111f7cc69e6456b"
     },
     "paper26/src/main/java/online/toraka/lootbeam/engine/Tier.java": {
-      "sha256_lf": "6b59600a9e57ed38800bf5290105f355947335a82add0a98793ace6c83caa11c",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "4f0d1f5c7d03a3a4d8a9d4411485d8cc6a96c61429ebe0e2b15ba0c46a0514f7"
     },
     "paper26/src/main/java/online/toraka/lootbeam/engine/TierResolver.java": {
-      "sha256_lf": "ea920e4a3b7d33fd81805a561da5f9836d84af42fb3e3dc160434eaf3621c603",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "999ef5c5274e8b9daa5023b4b8f8c476961b413e57133c914ea40b0333b72c37"
     },
     "paper26/src/main/java/online/toraka/lootbeam/hook/CraftEngineHook.java": {
-      "sha256_lf": "8abcd67acfb5105d4b923141871ca7aca789ce93629f2feca8af0f66437fb677",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "5ebcf575c40727e1fab8b0ab32bddc9896ddd2ad0b1e11941c1fe334c95eae41"
     },
     "paper26/src/main/java/online/toraka/lootbeam/hook/CraftEngineItemsBridge.java": {
-      "sha256_lf": "15ef5e5719d3d44b3fb3efab8f014c70b3e086f35887369230718ad3bbec2090",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "15ef5e5719d3d44b3fb3efab8f014c70b3e086f35887369230718ad3bbec2090"
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/Log.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "945d89b65a14661e06221a4a4b7dbd33d86f909905cf0b0c3c80658c3a4b4a5c"
+    },
+    "paper26/src/main/java/online/toraka/lootbeam/LootBeam.java": {
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
+      "sha256_lf": "4bb41be2f15695a078832653da7216620b9936e9670d74af105b483981907a93"
     },
     "vendor/itembridge/src/main/java/cn/gtemc/itembridge/hook/HookHelper.java": {
-      "classification": "attributed-dependency-customization",
-      "reason": "ItemLoom discovery customization for pinned MIT ItemBridge 1.0.32; removes NI/SX provider registrations and class links. Remaining provider/core bytecode remains attributed upstream dependency.",
+      "classification": "owned",
+      "reason": "Reviewed production source for 2.11.0.",
       "sha256_lf": "2bf28b1fb2f8655bc65a135addeb28c7b002c70217ca7d2d2b9f9ce425d86b58"
+    }
+  },
+  "support_files": {
+    "LICENSE": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "19d0d1e0f1b65905627b0eefbab27cb22d677cd49b63ac22b43b1a3d8fdb9cd4"
     },
-    "vendor/keystone/src/main/java/dev/keystone/Keystone.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "ba1338c54f968a13b9e2f98be734199ccd11b5597bc9ec73964c638eb980f8e5"
+    "NOTICE.md": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "b15c94a190f13d4ad689de4adf89e4c7b3c46874fedac19a17621e50f18ab947"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/ArgumentNode.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "206eb2166bd3c2966234dcabc758781fbc28bf669bbbe731d046121af34331ec"
+    "build.gradle.kts": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "66abe51e9af5d95c43d66bda345d47b2361f19cec2d16322d404118b4962425d"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/CommandAction.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "79cdeb0c17e66fdb2624004d957fcacc89f7d9601a33a7ef100fba769ae108ef"
+    "compat-ni/build.gradle.kts": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "bbef728593df76ee5acdcb84c38dc0b2bb2cb3dae5e703f8dc0961d0cc3f3f07"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/CommandBuilder.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "65a945f4f7981ca6c94f2aa8a2d2fb9c134924357557d48a1f02c1b3043de6e9"
+    "compat-sx/build.gradle.kts": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "5d11008b922e11ec9eb83f52acb288d5cf489aec207ed37c5e279aca29a43e61"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/CommandContext.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "3e19604adb9bf0316226b7aebc0a79c728332668fc55c38a2f1c07e072a77941"
+    "core/build.gradle.kts": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "333b191e8329f48339539fadde24d3f997a7f8c6a3b6bfe9a20298cd26f98118"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/CommandFeedback.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "30bb783db8864cf37a2a6b7d9c6907ffafb283c51f20190d49653937c94e514a"
+    "gradle.properties": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "c140c9282cd69a6ff2c745569090e06a08c7d5f1b4c60112cadc16650e40b891"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/CommandHelp.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "505334e871e3adcb7b64b304055e0ccfbbdb41d824ba346dfcb26cc0dd6a6db2"
+    "gradle/source-quality.gradle": {
+      "classification": "build-input",
+      "reason": "Standard workspace Java formatter and check script.",
+      "sha256_lf": "4d9533717eae49bdea8270b04d48acb07c23fbff6172ca2e75245a6dbcfb5dcb"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/CommandNode.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "803c1758c428dd0ad0b44efecbd95539d49a9ec3ec560dca89daf3d2424d25b7"
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/CommandRegistry.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "5407f12cae5e48be0669e53d00ca92c3808aba07d9e1eae668c7f636c7eac718"
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "a180163249c7252412ddaee1c7adcf59f6494b1183136f690fbd9a3b8aaed00e"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/CommandTokens.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "d76892d9f41033b2209cf9836d7655f6022ad4fc31e39c757355390803429ee5"
+    "gradlew": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/LiteralNode.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "79b6b2c5d9e9c96101c98e4f0cbe79bf06bde3b6ef157da8815f08adeafa8d6a"
+    "gradlew.bat": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "2209f919a22528af59a2af2ad97e8d056cca18e39f7d87aa3fd549a73b180150"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/Restriction.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "a0243557e6a85ef0175a6bd6e0281b577a1258831f711144d36a397a41d0fa00"
+    "libs/keystone-0.4.0.jar": {
+      "classification": "dependency-binary",
+      "reason": "Pinned Keystone 0.4.0 release jar replacing vendored Keystone 0.3.6 and sparrow-yaml.",
+      "sha256": "bfb6978e0a53e60dfb6b0af54bc90ac9d1479e3069b26a246753c318add08347"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/RootCommand.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "34cdff54914b1c3da0bcf90653c05d34eb8e5f1399a70f883d16ea87f75edf90"
+    "licenses/Apache-2.0.txt": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
-    "vendor/keystone/src/main/java/dev/keystone/command/Suggester.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "82e591bd883dd910978612e7e3092fc9712c508b7041af672dd3f3a6dad9bff4"
+    "licenses/HikariCP-7.0.2-Apache-2.0.txt": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/ConfigFile.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "cd31e210f46cb7848e67d2d0f432535c543608837474fc31b6cc0598c46fc64b"
+    "licenses/asm-7.3.1-BSD-3-Clause.txt": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "3d590b383ac641d856851775ed49145923207961efa6a8230393505f747a53c7"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/ConfigProblems.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "6405225f68bd0bdf6ac94eaf754d0a39f30334ae734c16cc0a27796f7e19cee6"
+    "licenses/dependency-origins.md": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "3b7e13b6db891634fa625bc38596afd45b3445d65225336bb6e54198d3faf5e0"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/LenientSection.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "9f5571d938b4ca191dd89e64809f16752afcf76c656dde53307437aae61f56fd"
+    "licenses/keystone-GPL-3.0.txt": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/LineBreaks.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "9cecd005df5971becc0b8c42eea17e0703f31c5865e1bcdfb37bc5c5536a8aeb"
+    "licenses/keystone-source.md": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "cefe96b731f0ee71b794c2f50994f985c93fab27b5ef8cc67a10918bd51de430"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/LoadProblem.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "286a495b42560689fabf84c682e482f86b053bc196e8a6885718604436ce7abe"
+    "licenses/nashorn-GPL-2.0-with-classpath.txt": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/ReloadTransaction.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "1938fe521c887fb969eaaaf29d3efadb5a81c6ada68325b48c5e9dd8471f71c4"
+    "licenses/nashorn-additional-license-info.txt": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "69369283a3e40c098832bf4fd4fe38c7b780679a2a58d8f32fa892f639ed8424"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/UpgradePolicy.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "2b42b5c0832a9d1a53e85a2aa75d700c1048db0cd1b33b88ebd88e25d5610ba4"
+    "licenses/nashorn-assembly-exception.txt": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/UpgradeReport.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "e2d992448b967e780719ac74ee63a8a5f5e7267256c0a32e6bbe5d050e1521fa"
+    "licenses/nashorn-double-conversion.md": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "7fcefc04d3f440e76f7cf1867c6bc01a9a3a01491c56b49db30f65156880bd43"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/YamlPatch.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "4c738ef99a33c8d44fca986836b88596a5b171f839e72a137821b76ec716fea1"
+    "licenses/nashorn-joni.md": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "42af97be383c0d60d0104b6385fad7525280eeae3b63a6be34f494f9a5e9b21b"
     },
-    "vendor/keystone/src/main/java/dev/keystone/config/YamlUpgrade.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "0d58bd99b0288eb566661356c38d30cf845a5e4a29247367b8386d5987ae1821"
+    "paper26/build.gradle.kts": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "a145a13bcc51310659988697b98496dfcb84c117a5dd561a9fcd8859055b425f"
     },
-    "vendor/keystone/src/main/java/dev/keystone/event/Events.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "f612ecec5f360c119191255c5bd416ae341060c117144a9a38a010bb2eac055f"
+    "paper26/src/main/resources/META-INF/licenses/itembridge-MIT.txt": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "cd159aaa2941fb56816ca0fd030e153d49cc7157a17b1936ba3f079852c56401"
     },
-    "vendor/keystone/src/main/java/dev/keystone/lang/Lang.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "00cc5b0feafd6a65faeb017e6bdd9ede5f16a2eff746ff65680d2363a381af89"
+    "paper26/src/main/resources/binding.yml": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "f9fe008d8a4f1cc62747bd32f716138c1e766c2364fdcf151cde4adebac71c2a"
     },
-    "vendor/keystone/src/main/java/dev/keystone/lang/LangNode.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "a1b77e39a840011936709414e9d83193482e5ac90b2eb3ca35a3597324b9721a"
+    "paper26/src/main/resources/comparison.yml": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "9a95cf84443b2fe171ac99ba21c69c3bec022f3382401b20075d8e002a2f1361"
     },
-    "vendor/keystone/src/main/java/dev/keystone/lang/LangTransfer.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "d3414e1789da87bbf3b8c8fe8126aaf0644ae3b90994ec0770c4d153bdfe0770"
+    "paper26/src/main/resources/compat-sx/legacy-materials-26.2.tsv": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "454ba4ca61840404a88d5d33b76f87bf99020cf75192b90622594b3c9fe40ba4"
     },
-    "vendor/keystone/src/main/java/dev/keystone/log/Log.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "0c69df0acba2df13ff883c857ad19afdaf96ec48ca3aa394ec4f2ded81959315"
+    "paper26/src/main/resources/lang/en_US.yml": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "6c4fd18dc73136d028c4e7d9038dd47bba3145fe450a096845725e1af9fdd03a"
     },
-    "vendor/keystone/src/main/java/dev/keystone/storage/DataSources.java": {
-      "sha256_lf": "0ccfaa5b6b315d2651ef8bb098bb68514a532bdfff3c1f91266a1f56c847fdc7",
-      "classification": "reviewed-migration-input",
-      "reason": "Reviewed ItemLoom production source, resource, build or release input required for the LootBeam merge and reproducible formal release."
+    "paper26/src/main/resources/lang/zh_CN.yml": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "5506494f241f8d11050831d3d4af9e82627c22ef68354e96c1eae2cf1ac63b86"
     },
-    "vendor/keystone/src/main/java/dev/keystone/storage/FileBackup.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "e7b74f1a86406be4e0cec15d01a2900de3c22c40fd5bcba28deb3a6b733ae858"
+    "paper26/src/main/resources/lootbeam/config.yml": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "fec14d54fec3c5f63c85052a9be38bcd1744e4475a014044c2da5dd2d8cacce0"
     },
-    "vendor/keystone/src/main/java/dev/keystone/storage/StorageWriter.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "9e3da053130525368a6e2d8fb74f5d3c726448a8b13a1cc0a2c99fb0c080c414"
+    "paper26/src/main/resources/plugin.yml": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "0ad09708afff25d3008b78a0ca30f3d543c9706fa21eefcd2345f532b4d53cc2"
     },
-    "vendor/keystone/src/main/java/dev/keystone/storage/WriteGuard.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "85928bd1a5a5af97a350b3eddb5a2114311d4ad9c0dd42cde44fadb30970ab3a"
+    "provenance/runtime-dependencies.json": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "36843926c8fbfbbadbea210988e2a56a79cbfd614af22afce196a7f3c4dfb262"
     },
-    "vendor/keystone/src/main/java/dev/keystone/task/Task.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "a16abae8c916cf4b64fcdfc4da9fbf367f4813043f85b082567e0ffc9718b5cf"
+    "settings.gradle.kts": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "675b70555b17425e36f82e8fc1dd195523c44388140f8601749df0d33f799b7c"
     },
-    "vendor/keystone/src/main/java/dev/keystone/task/Tasks.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "f0b914b0478b51d6e143387e084a992378c6d9e5232701e93991fb954386c9e5"
+    "tools/PackagedScriptCheck.java": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "a572739d5b5dbff2e1ea37000765b64800f3295a36a70dff5233ce74245126ca"
     },
-    "vendor/keystone/src/main/java/dev/keystone/ui/SignInput.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "d445c914c85b817c195a04d9b773fe9bcf02a94ad021ea775e63404af8b6fee3"
+    "tools/inventory.py": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "2f498ec29e36981dfa7f707acf6e9185c8c032d19d079e4be062b30d510ea009"
     },
-    "vendor/keystone/src/main/java/dev/keystone/ui/SignPrompts.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "5797cac3ae967efa6b8d82e2b869ff8142435f80be4d97920f85c7b0b88d1bf7"
+    "tools/prepare_release.py": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "618a59f85fbdc43b376fbc0d638c424049292b3513e228f22baa5b7ab3915038"
     },
-    "vendor/keystone/src/main/java/dev/keystone/util/Texts.java": {
-      "classification": "attributed-dependency-source",
-      "reason": "Required Keystone subset, unchanged against vendor/keystone/upstream.json; explicit source dependency with origin and license.",
-      "sha256_lf": "687abf82a27e3eaa4d83331f98a1f17a47b4188e4882a4454633ddd0ff49aebe"
+    "tools/verify_artifact.py": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "e58a61657687be8ed2c347cfd03d7fbc951289699eccf00333d6a67a7ede9a89"
+    },
+    "tools/verify_release_guards.py": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "5c52397c4f101ce0b2df2701f976d050b6034f96144f9439c59450d43d8975c0"
+    },
+    "tools/verify_source_review.py": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "e3b037742343919b614f3db293e0fdf10291d22e47529164cf62f8c9bc16a0de"
+    },
+    "vendor/itembridge/LICENSE": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "4dc293c99d08e55ae30382096d043d106ceebe9b535ffde04d343043d54f1561"
+    },
+    "vendor/itembridge/README.md": {
+      "classification": "support-input",
+      "reason": "Reviewed build/license/resource input for 2.11.0.",
+      "sha256_lf": "fe17a982fe4cbf91fcce532abba65ccaef8ba3e6738cc93b6acb4b078d09180b"
     }
   }
 }

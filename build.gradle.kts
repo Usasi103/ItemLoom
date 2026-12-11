@@ -13,7 +13,6 @@ allprojects {
         mavenCentral()
         maven("https://repo.papermc.io/repository/maven-public/")
         maven("https://repo.extendedclip.com/releases/")
-        maven("https://repo.momirealms.net/releases/")
         maven("https://repo.gtemc.net/releases/")
     }
 }
@@ -40,8 +39,17 @@ subprojects {
         "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
     }
     tasks.withType<Test>().configureEach { useJUnitPlatform() }
+    apply(from = rootProject.file("gradle/source-quality.gradle"))
 }
 
+tasks.register("sourceFormatCheck") {
+    group = "verification"
+    dependsOn(subprojects.map { "${it.path}:sourceFormatCheck" })
+}
+tasks.register("formatSources") {
+    group = "formatting"
+    dependsOn(subprojects.map { "${it.path}:formatSources" })
+}
 tasks.register("test") { dependsOn(subprojects.map { "${it.path}:test" }) }
 tasks.named("check") { dependsOn(subprojects.map { "${it.path}:check" }) }
 tasks.named("assemble") { dependsOn(subprojects.map { "${it.path}:assemble" }) }

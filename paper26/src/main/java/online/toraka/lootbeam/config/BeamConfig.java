@@ -24,26 +24,16 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * config.yml 的全部内容（{@code plugins/LootBeam/config.yml}，沿用独立插件的目录）。
- *
- * <p>分档表是<b>有序</b>的：{@code tiers:} 里的书写顺序就是强度顺序，{@link Tier#ordinal()}
- * 由此而来。附魔抬档、同一堆掉落的提示音去重（响过同档或更高档就不再响）全看这个序，所以不另设 weight 字段——两份真相迟早打架。
- *
- * <p>The file is the operator's, read as written: no version header and no merge (only a missing
- * file is created from the jar default, as before). A file that does not parse is copied to {@code
- * config.yml_<time>.bak} next to it (as TabooLib did) and the built-in defaults apply.
+ * Configuration loader for {@code plugins/LootBeam/config.yml}. Tiers are ordered by ascending
+ * strength so declaration index defines {@link Tier#ordinal()}. Unparsable files are backed up as
+ * {@code config.yml_<time>.bak} and fall back to bundled defaults.
  */
 public final class BeamConfig {
 
     /** A {@code namespace:id} pattern of the override table ({@code *} wildcards). */
     private record IdOverride(Pattern pattern, Tier tier) {}
 
-    /**
-     * 判档结果缓存。
-     *
-     * <p>键是「CraftEngine id 或 material 名 + tooltip_style +
-     * 是否附魔」，因为判档只看这三样。挖矿一路掉的圆石全走同一个键，省掉每次的通配遍历。reload 时清空。
-     */
+    /** Tier lookup cache keyed by CraftEngine id/material, tooltip_style, and enchanted flag. */
     private static final HashMap<String, Tier> resolveCache = new HashMap<>();
 
     private BeamConfig() {}
@@ -56,7 +46,7 @@ public final class BeamConfig {
         private boolean enabled = true;
 
         // ---- beam ----
-        /** 看得见光柱的距离（格）：客户端画到这里，服务端在此之外留一段余量后不再发送，提示音也只给这个范围内的人。 */
+        /** Visibility range in blocks; server stops tracking outside this distance plus margin. */
         private double viewDistance = 32.0;
 
         private int brightnessBlock = 15;
@@ -77,7 +67,7 @@ public final class BeamConfig {
         private Set<String> worldList = Set.of();
 
         // ---- tiers ----
-        /** 按强度升序，index 即 ordinal。 */
+        /** Tiers ordered by ascending strength (list index equals ordinal). */
         private List<Tier> tiers = List.of();
 
         private Map<String, Tier> byId = Map.of();
@@ -86,10 +76,10 @@ public final class BeamConfig {
         private Tier defaultTier;
 
         // ---- overrides ----
-        /** 原版物品：material 精确匹配，一次 HashMap 命中。 */
+        /** Exact material overrides for vanilla items (O(1) map lookup). */
         private Map<Material, Tier> materialOverrides = Map.of();
 
-        /** 自定义物品：{@code namespace:id} 带 {@code *} 通配，只能逐条试。命中结果进 resolveCache。 */
+        /** Wildcard {@code namespace:id} overrides for custom items, memoized in resolveCache. */
         private List<IdOverride> idOverrides = List.of();
 
         private Candidate(ConfigFile conf) {
@@ -99,7 +89,7 @@ public final class BeamConfig {
         private void parse() {
             enabled = ReloadValues.bool(conf, conf, "enabled", true);
 
-            // 下限 3.2 格对应 Display view_range 0.05
+            // Minimum 3.2 blocks corresponds to Display view_range 0.05.
             viewDistance =
                     ReloadValues.decimal(
                             conf, conf, "beam.view-distance", 32.0, 3.2, Double.MAX_VALUE);
@@ -114,7 +104,8 @@ public final class BeamConfig {
                     Double.isFinite(period)
                             ? Math.max(1.0, Math.min(3600.0, period)) * 20.0
                             : 125.663706;
-            // 每段最多转四分之一圈，避免四元数插值选到反方向或把整圈当成原地不动。
+            // Cap per-step rotation to a quarter turn so quaternion interpolation keeps forward
+            // direction.
             long maxUpdate = Math.max(1L, Math.min(100L, (long) (rotationPeriodTicks / 4.0)));
             rotationUpdateTicks =
                     Math.max(
@@ -166,7 +157,7 @@ public final class BeamConfig {
         private void loadTiers() {
             ConfigurationSection section = ReloadValues.section(conf, conf, "tiers");
             List<Tier> list = new ArrayList<>();
-            // getKeys(false) keeps the written order (as TabooLib's Configuration did): the tier
+            // getKeys(false) preserves YAML declaration order for tier strength ordering.
             // strength is that order.
             if (section != null) {
                 int index = 0;
@@ -191,7 +182,8 @@ public final class BeamConfig {
                 }
             }
             if (list.isEmpty()) {
-                // 配置被删空也不能让插件半死不活地跑：造一个最小可用档
+                // Ensure at least one fallback tier exists even if all tiers were removed from
+                // config.
                 list.add(new Tier("common", 0, "loot_vfx:beam_common", "", "", "&f普通"));
                 warn(conf, "tiers", "配置里没有任何档位, 已回退到单档 common.");
             }
@@ -301,7 +293,7 @@ public final class BeamConfig {
         return current.conf;
     }
 
-    /** {@code prism:hextech_*_ascended} -> 正则。只把 {@code *} 当通配，其余字符原样转义。 */
+    /** Compiles a glob pattern (only {@code *} wildcard) into an escaped regex. */
     static Pattern wildcardRegex(String pattern) {
         String[] parts = pattern.split("\\*", -1);
         StringBuilder regex = new StringBuilder();
@@ -314,7 +306,7 @@ public final class BeamConfig {
         return Pattern.compile(regex.toString(), Pattern.CASE_INSENSITIVE);
     }
 
-    // ------------------------------------------------------------------ 查询
+    // ---- queries ----
 
     public static boolean enabled() {
         return current.enabled;
@@ -324,7 +316,7 @@ public final class BeamConfig {
         return current.viewDistance;
     }
 
-    /** Display 的 view_range 属性以 64 格为 1.0。 */
+    /** Display {@code view_range} scales relative to 64 blocks = 1.0. */
     public static float viewRange() {
         return (float) (current.viewDistance / 64.0);
     }
@@ -381,7 +373,7 @@ public final class BeamConfig {
         return current.byId.get(id);
     }
 
-    /** 特效载体已经自带光柱，掉在地上时不能再给它叠一根。也涵盖重配的其他命名空间。 */
+    /** Returns true for beam display carrier items so dropped carriers do not spawn beams. */
     public static boolean isCarrierId(String id) {
         if (id == null) {
             return false;

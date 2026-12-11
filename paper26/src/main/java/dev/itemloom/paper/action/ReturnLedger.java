@@ -352,7 +352,7 @@ public final class ReturnLedger implements AutoCloseable {
                                 try {
                                     writeQueued();
                                     completion.complete(null);
-                                } catch (Throwable failure) {
+                                } catch (Exception failure) {
                                     synchronized (writerLock) {
                                         writing = false;
                                     }

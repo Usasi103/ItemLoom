@@ -4,16 +4,11 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * 一个玩家的光柱偏好。所有修改都在主线程，保存走 {@link PrefsStore} 的存储线程。
+ * Per-player loot beam and chime preferences mutated on the main thread and persisted through
+ * {@link PrefsStore}. Failed reads yield a read-only default snapshot that is never written back.
  *
- * <p>两个开关分开：有人不想看满地光柱但想听见出货提示，也有人反过来。
- *
- * <p><b>Binary contract.</b> DialogMenu reads the preference by reflection ({@code
- * PrefsCache.INSTANCE.peek(uuid)}, then {@code getBeams()} / {@code getSounds()}): the class name,
- * the constructor and the accessors keep the shape the Kotlin class compiled to. Additions only:
- * {@link #unavailable(UUID)} and {@link #isReadOnly()} (2026-09-29).
- *
- * <p>读取失败时缓存的是只读的默认值：只用于显示，修改会抛异常（调用方先用 {@link PrefsCache#editable} 拒绝），也永远不会被保存。
+ * <p><b>Frozen contract:</b> class name, constructor, and getters ({@code getBeams()}, {@code
+ * getSounds()}) are referenced by external callers.
  */
 public final class PlayerPrefs {
 

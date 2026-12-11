@@ -43,8 +43,9 @@ outside a deployment server's directory.
 ## Dependencies and reproducibility
 
 The build resolves Paper, PlaceholderAPI, ItemBridge 1.0.32, Nashorn, ASM, and test dependencies from the
-repositories declared in Gradle. The required Keystone source subset is included in
-`vendor/keystone`; a private repository or prebuilt local Keystone JAR is not required.
+repositories declared in Gradle. Keystone 0.4.0 is pinned as `libs/keystone-0.4.0.jar` from the
+published Keystone release (`https://github.com/Usasi103/Keystone/releases/tag/v0.4.0`) and verified
+by SHA-256 before packaging; no private repository or `sparrow-yaml` dependency is required.
 NI and SX-Item are not runtime dependencies. See [NOTICE](NOTICE.md) for origins and licenses.
 
 ItemBridge's input JAR is pinned by SHA-256. The build removes its NI/SX provider classes and
@@ -59,15 +60,20 @@ resources, legal texts, maintained build inputs and release tools. Run
 `python -B tools/verify_source_review.py`; release preparation requires this check.
 It verifies review coverage and hashes, not authorship or legal originality.
 
-`provenance/runtime-dependencies.json` pins the eight resolved included runtime
-artifacts by SHA-256 and records their official source URLs. `shadowJar` verifies
-that exact set before packaging. Version-matched complete legal texts from
-`licenses/` are included in the JAR and checked by content hash. ItemBridge has
-its separate original-input check. Review source and license changes together
-when updating dependencies. Sparrow's embedded SnakeYAML fork has pinned matching
-[source and a reproducible class comparison](provenance/snakeyaml-fork.md). Run
-`tools/verify_fork_source.py` as documented there when verifying this origin or
-changing the fork/packaging inputs; stock Engine 3.1 is not interchangeable.
+`provenance/runtime-dependencies.json` pins the six resolved Maven runtime artifacts (Nashorn 15.4
+and ASM 7.3.1), `libs/keystone-0.4.0.jar`, and `cn.gtemc:itembridge:1.0.32` by SHA-256 and records
+their official source URLs. `shadowJar` verifies that exact set before packaging. Version-matched
+complete legal texts from `licenses/` are included in the JAR and checked by content hash. Review
+source and license changes together when updating dependencies.
+
+Code formatting and style checks run through `gradle/source-quality.gradle`:
+
+```powershell
+.\gradlew.bat formatSources check
+```
+
+Build outputs are placed under `dist/` (`ItemLoom-<version>.jar` and `ItemLoom-<version>-api.jar`);
+only the plugin JAR and `SHA256SUMS.txt` are attached to public GitHub Releases.
 
 The legacy material table is generated from the target Paper API. See
 [its observation record](provenance/legacy-materials.md) for regeneration and

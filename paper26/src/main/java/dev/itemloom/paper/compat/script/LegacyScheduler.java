@@ -188,7 +188,7 @@ public final class LegacyScheduler {
                                 });
                     } catch (CancellationException cancelled) {
                         throw cancelled;
-                    } catch (Throwable failure) {
+                    } catch (Exception failure) {
                         warning(unwrap(failure));
                     }
                 });

@@ -8,7 +8,7 @@ import sys
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-MODULES = ("core", "compat-ni", "compat-sx", "paper26", "vendor/keystone", "vendor/itembridge")
+MODULES = ("core", "compat-ni", "compat-sx", "paper26", "vendor/itembridge")
 
 
 def support_inputs() -> dict[str, Path]:
@@ -22,8 +22,8 @@ def support_inputs() -> dict[str, Path]:
                      if path.is_file() and "__pycache__" not in path.parts)
     for name in ("build.gradle.kts", "settings.gradle.kts", "gradle.properties",
                  "gradlew", "gradlew.bat", "LICENSE", "NOTICE.md",
-                 "provenance/runtime-dependencies.json", "provenance/snakeyaml-fork.md",
-                 "vendor/keystone/LICENSE", "vendor/keystone/README.md", "vendor/keystone/upstream.json",
+                 "libs/keystone-0.4.0.jar",
+                 "provenance/runtime-dependencies.json",
                  "vendor/itembridge/README.md", "vendor/itembridge/LICENSE"):
         paths.add(PROJECT / name)
     return {path.relative_to(PROJECT).as_posix(): path for path in paths}

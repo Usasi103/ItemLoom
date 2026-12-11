@@ -16,18 +16,12 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 主线程缓存。进服异步预载，每次修改立即写穿到 {@link PrefsStore}；退服后等最后一次保存落盘再驱逐，秒退秒进也不会读到旧行。
+ * Main-thread cache of player loot beam preferences, preloaded asynchronously on join and
+ * write-through persisted via {@link PrefsStore}. Failed reads cache read-only defaults that are
+ * never persisted and retry asynchronously while the player remains online.
  *
- * <p>热路径（每个掉落都要查一遍"这个玩家关没关光柱"）只走 {@link #peek}，绝不碰 JDBC。
- *
- * <p>读取失败（存储不可用、数据库被锁、I/O 错误）时缓存的是只读的默认值：只用于显示（光柱与提示音按默认运行），玩家的修改被拒绝并提示 {@code
- * lootbeam-prefs-unavailable}，这个玩家的任何内容都不写回（关服时也不写），并在他在线期间于异步线程重试读取、下次进服再读。只有数据库确实答复“没有这一行”时
- * 才从默认值新建可保存的记录。
- *
- * <p><b>Binary contract.</b> DialogMenu loads this class by name from ItemLoom's class loader and
- * calls {@code INSTANCE.peek(UUID)} by reflection. The class name, the {@code public static final
- * INSTANCE} field and the instance methods keep the shape of the Kotlin {@code object} they were
- * compiled from; {@link #editable(Player)} is an addition (2026-09-29).
+ * <p><b>Frozen contract:</b> class name, {@code INSTANCE}, and {@code peek(UUID)} are accessed by
+ * external callers.
  */
 public final class PrefsCache {
 
@@ -55,10 +49,7 @@ public final class PrefsCache {
         return of(player.getUniqueId());
     }
 
-    /**
-     * 缓存命中或同步读一次（只会在预载还没落地就敲命令时发生）。读取失败时返回只读的默认值（{@link PlayerPrefs#isReadOnly()}），要修改先用 {@link
-     * #editable}。
-     */
+    /** Returns cached preferences or performs a fallback sync read; failed reads are read-only. */
     public final PlayerPrefs of(UUID uuid) {
         if (stopping) return PlayerPrefs.unavailable(uuid);
         PlayerPrefs cached = players.get(uuid);
@@ -98,7 +89,7 @@ public final class PrefsCache {
         return null;
     }
 
-    /** 热路径只看缓存；还没预载回来时返回 null，调用方按"默认开着"处理。读取失败的玩家在这里得到只读的默认值。 */
+    /** Hot-path cache lookup; returns {@code null} while async preload is still in flight. */
     public final PlayerPrefs peek(UUID uuid) {
         return players.get(uuid);
     }
@@ -106,7 +97,7 @@ public final class PrefsCache {
     public final void save(PlayerPrefs prefs) {
         PrefsStore.saveAsync(
                 prefs,
-                // 写完了：玩家已经不在线就把缓存放掉
+                // Evict once the final save finishes if the player is already offline.
                 () -> Tasks.run(() -> evictIfGone(prefs)));
     }
 
@@ -164,14 +155,10 @@ public final class PrefsCache {
         }
     }
 
-    /**
-     * The console report of a failed read (user decision 2026-09-29): the cause, then what is
-     * disabled for this player and how it recovers. There is no third (backup) line: the database
-     * file is only read, never copied or changed.
-     */
+    /** Logs the console report for a failed preference read without copying or mutating the DB. */
     private static void reportFailure(UUID uuid, PrefsLoad<PlayerPrefs> load, long retryTicks) {
         Player player = Bukkit.getPlayer(uuid);
-        // "Alice（uuid）的…" online, "uuid 的…" when they already left.
+        // Format online player with name and UUID, or UUID alone after logout.
         String who = player != null ? player.getName() + "（" + uuid + "）" : uuid + " ";
         String recovery =
                 PrefsStore.isReady()

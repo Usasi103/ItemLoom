@@ -7,5 +7,3 @@ pluginManagement {
 
 rootProject.name = "ItemLoom"
 include("core", "compat-ni", "compat-sx", "paper26")
-include("keystone-runtime")
-project(":keystone-runtime").projectDir = file("vendor/keystone")
