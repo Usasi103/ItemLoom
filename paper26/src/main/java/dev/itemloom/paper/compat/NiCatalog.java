@@ -330,6 +330,33 @@ public final class NiCatalog implements AutoCloseable {
         return generate(registry.generators().get(id), viewer, rolls, share);
     }
 
+    /**
+     * Builds an item copy from the published immutable recipe snapshot without firing Bukkit events
+     * or running post-generate actions, safe for off-thread template callers such as CraftEngine
+     * recipe loading.
+     */
+    public ItemStack generateDetached(String id, Map<String, String> rolls) {
+        if (closed) {
+            throw new IllegalStateException("Item catalog is closed");
+        }
+        ItemEngine.Catalog<ItemStack> published = registry.catalog();
+        if (published == null) {
+            throw new IllegalStateException("Item catalog is closed");
+        }
+        ItemRecipe<ItemStack> recipe = published.recipes().get(id);
+        if (recipe == null) {
+            return null;
+        }
+        GenerationContext context =
+                new GenerationContext(
+                        rolls == null ? Map.of() : rolls, ThreadLocalRandom.current());
+        ItemStack result = recipe.create(context);
+        if (closed) {
+            throw new IllegalStateException("Item catalog is closed");
+        }
+        return result;
+    }
+
     public ItemStack generate(
             LegacyItemGenerator generator,
             OfflinePlayer viewer,

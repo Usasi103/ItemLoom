@@ -50,7 +50,7 @@ public final class SxCatalog implements AutoCloseable {
     private final String fingerprint;
     private final Map<String, Integer> restrictions;
     private SxScripts scripts;
-    private boolean active = true;
+    private volatile boolean active = true;
 
     public SxCatalog(
             SxRepository.Input input,
@@ -171,6 +171,52 @@ public final class SxCatalog implements AutoCloseable {
         } finally {
             generating.remove(id);
         }
+    }
+
+    /**
+     * Builds an SX item copy from immutable recipe state without firing Bukkit events or reading
+     * live online players, safe for off-thread template callers such as CraftEngine recipe loading.
+     */
+    public ItemStack generateDetached(String id, Map<String, String> parameters) {
+        ensureActive();
+        try {
+            SxPaperRecipe recipe = recipes.get(id);
+            if (recipe == null) {
+                throw new IllegalArgumentException("Unknown SX item: " + id);
+            }
+            SxExpressions handler =
+                    detachedHandler(recipe.random, parameters == null ? Map.of() : parameters);
+            ItemStack created = recipe.create(handler);
+            CompoundTag properties = identities.properties(created);
+            properties.putString(FINGERPRINT_PROPERTY, fingerprint);
+            created =
+                    identities.write(
+                            created, new ItemIdentity(recipe.id, handler.getLockMap()), properties);
+            ensureActive();
+            return created;
+        } catch (RuntimeException error) {
+            throw new IllegalArgumentException("Cannot generate SX item " + id, error);
+        }
+    }
+
+    private SxExpressions detachedHandler(
+            Map<String, dev.itemloom.compat.sx.SxRandom> local, Map<String, String> parameters) {
+        return new SxExpressions(
+                null,
+                local,
+                input.random(),
+                parameters,
+                ThreadLocalRandom.current(),
+                text -> text,
+                (file, function, handler, arguments) -> {
+                    Object[] raw =
+                            arguments == null
+                                    ? null
+                                    : Arrays.copyOf(arguments, arguments.length, Object[].class);
+                    return scripts.call(file, function, handler, raw);
+                },
+                input.settings(),
+                Clock.systemDefaultZone());
     }
 
     private SxExpressions handler(

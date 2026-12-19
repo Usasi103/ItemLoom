@@ -205,7 +205,7 @@ public final class FormatRuntimeLoader implements RuntimeLoader {
         private final SxCatalog sx;
         private final RuntimeSnapshot snapshot;
         private final SourceFence sources;
-        private boolean closed;
+        private volatile boolean closed;
 
         private Candidate(
                 long revision,
@@ -236,6 +236,11 @@ public final class FormatRuntimeLoader implements RuntimeLoader {
                         }
 
                         @Override
+                        public ItemStack createDetached(String id, Map<String, String> rolls) {
+                            return ni.generateDetached(id, rolls);
+                        }
+
+                        @Override
                         public ItemStack protectRebuild(
                                 String id, ItemStack before, ItemStack generated) {
                             return ni.items().protectRebuild(id, before, generated);
@@ -253,6 +258,11 @@ public final class FormatRuntimeLoader implements RuntimeLoader {
                         public ItemStack create(
                                 String id, OfflinePlayer viewer, Map<String, String> rolls) {
                             return sx.generate(id, viewer, rolls);
+                        }
+
+                        @Override
+                        public ItemStack createDetached(String id, Map<String, String> rolls) {
+                            return sx.generateDetached(id, rolls);
                         }
 
                         @Override

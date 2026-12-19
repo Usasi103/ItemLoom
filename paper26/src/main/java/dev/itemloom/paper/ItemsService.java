@@ -372,6 +372,70 @@ public final class ItemsService implements ItemLoom, AutoCloseable, Listener {
         return result;
     }
 
+    /**
+     * Builds an item for an external item-source bridge such as CraftEngine. On the primary server
+     * thread this runs the full generation pipeline; off the primary thread (for example during
+     * CraftEngine's asynchronous recipe loading, where the server thread waits on the worker pool)
+     * it builds a detached snapshot copy without firing Bukkit events or touching live player
+     * state. Returns {@code null} when {@code id} is unknown.
+     */
+    public ItemStack createForExternalSource(String id, OfflinePlayer viewer) {
+        if (id == null) {
+            return null;
+        }
+        if (Bukkit.isPrimaryThread()) {
+            RuntimeSnapshot captured = requireLoaded();
+            boolean configured = false;
+            for (ItemDefinitions format : captured.itemFormats()) {
+                if (format.publication().ids().contains(id)) {
+                    configured = true;
+                    break;
+                }
+            }
+            if (!configured && !providers.contains(id)) {
+                return null;
+            }
+            return create(id, viewer, Map.of());
+        }
+        RuntimeSnapshot captured = current;
+        if (closed || captured == null || !captured.lifecycle().active()) {
+            throw new IllegalStateException("ItemLoom has no active runtime");
+        }
+        ItemDefinitions selected = null;
+        for (ItemDefinitions format : captured.itemFormats()) {
+            if (format.publication().ids().contains(id)) {
+                if (selected != null) {
+                    throw conflict(id);
+                }
+                selected = format;
+            }
+        }
+        boolean provided = providers.contains(id);
+        if (provided && selected != null) {
+            throw conflict(id);
+        }
+        if (provided) {
+            throw new IllegalStateException(
+                    "Provider item requires the primary server thread: " + id);
+        }
+        if (selected == null) {
+            return null;
+        }
+        ItemStack result = selected.createDetached(id, Map.of());
+        if (closed || !captured.lifecycle().active()) {
+            throw new IllegalStateException("ItemLoom runtime closed during generation");
+        }
+        return result;
+    }
+
+    /**
+     * Reads the native or legacy ItemLoom item id directly from the stack's custom data without
+     * requiring the primary server thread.
+     */
+    public String identifyIdForExternalSource(ItemStack item) {
+        return identity.readId(item);
+    }
+
     @Override
     public ProviderRegistration registerProvider(
             Plugin owner, String namespace, ItemProvider provider) {

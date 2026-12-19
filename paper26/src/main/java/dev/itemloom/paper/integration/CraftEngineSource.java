@@ -1,9 +1,9 @@
 package dev.itemloom.paper.integration;
 
 import dev.itemloom.paper.ItemsService;
-import java.lang.reflect.Method;
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Proxy;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import org.bukkit.Bukkit;
@@ -12,7 +12,14 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/** Optional public ItemSource adapter, verified against CraftEngine 26.9.1's shipped interfaces. */
+/**
+ * Optional public ItemSource adapter verified against CraftEngine 26.9.1's shipped interfaces.
+ *
+ * <p>On the primary server thread, {@code build} runs full ItemLoom generation; off the primary
+ * thread (such as CraftEngine's asynchronous recipe template load), it builds a detached snapshot
+ * item so worker threads never deadlock waiting on the server thread. {@code id} performs read-only
+ * custom-data inspection and is safe on any thread.
+ */
 public final class CraftEngineSource {
     private static final String ROOT = "net.momirealms.craftengine.";
     private static final String SOURCE = "itemloom";
@@ -39,10 +46,13 @@ public final class CraftEngineSource {
             Object engine = engineType.getMethod("instance").invoke(null);
             Object manager = engineType.getMethod("itemManager").invoke(engine);
             Object registry = engineType.getMethod("compatibilityManager").invoke(engine);
-            Method player = contextType.getMethod("player");
-            Method platformPlayer = playerType.getMethod("platformPlayer");
-            Method wrap = managerType.getMethod("wrap", Object.class);
-            Method unwrap = stackUtils.getMethod("getBukkitStack", itemType);
+            MethodHandles.Lookup lookup = MethodHandles.publicLookup();
+            MethodHandle player = lookup.unreflect(contextType.getMethod("player"));
+            MethodHandle platformPlayer = lookup.unreflect(playerType.getMethod("platformPlayer"));
+            MethodHandle wrap =
+                    lookup.unreflect(managerType.getMethod("wrap", Object.class)).bindTo(manager);
+            MethodHandle unwrap =
+                    lookup.unreflect(stackUtils.getMethod("getBukkitStack", itemType));
             Object previous =
                     compatibility.getMethod("getItemSource", String.class).invoke(registry, SOURCE);
             if (previous != null && !"ItemLoom ItemSource".equals(previous.toString())) {
@@ -73,15 +83,12 @@ public final class CraftEngineSource {
                                                     : (OfflinePlayer)
                                                             platformPlayer.invoke(wrappedPlayer);
                                     String id = (String) arguments[0];
-                                    if (!service.ids().contains(id)) return null;
-                                    return wrap.invoke(
-                                            manager, service.create(id, viewer, Map.of()));
+                                    ItemStack built = service.createForExternalSource(id, viewer);
+                                    return built == null ? null : wrap.invoke(built);
                                 }
                                 if (method.getName().equals("id")) {
-                                    ItemStack stack = (ItemStack) unwrap.invoke(null, arguments[0]);
-                                    return service.identify(stack)
-                                            .map(identity -> identity.id())
-                                            .orElse(null);
+                                    ItemStack stack = (ItemStack) unwrap.invoke(arguments[0]);
+                                    return service.identifyIdForExternalSource(stack);
                                 }
                                 throw new UnsupportedOperationException(
                                         "Unsupported CraftEngine ItemSource method: " + method);
@@ -91,7 +98,7 @@ public final class CraftEngineSource {
             // CE exposes no unregister operation. Release the service and leave an inert source
             // until CE stops.
             return () -> active.set(null);
-        } catch (ReflectiveOperationException | RuntimeException failure) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
             active.set(null);
             plugin.getLogger()
                     .log(

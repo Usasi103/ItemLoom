@@ -1,5 +1,12 @@
 # 更新日志
 
+## [2.11.1] - 2026-12-19
+
+- 修复 CraftEngine 26.9.1 在异步工作线程（`craft-engine-common-worker-*`）加载或重载配方模板时调用 `itemloom` 外部物品源抛出 `IllegalStateException: ItemLoom requires the primary server thread` 的问题。
+- 为 `ItemsService`、`ItemDefinitions`、`NiCatalog` 与 `SxCatalog` 新增线程安全的只读快照构建路径（`createForExternalSource` / `createDetached` / `generateDetached`）：主线程调用继续走完整生成流程（`ItemGenerateEvent`、`post-generate`、装备对比与第三方 `ItemProvider`）；异步调用直接读取已发布的不可变快照，跳过同步事件与副作用动作，避免开服 `CraftEngine.runDelayTasks` 主线程阻塞等待时发生死锁，并消除每次构建复制全量 ID 集合的额外分配。
+- `CraftEngineSource` 的 `id()` 改走 `ItemStateCodec.readId` 只读识别（不再强检主线程、零 rolls Map 分配），并将热路径反射调用升级为初始化期缓存的 `MethodHandle`；补齐 `FormatRuntimeLoader.Candidate.closed` / `SxCatalog.active` 的 `volatile` 可见性与 `SxScripts` 并发调用同步保护。
+- 新增 `SxScriptBoundaryTest` 并发脚本调用单元测试，并在 `ComparisonProbe` 中补充主线程阻塞等待下的 CraftEngine 异步 `ExternalSourceProcessor` 构建、异步 `id()` 识别与同步事件跳过断言。
+
 ## [2.11.0] - 2026-12-11
 
 - 升级至 Keystone 0.4.0（libs/keystone-0.4.0.jar），移除本地 vendor/keystone 副本与全部 sparrow-yaml / SnakeYAML fork 依赖及仓库引用。

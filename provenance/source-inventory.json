@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "version": "2.11.0",
+  "version": "2.11.1",
   "review_date": "2026-10-22",
   "baseline_commit": "68b8640a4c39d863b646208fe7471918a1cc2ca5",
   "baseline_project_files_reviewed": 311,
@@ -256,7 +256,7 @@
     "compat-sx/src/main/java/dev/itemloom/compat/sx/SxScripts.java": {
       "classification": "owned",
       "reason": "Reviewed production source for 2.11.0.",
-      "sha256_lf": "9a4f91e352770c4ae5627b7d41bc43c4cb1f0976aadf2a6b625447d2796b9fe9"
+      "sha256_lf": "7bfa9885bd9c25016712ac3336f8531a250c989d10485878232998ace485031a"
     },
     "compat-sx/src/main/java/dev/itemloom/compat/sx/SxValueRules.java": {
       "classification": "owned",
@@ -556,7 +556,7 @@
     "paper26/src/main/java/dev/itemloom/paper/compat/NiCatalog.java": {
       "classification": "owned",
       "reason": "Reviewed production source for 2.11.0.",
-      "sha256_lf": "763c0c0b0857b2aa4139dacb354d53d61ac2f2c5882ecea5717c11cb9f471314"
+      "sha256_lf": "d5cca188a3b4659e734e6f6c14ad677051d6f7afd2482c12080b89f1d3a4bafd"
     },
     "paper26/src/main/java/dev/itemloom/paper/compat/NiConfigViews.java": {
       "classification": "owned",
@@ -821,7 +821,7 @@
     "paper26/src/main/java/dev/itemloom/paper/integration/CraftEngineSource.java": {
       "classification": "owned",
       "reason": "Reviewed production source for 2.11.0.",
-      "sha256_lf": "442c993630183a28bfa4ca979420fb9d366f8db8e565b4aa8c641ffaf6af4aee"
+      "sha256_lf": "b8d764319bf58d9152f14f817331673e85c84f5514401e8a12abc67d31bd0a1f"
     },
     "paper26/src/main/java/dev/itemloom/paper/integration/ExternalItemMaterial.java": {
       "classification": "owned",
@@ -876,7 +876,7 @@
     "paper26/src/main/java/dev/itemloom/paper/ItemsService.java": {
       "classification": "owned",
       "reason": "Reviewed production source for 2.11.0.",
-      "sha256_lf": "a7b7e139f3577326c55369140a444b1cc368323edab9834128609b02412daab7"
+      "sha256_lf": "b9947cd2ad783145db2b14c924173850079c971d72d8562c8786e34c9c529863"
     },
     "paper26/src/main/java/dev/itemloom/paper/nms/ItemStateCodec.java": {
       "classification": "owned",
@@ -916,7 +916,7 @@
     "paper26/src/main/java/dev/itemloom/paper/runtime/FormatRuntimeLoader.java": {
       "classification": "owned",
       "reason": "Reviewed production source for 2.11.0.",
-      "sha256_lf": "94d6212d379ffaa12cdf42a1dd45665f50f0d35e39f2c97e42973c658a1b20b3"
+      "sha256_lf": "0b585085d880c4a6dd75bddf861c2dd5dca8f66bab8add99653570f098937acf"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/FunctionAccess.java": {
       "classification": "owned",
@@ -931,7 +931,7 @@
     "paper26/src/main/java/dev/itemloom/paper/runtime/ItemDefinitions.java": {
       "classification": "owned",
       "reason": "Reviewed production source for 2.11.0.",
-      "sha256_lf": "d7b5708a9f5924f7d0b79b1db989fcb24cf418fe407c87e2eb69bd7e7309e180"
+      "sha256_lf": "e074492be46b847da94a7c779cc4eb8943eeb8aab43a571e4c5454e7d534a0b8"
     },
     "paper26/src/main/java/dev/itemloom/paper/runtime/ItemPersistence.java": {
       "classification": "owned",
@@ -1021,7 +1021,7 @@
     "paper26/src/main/java/dev/itemloom/paper/sx/SxCatalog.java": {
       "classification": "owned",
       "reason": "Reviewed production source for 2.11.0.",
-      "sha256_lf": "646a2830b27f5d1cd34711992de5619c9370b200c3f422bc4472043e18cd96d0"
+      "sha256_lf": "39f37038617c5c6e3dff2c982a95da2acba8ae8981f9326239f87fa8b404f01d"
     },
     "paper26/src/main/java/dev/itemloom/paper/sx/SxFieldPlan.java": {
       "classification": "owned",
@@ -1178,7 +1178,7 @@
     "gradle.properties": {
       "classification": "support-input",
       "reason": "Reviewed build/license/resource input for 2.11.0.",
-      "sha256_lf": "c140c9282cd69a6ff2c745569090e06a08c7d5f1b4c60112cadc16650e40b891"
+      "sha256_lf": "6a2d03568ab3665096508a73d0ba92a34571c994019804305ce44cfcfa7d6fe3"
     },
     "gradle/source-quality.gradle": {
       "classification": "build-input",

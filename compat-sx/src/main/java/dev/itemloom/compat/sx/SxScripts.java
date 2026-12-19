@@ -124,7 +124,8 @@ public final class SxScripts implements AutoCloseable {
         }
     }
 
-    public Object call(String file, String function, SxExpressions handler, Object[] arguments) {
+    public synchronized Object call(
+            String file, String function, SxExpressions handler, Object[] arguments) {
         if (closed) {
             throw new IllegalStateException("SX scripts are closed");
         }
@@ -148,7 +149,7 @@ public final class SxScripts implements AutoCloseable {
     }
 
     @Override
-    public void close() {
+    public synchronized void close() {
         closed = true;
         routes.clear();
         engine = null;

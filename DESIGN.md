@@ -1,6 +1,6 @@
 # ItemLoom 设计说明
 
-本文说明 ItemLoom 2.11.0 的模块划分、依赖边界、核心流程与对外契约。功能使用见 [USAGE.md](USAGE.md)，构建与验证见 [BUILDING.md](BUILDING.md)，待办事项见 [TODO.md](TODO.md)，版本历史见 [CHANGELOG.md](CHANGELOG.md)。
+本文说明 ItemLoom 2.11.1 的模块划分、依赖边界、核心流程与对外契约。功能使用见 [USAGE.md](USAGE.md)，构建与验证见 [BUILDING.md](BUILDING.md)，待办事项见 [TODO.md](TODO.md)，版本历史见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 1 模块与依赖方向
 
@@ -29,7 +29,7 @@ ItemLoom 采用多模块 Gradle 工程：
 | 行为与维护 | `dev.itemloom.paper.action` | 触发、消耗、冷却、耐久、充能、到期、自动更新、战利品袋与灵魂绑定归还账本（`ReturnLedger` 通过 `BoundItemMailbox` SPI 交付） |
 | 客户端显示与对比 | `dev.itemloom.paper.display`、`compare`、`nms` | Paper 26.2 组件编解码、连接级有界发包队列、250ms 超时兜底与恢复；`ItemPackets` 主路径零 Stream 分配 |
 | 掉落光柱 | `dev.itemloom.paper.beam`、`online.toraka.lootbeam` | 物品掉落光柱、偏好 SQLite（经 Keystone `DataSources`）、CraftEngine 可选模型来源；保留 `PrefsCache`/`PlayerPrefs` 兼容读取 |
-| 可选外部集成 | `dev.itemloom.paper.integration`、`command` | CraftEngine 小写 `itemloom` 来源注册、PlaceholderAPI（`%itemloom_*%` / `%ni_*%` / `%gearcompare_*%`）、MythicMobs、Vault 及 `/itemloom` / `/lootbeam` / `/soulbind` 命令 |
+| 可选外部集成 | `dev.itemloom.paper.integration`、`command` | CraftEngine 小写 `itemloom` 来源注册（`MethodHandle` 缓存；主线程完整生成、异步工作线程只读快照无事件构建与只读 NBT ID 识别）、PlaceholderAPI（`%itemloom_*%` / `%ni_*%` / `%gearcompare_*%`）、MythicMobs、Vault 及 `/itemloom` / `/lootbeam` / `/soulbind` 命令 |
 
 ## 3 关键数据与行为契约
 
@@ -43,4 +43,4 @@ ItemLoom 采用多模块 Gradle 工程：
 
 - 脚本引擎运行在 Nashorn 上，不是安全沙盒；任意第三方扩展或异步直接操作 live Bukkit 对象不在保证范围内。
 - 装备对比在缺少完整上下文（如外部未登记物品）时退回单条数值比较；创造模式不强制整包库存重发。
-- CraftEngine 当前未提供公开来源注销 API，插件卸载后已注册的 `itemloom` 来源委托为空实现。
+- CraftEngine 当前未提供公开来源注销 API，插件卸载后已注册的 `itemloom` 来源委托为空实现。CraftEngine 异步线程构建（如配方加载期的 `ExternalSourceProcessor`）采用只读快照构建，不触发同步 `ItemGenerateEvent`、`post-generate` 动作或第三方 Java `ItemProvider`；主线程合成与发放仍走完整生成管线。

@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -275,7 +276,7 @@ final class ComparisonProbe {
                     "invalid reload retains prior settings and providers",
                     checks);
             Files.write(configPath, original);
-            craftEngine(service, checks);
+            craftEngine(plugin, service, checks);
             equipment.close();
             equipment.close();
             equipment = null;
@@ -318,7 +319,8 @@ final class ComparisonProbe {
         return item;
     }
 
-    private static void craftEngine(ItemLoom service, List<String> checks) throws Exception {
+    private static void craftEngine(JavaPlugin plugin, ItemLoom service, List<String> checks)
+            throws Exception {
         var ce = Bukkit.getPluginManager().getPlugin("CraftEngine");
         if (ce == null || !ce.isEnabled()) return;
         ClassLoader loader = ce.getClass().getClassLoader();
@@ -342,45 +344,116 @@ final class ComparisonProbe {
                         .sorted()
                         .findFirst()
                         .orElseThrow();
-        Object context = contextType.getMethod("empty").invoke(null);
-        Object wrapped =
-                sourceType
-                        .getMethod("build", String.class, contextType)
-                        .invoke(source, id, context);
-        check(wrapped != null, "CraftEngine native source builds an ItemLoom definition", checks);
-        check(
-                id.equals(sourceType.getMethod("id", itemType).invoke(source, wrapped)),
-                "CraftEngine native source identifies the generated item",
-                checks);
-        Class<?> processorType =
-                Class.forName(root + "core.item.processor.ExternalSourceProcessor", true, loader);
-        Class<?> factoryType =
-                Class.forName(root + "core.item.processor.ItemProcessorFactory", true, loader);
-        Class<?> configType = Class.forName(root + "core.plugin.config.ConfigValue", true, loader);
-        Object config =
-                configType
-                        .getMethod("of", String.class, Object.class)
-                        .invoke(
-                                null,
-                                "probe.external",
-                                Map.of("source", "ItemLoom", "id", id, "replace", true));
-        Object factory = processorType.getField("FACTORY").get(null);
-        Object processor = factoryType.getMethod("create", configType).invoke(factory, config);
-        Object processed = contextType.getMethod("empty").invoke(null);
-        processorType.getMethod("apply", contextType).invoke(processor, processed);
-        Object external = contextType.getMethod("item").invoke(processed);
-        check(
-                external != null
-                        && id.equals(sourceType.getMethod("id", itemType).invoke(source, external)),
-                "CraftEngine configured mixed-case source resolves through ExternalSourceProcessor",
-                checks);
-        check(
-                sourceType
-                                .getMethod("build", String.class, contextType)
-                                .invoke(source, "comparison_missing", context)
-                        == null,
-                "CraftEngine missing id returns null",
-                checks);
+        var buildMethod = sourceType.getMethod("build", String.class, contextType);
+        var idMethod = sourceType.getMethod("id", itemType);
+        var emptyContext = contextType.getMethod("empty");
+        AtomicInteger syncEvents = new AtomicInteger();
+        org.bukkit.event.Listener eventCounter =
+                new org.bukkit.event.Listener() {
+                    @org.bukkit.event.EventHandler
+                    public void generated(ItemGenerateEvent event) {
+                        if (id.equals(event.getId())) syncEvents.incrementAndGet();
+                    }
+                };
+        Bukkit.getPluginManager().registerEvents(eventCounter, plugin);
+        try {
+            Object context = emptyContext.invoke(null);
+            Object wrapped = buildMethod.invoke(source, id, context);
+            check(wrapped != null, "CraftEngine native source builds an ItemLoom definition", checks);
+            check(
+                    syncEvents.get() == 1,
+                    "CraftEngine main-thread build fires ItemGenerateEvent once",
+                    checks);
+            check(
+                    id.equals(idMethod.invoke(source, wrapped)),
+                    "CraftEngine native source identifies the generated item",
+                    checks);
+            Class<?> processorType =
+                    Class.forName(root + "core.item.processor.ExternalSourceProcessor", true, loader);
+            Class<?> factoryType =
+                    Class.forName(root + "core.item.processor.ItemProcessorFactory", true, loader);
+            Class<?> configType =
+                    Class.forName(root + "core.plugin.config.ConfigValue", true, loader);
+            Object config =
+                    configType
+                            .getMethod("of", String.class, Object.class)
+                            .invoke(
+                                    null,
+                                    "probe.external",
+                                    Map.of("source", "ItemLoom", "id", id, "replace", true));
+            Object factory = processorType.getField("FACTORY").get(null);
+            Object processor = factoryType.getMethod("create", configType).invoke(factory, config);
+            var applyMethod = processorType.getMethod("apply", contextType);
+            var itemGetter = contextType.getMethod("item");
+            Object processed = emptyContext.invoke(null);
+            applyMethod.invoke(processor, processed);
+            Object external = itemGetter.invoke(processed);
+            check(
+                    external != null && id.equals(idMethod.invoke(source, external)),
+                    "CraftEngine configured mixed-case source resolves through ExternalSourceProcessor",
+                    checks);
+            check(
+                    buildMethod.invoke(source, "comparison_missing", context) == null,
+                    "CraftEngine missing id returns null",
+                    checks);
+            int eventsBeforeAsync = syncEvents.get();
+            Object asyncExternal =
+                    CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            Object asyncCtx = emptyContext.invoke(null);
+                                            applyMethod.invoke(processor, asyncCtx);
+                                            return itemGetter.invoke(asyncCtx);
+                                        } catch (Exception failure) {
+                                            throw new RuntimeException(failure);
+                                        }
+                                    })
+                            .orTimeout(5, TimeUnit.SECONDS)
+                            .join();
+            check(
+                    asyncExternal != null,
+                    "CraftEngine async ExternalSourceProcessor build succeeds while server thread joins",
+                    checks);
+            Object asyncId =
+                    CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return idMethod.invoke(source, asyncExternal);
+                                        } catch (Exception failure) {
+                                            throw new RuntimeException(failure);
+                                        }
+                                    })
+                            .orTimeout(5, TimeUnit.SECONDS)
+                            .join();
+            check(
+                    id.equals(asyncId),
+                    "CraftEngine async ItemSource.id identifies generated item off the main thread",
+                    checks);
+            Object asyncMissing =
+                    CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return buildMethod.invoke(
+                                                    source,
+                                                    "comparison_missing",
+                                                    emptyContext.invoke(null));
+                                        } catch (Exception failure) {
+                                            throw new RuntimeException(failure);
+                                        }
+                                    })
+                            .orTimeout(5, TimeUnit.SECONDS)
+                            .join();
+            check(
+                    asyncMissing == null,
+                    "CraftEngine async missing id returns null",
+                    checks);
+            check(
+                    syncEvents.get() == eventsBeforeAsync,
+                    "CraftEngine async detached build skips synchronous ItemGenerateEvent",
+                    checks);
+        } finally {
+            org.bukkit.event.HandlerList.unregisterAll(eventCounter);
+        }
     }
 
     private static void check(boolean passed, String description, List<String> checks) {

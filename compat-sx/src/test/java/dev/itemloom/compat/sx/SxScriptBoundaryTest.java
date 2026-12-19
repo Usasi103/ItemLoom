@@ -6,6 +6,10 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -217,6 +221,36 @@ class SxScriptBoundaryTest {
         scripts.close();
         scripts.close();
         assertThrows(IllegalStateException.class, () -> scripts.call("Test", "fail", null, null));
+    }
+
+    @Test
+    void concurrentCallsSerializeSafelyWithoutCorruptingScriptState() throws Exception {
+        Map<String, String> sources = new LinkedHashMap<>();
+        sources.put("Counter.js", "var count = 0; function next() { count += 1; return count; }");
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+        try (SxScripts scripts = new SxScripts(input(Map.of(), sources), Map.of())) {
+            List<CompletableFuture<Integer>> calls = new ArrayList<>();
+            for (int index = 0; index < 40; index++) {
+                calls.add(
+                        CompletableFuture.supplyAsync(
+                                () ->
+                                        ((Number) scripts.call("Counter", "next", null, null))
+                                                .intValue(),
+                                pool));
+            }
+            List<Integer> results = new ArrayList<>();
+            for (CompletableFuture<Integer> call : calls) {
+                results.add(call.get(5, TimeUnit.SECONDS));
+            }
+            results.sort(Integer::compareTo);
+            List<Integer> expected = new ArrayList<>();
+            for (int index = 1; index <= 40; index++) {
+                expected.add(index);
+            }
+            assertEquals(expected, results);
+        } finally {
+            pool.shutdownNow();
+        }
     }
 
     private static SxRepository.Input input(
